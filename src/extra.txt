@@ -242,3 +242,26 @@ Sideboard
 1 Voice of Victory
 1 Wooded Foothills
 1 Wrath of the Skies
+# The 2026-11-30 weekly cards (v5.47, tests/test_v547.py)
+1 Ashaya, Soul of the Wild
+1 Captain Kathryn Janeway
+1 Castle Locthwain
+1 Deep Space 9
+1 Dredger's Insight
+1 Extinguisher Battleship
+1 Forest
+1 Insidious Fungus
+1 Khan, Vengeful Heart
+1 Mole Man, Moloid Master
+1 Nexus of Becoming
+1 Ratchet Bomb
+1 Realm of Koh
+1 Shape Anew
+1 Shatter Assumptions
+1 Splinter Twin
+1 Springheart Nantuko
+1 Swamp
+1 Test of Courage
+1 Thundertrap Trainer
+1 U.S.S. Voyager, Lone Wanderer
+1 World Breaker
