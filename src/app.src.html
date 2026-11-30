@@ -817,7 +817,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.45';
+const VERSION = 'v5.46';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -833,6 +833,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.46','Nov 29',"Life gained from several sources at once now counts as separate gains, as the rules say: two lifelink creatures dealing combat damage together trigger Ajani Resolute, Ajani's Pridemate and other \"whenever you gain life\" cards twice, not once. Life gained in the same step that you take damage (a lifelink blocker while you're hit) now triggers them too."],
   ['v5.45','Nov 26',"The tour is now three tours. Getting started (about a minute) shows the front page and the decks and sits you down at a practice table. How to play (about three minutes) sets up a game in progress, Boros Aggro against Practice's UR Aggro, and plays part of a turn with you: a land, paying for a spell, a trigger, your friend's OK, an attack and a block. And Tour the deck editor, beside Modify this deck on the deck screen, shows how to change a list. Both new-player tours are on the front page; ☰ → Take the tour opens How to play."],
   ['v5.44','Nov 26',"New fetch land art: Bear's Choice, half Zendikar and half Khans of Tarkir, in the Fetch tab of the land art box on the deck screen."],
   ['v5.43','Nov 25',"Open tables: when you open a table you can now choose how serious it is (Playtest, Casual or Match) and tick \"List my table\" to show your name and code on the front page and in the Discord's #looking-for-game. The front page shows a band for each kind of table that's waiting for an opponent: click a name to join. Game Night hosts can list their event the same way. Listing is always your choice; to play a friend, just send the code as before."],
@@ -2728,7 +2729,14 @@ function grantedPwAbils(c){ if(!isPW(c) || !G.me.bf.includes(c)) return []; cons
 /* life gained this turn (Ocelot Pride, Haliya): any rise of my life total between renders counts */
 const gainedThisTurn = () => (G.me.gain && G.me.gain.n===G.turn.n) ? G.me.gain.amt : 0;
 const lostThisTurn = () => (G.me.lossT && G.me.lossT.n===G.turn.n) ? G.me.lossT.amt : 0;
-function trackGain(){ const m=G.me; if(m.lastLife==null){ m.lastLife=m.life; return; } if(m.life>m.lastLife && G.turn.n){ const first=!m.gain || m.gain.n!==G.turn.n || !m.gain.amt; if(!m.gain || m.gain.n!==G.turn.n) m.gain={n:G.turn.n, amt:0}; const d=m.life-m.lastLife; m.gain.amt+=d; if(gainTrigs(d, first)) setTimeout(changed, 0); } if(m.life<m.lastLife && G.turn.n){ if(!m.lossT || m.lossT.n!==G.turn.n) m.lossT={n:G.turn.n, amt:0}; m.lossT.amt+=m.lastLife-m.life; } m.lastLife=m.life; }   // v4.79: m.lossT = life lost this turn (Children of Korlis)
+/* v5.46: life gained from several sources at once (two lifelinkers in one combat damage step) is one life-gain event per source (CR 119.9/120.3f):
+   gainEvents(parts) notes the separate amounts as the life is added; trackGain then fires "Whenever you gain life" once per part (Ajani Resolute, Ajani's Pridemate) */
+/* trackGain at once (not at the next render), so damage taken in the same step can't hide the gain; Practice's side (DSW) never triggers */
+function gainNow(){ if(!DSW) trackGain(); }
+function gainEvents(parts){ const p=(parts||[]).map(x=>Math.max(0, Math.floor(+x||0))).filter(x=>x>0).slice(0, 40); if(p.length>1) G.me.gainEv=(G.me.gainEv||[]).concat(p); }
+function trackGain(){ const m=G.me; const ev=m.gainEv||[]; delete m.gainEv; if(m.lastLife==null){ m.lastLife=m.life; return; } if(m.life>m.lastLife && G.turn.n){ let first=!m.gain || m.gain.n!==G.turn.n || !m.gain.amt; if(!m.gain || m.gain.n!==G.turn.n) m.gain={n:G.turn.n, amt:0}; const d=m.life-m.lastLife; m.gain.amt+=d;
+    const parts=[]; let left=d; for(const x of ev){ if(x>left) break; parts.push(x); left-=x; } if(left>0 || !parts.length) parts.push(left);   /* whatever isn't accounted for is one more event */
+    let any=false; for(const x of parts){ if(gainTrigs(x, first)) any=true; first=false; } if(any) setTimeout(changed, 0); } if(m.life<m.lastLife && G.turn.n){ if(!m.lossT || m.lossT.n!==G.turn.n) m.lossT={n:G.turn.n, amt:0}; m.lossT.amt+=m.lastLife-m.life; } m.lastLife=m.life; }   // v4.79: m.lossT = life lost this turn (Children of Korlis)
 /* "At the beginning of your first main phase, …" (Static Prison): once per turn */
 function main1Trigs(){ const m=G.me; if(m.m1T===G.turn.n) return false; m.m1T=G.turn.n; return phaseTrigs('main1', true); }
 /* "Whenever you gain life, …" (Ajani Resolute, Ajani's Pridemate) and "… for the first time each turn": one trigger per life-gain event, on the stack */
@@ -3675,7 +3683,7 @@ const cleanMod = o => { o=o||{}; const regen=!!o.regen; const n=v=>Math.max(-20,
 async function eachDo(e, by){ const m=G.me; by=String(by||'An effect').slice(0,60);
   if(e.op==='crdmg'){ const n=Math.max(0, Math.min(20, +e.n||1)), cs=m.bf.filter(x=>!x.fd && isCreature(x));   // v4.135 Rakdos Charm: each of my creatures deals n damage to me (infect: poison; lifelink: I gain it back)
     if(!cs.length){ log(`${by}: ${m.name} controls no creatures, so takes no damage.`); return; } let dmg=0, psn=0, gain=0; for(const x of cs){ if(kwOn(x,'infect')) psn+=n; else dmg+=n; if(kwOn(x,'lifelink')) gain+=n; }
-    m.life-=dmg; if(psn) m.ctr.poison=(m.ctr.poison||0)+psn; const g=gain ? gainOK(gain, by) : 0; m.life+=g; log(`${by}: ${cs.length} creature${cs.length>1?'s':''} deal${cs.length>1?'':'s'} ${n} damage each to ${m.name}${dmg?`: ${dmg} damage`:''}${psn?`, ${psn} poison`:''}${g?`, ${g} life back from lifelink`:''} (life ${m.life}).`); changed(); return; }
+    const g=gain ? gainOK(gain, by) : 0; m.life+=g; if(g){ gainEvents(cs.filter(x=>kwOn(x,'lifelink')).map(()=>n)); gainNow(); } m.life-=dmg; if(psn) m.ctr.poison=(m.ctr.poison||0)+psn; log(`${by}: ${cs.length} creature${cs.length>1?'s':''} deal${cs.length>1?'':'s'} ${n} damage each to ${m.name}${dmg?`: ${dmg} damage`:''}${psn?`, ${psn} poison`:''}${g?`, ${g} life back from lifelink`:''} (life ${m.life}).`); changed(); return; }
   if(e.op==='exh'){ const cs=m.gy.filter(x=>isCreature(x)); if(!cs.length){ log(`${by}: ${m.name} has no creature card in their graveyard.`); return; }   // v4.07 Exhume
     const p=cs.length===1 ? cs[0] : ((await pickP(`${by}: put a creature card from your graveyard onto the battlefield`, cs, null)) || cs[0]); if(find(p.id) && find(p.id).z==='gy'){ log(`${by}: ${m.name} puts ${cname(p)} from their graveyard onto the battlefield.`); move(p.id,'bf',{silent:true}); } changed(); return; }
   if(e.op==='bal'){ const keep=async (what, cs, k, verb)=>{ if(cs.length<=k) return []; let ids = k>0 ? ((await pickManyP(`${by}: choose ${k} ${what} to keep; the rest are ${verb}`, cs, 'Keep these'))||[]).filter(i=>cs.some(x=>x.id===i)).slice(0,k) : [];   // v4.07 Balance
@@ -7117,7 +7125,7 @@ function dealtDamage(c, n, toP){ const f=find(c.id); if(!f || f.z!=='bf' || c.fd
 async function applyCombat(step){ if(G.combatBusy) return; G.combatBusy=true; try{
   const t=G.turn, m=G.me, on=G.opp?G.opp.name:'the opponent', atk=m.bf.filter(c=>c.atk);
   const blkd = t.blkd || atk.filter(c=>((G.opp&&G.opp.arrows)||[]).some(a=>a.blk && a.b===c.id)).map(c=>c.id);
-  const mine=[], theirs=[], said=[], dealt=new Set(), toPlayer=[], dmgBy=[]; let gainMe=0, gainThem=0;
+  const mine=[], theirs=[], said=[], dealt=new Set(), toPlayer=[], dmgBy=[], gainPartsMe=[], gainPartsThem=[]; let gainMe=0, gainThem=0;
   const fog=G.fogT===G.turn.n; if(fog) said.push('combat damage is prevented this turn');
   const add=(arr, to, n, src, dt)=>{ if(n>0 && !fog) arr.push({to, n, src:cname(src), dt:dt?1:0}); };
   for(const c of atk){ if(!dealsIn(c, step)) continue; const p=combatAmt(c, true); if(p<=0) continue; dealt.add(c.id); if(c.mazeT===G.turn.n){ said.push(`${cname(c)}'s combat damage is prevented`); continue; }
@@ -7129,17 +7137,17 @@ async function applyCombat(step){ if(G.combatBusy) return; G.combatBusy=true; tr
     else { const sp=await splitAsk(c, p, bls, tr, tgtName); bls.forEach((b,i)=>add(theirs, b.id, sp.per[i], c, dt)); toTgt=sp.over; said.push(`${cname(c)} deals ${bls.map((b,i)=>`${sp.per[i]} to ${cname(b)}`).join(', ')}`); }
     if(toTgt>0){ add(theirs, tgt, toTgt, c, dt); said.push(`${cname(c)} deals ${toTgt} to ${tgtName}${blkd.includes(c.id)?' (trample)':''}`); if(tgt===oppId() || /to a player or planeswalker/i.test(cdmgLine(c)||'')) toPlayer.push(c.id); }
     if(!fog) dmgBy.push({c, n:p, toP: tgt===oppId() ? toTgt : 0});
-    if(kwOn(c,'lifelink') && !fog) gainMe+=p; }
+    if(kwOn(c,'lifelink') && !fog){ gainMe+=p; gainPartsMe.push(p); } }
   for(const b of (G.opp&&G.opp.bf)||[]){ if(!isCreature(b) || b.fd) continue; const as=((G.opp.arrows)||[]).filter(a=>a.blk && a.a===b.id).map(a=>find(a.b)).filter(f=>f && f.z==='bf' && f.c.atk).map(f=>f.c); if(!as.length || !dealsIn(b, step)) continue;
     const p=combatAmt(b, false); if(p<=0) continue; dealt.add(b.id); const dt=kwOn(b,'deathtouch'); let left=p;
     as.forEach((a,i)=>{ const k=i===as.length-1 ? left : Math.min(left, lethalLeft(a, true, dt)); left-=k; if(a.mazeT===G.turn.n){ if(k>0) said.push(`${cname(b)}'s ${k} damage to ${cname(a)} is prevented`); return; } add(mine, a.id, k, b, dt); if(k>0) said.push(`${cname(b)} deals ${k} to ${cname(a)}`); });
-    if(kwOn(b,'lifelink') && !fog) gainThem+=p; }
+    if(kwOn(b,'lifelink') && !fog){ gainThem+=p; gainPartsThem.push(p); } }
   // apply: my creatures, my life; the opponent's share by message
   for(const e of mine){ const f=find(e.to); if(!f || f.z!=='bf') continue; damage(e.to, e.n, on); if(e.dt) f.c.dtd=G.turn.n; }
-  if(gainMe>0 && gainOK(gainMe, 'Lifelink')){ const l0=m.life; m.life+=gainMe; if(m.life>l0) said.push(`${m.name} gains ${gainMe} life (lifelink)`); }
+  if(gainMe>0 && gainOK(gainMe, 'Lifelink')){ const l0=m.life; m.life+=gainMe; gainEvents(gainPartsMe); gainNow(); if(m.life>l0) said.push(`${m.name} gains ${gainMe} life (lifelink)`); }
   for(let i=theirs.length-1;i>=0;i--){ const f=find(theirs[i].to); if(!f || f.z!=='bf') continue; const e=theirs.splice(i,1)[0];   // a battle I control (the opponent protects it): defense counters come off here
     if(/\bBattle\b/.test(faceType(f.c))){ f.c.c=Math.max(0,(f.c.c||0)-e.n); log(`${e.src} deals ${e.n} combat damage to ${cname(f.c)} (${f.c.c} defense left)${f.c.c?'':': it is defeated'}.`); if(!f.c.c){ const nm=cname(f.c); move(f.c.id,'gy',{silent:true}); log(`${nm} is put into its owner's graveyard. If it's a Siege, its owner may cast the back face.`); } } }
-  if(theirs.length || gainThem) send({t:'cdmg', items:theirs, gain:gainThem, by:m.name, step});
+  if(theirs.length || gainThem) send({t:'cdmg', items:theirs, gain:gainThem, gainEv:gainPartsThem, by:m.name, step});
   if(G.opp && G.opp.monarch && theirs.some(e=>e.to===oppId() && +e.n>0)) setTimeout(()=>becomeMonarch(`${m.name} dealt combat damage to the monarch`), 0);
   for(const id of toPlayer){ const f=find(id); if(f && f.c.lyraT===G.turn.n){ log(`${cname(f.c)} dealt combat damage to a player: ${m.name} draws two cards.`); draw(2); } }   // v4.06: the monarch moves by itself
   if(gainThem>0) said.push(`${on} gains ${gainThem} life (lifelink)`);
@@ -7155,7 +7163,7 @@ function takeCombat(msg){ const m=G.me, by=String(msg.by||'Opponent').slice(0,40
     if(e.to===G.myId){ toMe+=n; continue; } const f=find(e.to); if(!f || f.z!=='bf') continue;
     if(isPW(f.c)){ f.c.c=Math.max(0, (f.c.c||0)-n); f.c.lhit=G.turn.n; log(`${String(e.src||'').slice(0,60)} deals ${n} combat damage to ${m.name}'s ${cname(f.c)} (loyalty ${f.c.c}).`); continue; }
     damage(e.to, n, by); if(e.dt) f.c.dtd=G.turn.n; }
-  const gain=Math.max(0, Math.min(999, +msg.gain||0)); if(gain) m.life+=gainOK(gain, 'Lifelink');
+  const gain=Math.max(0, Math.min(999, +msg.gain||0)); if(gain){ const g=gainOK(gain, 'Lifelink'); m.life+=g; if(g && Array.isArray(msg.gainEv)) gainEvents(msg.gainEv); if(g) gainNow(); }
   const done=()=>{ combatDeaths(); changed(); };
   if(toMe>0){ if(m.palm && m.palm.n===G.turn.n){ const pv=m.palm; m.palm=null; yesNo(`${pv.by}`, `${by} deals ${toMe} combat damage to you. Prevent it with ${pv.by} and deal ${toMe} damage to them?`, 'Prevent and reflect', 'Take it').then(y=>{ if(y){ log(`${pv.by}: ${m.name} prevents ${toMe} damage and deals ${toMe} damage to ${G.opp?G.opp.name:'the opponent'}.`); send({t:'adj', life:-toMe}); } else { m.life-=toMe; log(`${m.name} takes ${toMe} combat damage (now ${m.life}).`); } done(); }); return; }
     m.life-=toMe; }
@@ -7622,7 +7630,7 @@ function gather(){
   const m=G.me; G.noUndo=true; for(const c of (m.ph||[]).splice(0)){ delete c.phz; m.bf.push(c); }
   for(const z of ['hand','bf','gy','ex','st']){ for(const c of m[z].splice(0)){ if(c.tok || c.made) continue; if(c.sideOrig && c.o===G.myId){ clearObjState(c); m.side.push(c); continue; } if(c.o!==G.myId){ send({t:'give', card:clearObjState(c), zone:'lib'}); continue; } Object.assign(c,{tap:false,c:0,att:null,atk:false,fd:false,flip:false,note:'',row:null}); clearObjState(c); m.lib.push(c); } }
   for(const c of m.lib.filter(x=>x.sideOrig)){ m.lib.splice(m.lib.indexOf(c),1); delete c.sideOrig; m.side.push(c); }
-  G.mullGo=false; delete m.btm; m.life=20; m.lastLife=20; delete m.para; delete m.paraT; delete m.noMax; delete m.coinCall; delete m.tmpRed; delete m.pauseAsk; delete m.pauseReq; delete m.emb; delete m.monarch; delete m.xturns; delete m.oppT; delete m.dsc; delete m.mayAlways; delete m.gain; delete m.city; delete m.wya; delete m.atkC; delete m.loyT; delete m.lock; delete m.lp; delete m.lpx; m.ctr={poison:0,energy:0}; m.arrows=[]; m.reveal=false; m.mull=0; m.roll=null; m.compDone=false; m.skipRoll=false; m.dealt=false; m.kept=false; delete m.btm; G.mullGo=false; m.mana=noMana(); m.smana=[]; m.energySeen=false; m.poisonSeen=false; m.drew=0; m.ctl=false; m.ctlNext=false; m.cast={n:0,is:0}; m.pacts=[]; m.baub=[]; m.trk=null; for(const c of m.side) delete c.comp; for(const c of m.lib){ delete c.by; delete c.warp; delete c.wp; delete c.fl; delete c.bt; delete c.ent; delete c.offer; delete c.pl; delete c.kw; delete c.lt; delete c.sick; delete c.lft; delete c.cp; }
+  G.mullGo=false; delete m.btm; m.life=20; m.lastLife=20; delete m.gainEv; delete m.para; delete m.paraT; delete m.noMax; delete m.coinCall; delete m.tmpRed; delete m.pauseAsk; delete m.pauseReq; delete m.emb; delete m.monarch; delete m.xturns; delete m.oppT; delete m.dsc; delete m.mayAlways; delete m.gain; delete m.city; delete m.wya; delete m.atkC; delete m.loyT; delete m.lock; delete m.lp; delete m.lpx; m.ctr={poison:0,energy:0}; m.arrows=[]; m.reveal=false; m.mull=0; m.roll=null; m.compDone=false; m.skipRoll=false; m.dealt=false; m.kept=false; delete m.btm; G.mullGo=false; m.mana=noMana(); m.smana=[]; m.energySeen=false; m.poisonSeen=false; m.drew=0; m.ctl=false; m.ctlNext=false; m.cast={n:0,is:0}; m.pacts=[]; m.baub=[]; m.trk=null; for(const c of m.side) delete c.comp; for(const c of m.lib){ delete c.by; delete c.warp; delete c.wp; delete c.fl; delete c.bt; delete c.ent; delete c.offer; delete c.pl; delete c.kw; delete c.lt; delete c.sick; delete c.lft; delete c.cp; }
 }
 /* v5.18: state keyed only by turn number survived into the next game of a match (G.me is kept across games), so a turn-4 entry from game 1 fired on turn 4 of game 2 (The Naked Time II's wce, seen in Practice). Cleared at each new game. */
 const gameId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);   /* v5.18: one id per game; turn-keyed entries are tagged with it */

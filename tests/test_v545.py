@@ -129,7 +129,7 @@ try:
         check('How to play from the front page goes straight to the staged board', c and c['t'] == 'How to play' and s['n'] == 3 and s['deck'] == 'Boros Aggro' and J(p, "() => !document.querySelector('#table').hidden"), (c, s['n']))
         J(p, '() => tourEnd()'); p.wait_for_timeout(300)
         check('ending it early leaves a normal button (no staged OK)', not J(p, "() => document.querySelector('#next').classList.contains('ok')") and J(p, '() => G.okDemo') is None)
-        check('NEWS has the line', J(p, "() => NEWS[0][0] === VERSION && /Getting started/.test(NEWS[0][2]) && /How to play/.test(NEWS[0][2]) && /deck editor/.test(NEWS[0][2])"))
+        check('NEWS has the line', J(p, "() => NEWS.some(n=>n[0]==='v5.45' && /Getting started/.test(n[2]) && /How to play/.test(n[2]) && /deck editor/.test(n[2]))"))
         check('no page errors', not errs, errs[:3])
         br.close()
 finally:
