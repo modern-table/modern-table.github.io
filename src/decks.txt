@@ -1,3 +1,1092 @@
+@@ MTGO Challenge 32|2026-11-28|94558|1|Reanimator|yolad|917610
+4 Archon of Cruelty
+1 Watery Grave
+1 Steam Vents
+4 Scalding Tarn
+2 Swamp
+4 Persist
+4 Polluted Delta
+4 Thought Scour
+4 Fatal Push
+4 Faithless Looting
+1 Island
+2 Emperor of Bones
+4 Bloodstained Mire
+1 Blood Crypt
+1 Thundering Falls
+3 Unearth
+1 Undercity Sewers
+4 Thoughtseize
+2 Inquisition of Kozilek
+4 Psychic Frog
+4 Abhorrent Oculus
+1 Preordain
+Sideboard
+4 Consign to Memory
+1 Mystical Dispute
+2 Pyroclasm
+2 Meltdown
+2 Nihil Spellbomb
+2 Damping Sphere
+2 Molten Collapse
+@@ MTGO Challenge 32|2026-11-28|94558|2|Shape Anew|xfile|917603
+1 Consign to Memory
+3 Deep Space 9
+3 Ephemerate
+4 Shape Anew
+4 Teferi, Time Raveler
+2 Flickerwisp
+4 Solitude
+4 Thraben Inspector
+4 Quantum Riddler
+4 Phelia, Exuberant Shepherd
+4 Tamiyo, Inquisitive Student
+4 Witch Enchanter
+1 Island
+2 Meticulous Archive
+2 Misty Rainforest
+3 Plains
+3 Marsh Flats
+4 Hallowed Fountain
+4 Flooded Strand
+Sideboard
+2 Sanctifier en-Vec
+2 Wrath of the Skies
+2 Clarion Conqueror
+3 High Noon
+3 Force of Negation
+3 Consign to Memory
+@@ MTGO Challenge 32|2026-11-28|94558|3-4|Scepter Chant|nahuel10|917602
+4 Silence
+2 Preordain
+4 Day's Undoing
+2 Erode
+2 Polluted Delta
+1 Geier Reach Sanitarium
+2 Plains
+4 Orim's Chant
+2 Island
+2 Meticulous Archive
+1 Isochron Scepter
+1 Monumental Henge
+4 Narset, Parter of Veils
+1 Otawara, Soaring City
+2 Hallowed Fountain
+1 Godless Shrine
+3 Prismatic Ending
+1 Razorgrass Ambush
+4 Flooded Strand
+1 Sink into Stupor
+4 Solitude
+1 Celestial Colonnade
+4 Teferi, Time Raveler
+1 Thundering Falls
+3 Arid Mesa
+1 Supreme Verdict
+2 Wrath of the Skies
+Sideboard
+1 Wrath of the Skies
+3 Consign to Memory
+1 March of Otherworldly Light
+3 Mystical Dispute
+3 Sanctifier en-Vec
+2 The Wandering Emperor
+2 Celestial Purge
+@@ MTGO Challenge 32|2026-11-28|94558|3-4|UrzaTron|Game_Night|917605
+4 Expedition Map
+3 U.S.S. Voyager, Lone Wanderer
+4 Ugin, Eye of the Storms
+4 Giant's Boulder
+3 Extinguisher Battleship
+4 Ugin's Labyrinth
+2 Devourer of Destiny
+4 Kozilek's Command
+4 Karn, the Great Creator
+1 Boseiju, Who Endures
+4 Urza's Tower
+4 Urza's Power Plant
+3 Talisman of Curiosity
+2 Ulamog, the Ceaseless Hunger
+2 Forest
+4 Urza's Mine
+4 Nexus of Becoming
+4 Deep Space 9
+Sideboard
+1 Karn, Argent Defender
+1 The Echoverse Fulcrum
+1 Disruptor Flute
+2 Torpor Orb
+1 Cityscape Leveler
+2 Dismember
+1 Tormod's Crypt
+1 Liquimetal Coating
+1 Trinisphere
+1 Ensnaring Bridge
+1 Engineered Explosives
+2 Grafdigger's Cage
+@@ MTGO Challenge 32|2026-11-28|94558|5-8|Valakut|musasabi|917598
+2 Way of the Paradox
+3 Mine Collapse
+3 Genesis Device
+3 Farseek
+4 Wrenn and Six
+4 Green Sun's Zenith
+4 Lightning Bolt
+1 Dryad of the Ilysian Grove
+1 Icetill Explorer
+1 Sakura-Tribe Elder
+1 Arboreal Grazer
+4 Hexhaven Invigorator
+1 Roiling Canopy
+1 Arid Mesa
+1 Dryad Arbor
+1 Yavimaya, Cradle of Growth
+2 Sheltered Thicket
+2 Boseiju, Who Endures
+2 Windswept Heath
+2 Mountain
+2 Forest
+3 Valakut, the Molten Pinnacle
+4 Wooded Foothills
+4 Commercial District
+4 Stomping Ground
+Sideboard
+3 Damping Sphere
+1 Collector Ouphe
+2 Pyroclasm
+1 Guerrilla Gorilla
+3 Test of Courage
+2 Endurance
+3 Vexing Bauble
+@@ MTGO Challenge 32|2026-11-28|94558|5-8|Instant Reanimator|Kollslaw|917609
+4 Atraxa, Grand Unifier
+1 Consign to Memory
+4 Ephemerate
+3 Faithful Mending
+4 Goryo's Vengeance
+2 Force of Negation
+1 Godless Shrine
+4 Marsh Flats
+1 Griselbrand
+1 Hallowed Fountain
+1 Breeding Pool
+1 Watery Grave
+4 Polluted Delta
+1 Meticulous Archive
+1 March of Otherworldly Light
+1 Swamp
+3 Thoughtseize
+2 Prismatic Ending
+4 Psychic Frog
+4 Quantum Riddler
+1 Shadowy Backstreet
+4 Solitude
+1 Wrath of the Skies
+1 Plains
+1 Undercity Sewers
+1 Island
+4 Flooded Strand
+Sideboard
+3 Consign to Memory
+2 Wrath of the Skies
+1 Celestial Purge
+1 Tamiyo, Inquisitive Student
+3 Mystical Dispute
+2 Teferi, Time Raveler
+1 Nihil Spellbomb
+1 Emperor of Bones
+1 Six
+@@ MTGO Challenge 32|2026-11-28|94558|5-8|Rakdos Delirium|WalrusRunner|917608
+1 Raucous Theater
+1 Blackcleave Cliffs
+1 Nihil Spellbomb
+4 Nethergoyf
+1 Mountain
+4 Dark Matter Manipulator
+4 Detective's Phoenix
+4 Moonshadow
+3 Blood Crypt
+4 Mishra's Bauble
+4 Marsh Flats
+4 Lightning Bolt
+1 Fatal Push
+4 Bloodstained Mire
+1 Blood Moon
+4 Street Wraith
+1 Arid Mesa
+2 Unholy Heat
+4 Thoughtseize
+2 Troll of Khazad-dum
+2 Swamp
+4 Fear of Missing Out
+Sideboard
+1 Nihil Spellbomb
+2 Fatal Push
+1 Blood Moon
+2 Ob Nixilis, the Adversary
+2 Glistening Deluge
+1 Inquisition of Kozilek
+1 Ingot Chewer
+2 Meltdown
+3 Obsidian Charmaw
+@@ MTGO Challenge 32|2026-11-27|94572|1|Creatures Toolbox|ghostcherries_|917728
+4 Badgermole Cub
+4 Ouroboroid
+4 Quirion Ranger
+4 Springheart Nantuko
+1 Temple Garden
+1 Breeding Pool
+2 Dryad Arbor
+4 Windswept Heath
+4 Verdant Catacombs
+4 Misty Rainforest
+5 Forest
+4 Birds of Paradise
+3 Summoner's Pact
+4 Green Sun's Zenith
+4 Leyline of Abundance
+1 Nissa, Resurgent Animist
+1 Delighted Halfling
+1 Craterhoof Behemoth
+1 Ashaya, Soul of the Wild
+4 Avatar of Burgeoning Echoes
+Sideboard
+2 Test of Talents
+1 Chomping Changeling
+3 Endurance
+2 Erode
+2 Force of Vigor
+1 Keen-Eyed Curator
+1 Heroic Intervention
+1 Gaddock Teeg
+2 Mystical Dispute
+@@ MTGO Challenge 32|2026-11-27|94572|2|Broodscale Bloodchief|Urthstrype|917715
+1 Springleaf Drum
+1 Ba Sing Se
+4 Urza's Saga
+2 Devourer of Destiny
+4 Kozilek's Command
+1 Shifting Woodland
+1 Vexing Bauble
+4 Sowing Mycospawn
+4 Malevolent Rumble
+4 Basking Broodscale
+1 Haywire Mite
+5 Forest
+4 Ugin's Labyrinth
+2 Sire of Seven Deaths
+4 Emrakul, the Promised End
+1 Talisman of Resilience
+2 Boseiju, Who Endures
+1 Gemstone Caverns
+2 Blade of the Bloodchief
+4 Ancient Stirrings
+4 Eldrazi Temple
+3 Dismember
+1 Soul-Guide Lantern
+Sideboard
+1 Ba Sing Se
+1 Vexing Bauble
+2 Grafdigger's Cage
+2 Nature's Claim
+1 Pithing Needle
+3 Trinisphere
+3 Thought-Knot Seer
+2 The Stone Brain
+@@ MTGO Challenge 32|2026-11-27|94572|3-4|Red Deck Wins|GiestOfIWin|917717
+4 Monastery Swiftspear
+4 Lightning Bolt
+4 Skewer the Critics
+4 Lava Spike
+2 Sacred Foundry
+4 Eidolon of the Great Revel
+4 Skullcrack
+4 Searing Blaze
+4 Boros Charm
+4 Goblin Guide
+1 Bloodstained Mire
+2 Mountain
+1 Wooded Foothills
+4 Sunbaked Canyon
+4 Inspiring Vantage
+1 Scalding Tarn
+1 Arid Mesa
+4 Boltwave
+4 Barbarian Ring
+Sideboard
+4 Rest in Peace
+2 Wear/Tear
+2 Deflecting Palm
+4 Searing Blood
+3 Roiling Vortex
+@@ MTGO Challenge 32|2026-11-27|94572|3-4|Ruby Storm|Nuserdog|917721
+2 Arid Mesa
+2 Artist's Talent
+2 Bloodstained Mire
+2 Boseiju, Who Endures
+2 Commercial District
+4 Desperate Ritual
+1 Gemstone Caverns
+4 Hex Magic
+4 Manamorphose
+4 Mountain
+3 Past in Flames
+4 Pyretic Ritual
+4 Ral, Monsoon Mage
+3 Reckless Impulse
+4 Ruby Medallion
+2 Scalding Tarn
+1 Stomping Ground
+2 Twinned Vision
+2 Valakut Awakening
+2 Wish
+3 Wooded Foothills
+3 Wrenn's Resolve
+Sideboard
+1 Past in Flames
+2 Brotherhood's End
+1 Galvanic Relay
+1 Grapeshot
+3 Nature's Claim
+1 Stormscale Scion
+3 Veil of Summer
+2 Vexing Bauble
+1 Defense Grid
+@@ MTGO RC Qualifier|2026-11-26|94506|1|Dimir Control|ETBJezus|917259
+1 Kaito, Bane of Nightmares
+1 Preordain
+1 Cling to Dust
+1 Drown in the Loch
+2 Spell Snare
+2 Sink into Stupor
+3 Counterspell
+4 Force of Negation
+4 Thoughtseize
+4 Fatal Push
+1 Murktide Regent
+1 Harbinger of the Seas
+2 Orcish Bowmasters
+2 Tamiyo, Inquisitive Student
+3 Subtlety
+4 Psychic Frog
+4 Quantum Riddler
+1 Misty Rainforest
+1 Otawara, Soaring City
+1 Verdant Catacombs
+1 Theorist's Sanctum
+1 Swamp
+2 Undercity Sewers
+2 Island
+3 Bloodstained Mire
+4 Polluted Delta
+4 Watery Grave
+Sideboard
+1 Toxic Deluge
+4 Consign to Memory
+3 Mystical Dispute
+4 Leyline of the Void
+1 Engineered Explosives
+2 Harbinger of the Seas
+@@ MTGO RC Qualifier|2026-11-26|94506|2|Ruby Storm|hugofreitas1|917254
+2 Scalding Tarn
+1 Artist's Talent
+1 Blood Crypt
+4 Ruby Medallion
+1 Elegant Parlor
+4 Ral, Monsoon Mage
+4 Hex Magic
+3 Past in Flames
+1 Raucous Theater
+4 Pyretic Ritual
+4 Manamorphose
+4 Reckless Impulse
+4 Desperate Ritual
+3 Bloodstained Mire
+1 Sacred Foundry
+2 Twinned Vision
+2 Valakut Awakening
+2 Wish
+3 Arid Mesa
+4 Wrenn's Resolve
+3 Wooded Foothills
+3 Mountain
+Sideboard
+1 Past in Flames
+1 Grapeshot
+1 Empty the Warrens
+4 Prismatic Ending
+3 Wear/Tear
+4 Thoughtseize
+1 Brotherhood's End
+@@ MTGO RC Qualifier|2026-11-26|94506|3-4|Amulet Titan|Capriccioso|917249
+4 Primeval Titan
+4 Arboreal Grazer
+3 Forest
+4 Spelunking
+2 Summoner's Pact
+4 Urza's Saga
+1 Dryad Arbor
+1 Tolaria West
+1 Echoing Deeps
+4 Amulet of Vigor
+1 Vesuva
+1 Hanweir Battlements
+1 Otawara, Soaring City
+4 Crumbling Vestige
+3 Simic Growth Chamber
+4 Gruul Turf
+3 Scapeshift
+3 Malevolent Rumble
+4 Green Sun's Zenith
+3 Boseiju, Who Endures
+1 Yavimaya, Cradle of Growth
+1 Cultivator Colossus
+1 Roiling Canopy
+1 Mirrorpool
+2 Genesis Device
+Sideboard
+1 Bojuka Bog
+1 Skyline Cascade
+2 Dismember
+1 Trinisphere
+1 Force of Vigor
+1 Vexing Bauble
+1 Ba Sing Se
+1 Icetill Explorer
+1 Aftermath Analyst
+1 Endurance
+2 Choke
+1 Shifting Woodland
+1 Insidious Fungus
+@@ MTGO RC Qualifier|2026-11-26|94506|3-4|Boros Aggro|moon11|917251
+3 Flooded Strand
+1 Dalkovan Encampment
+4 Voice of Victory
+4 Ocelot Pride
+3 Arena of Glory
+4 Ajani, Nacatl Pariah
+4 Galvanic Discharge
+1 Thraben Charm
+4 Arid Mesa
+4 Guide of Souls
+2 Lightning Bolt
+1 Mountain
+1 Blood Moon
+4 Marsh Flats
+3 Captain James T. Kirk
+1 Ranger-Captain of Eos
+2 Seasoned Pyromancer
+4 Ragavan, Nimble Pilferer
+3 Goblin Bombardment
+2 Plains
+2 Elegant Parlor
+3 Sacred Foundry
+Sideboard
+1 Blood Moon
+1 Celestial Purge
+2 Wear/Tear
+3 Obsidian Charmaw
+2 Wrath of the Skies
+1 Surgical Extraction
+3 High Noon
+2 Rest in Peace
+@@ MTGO RC Qualifier|2026-11-26|94506|5-8|UR Cutter Prowess|-yursus-|917252
+3 Arid Mesa
+4 Lava Dart
+4 Cori-Steel Cutter
+4 Dragon's Rage Channeler
+2 Fiery Islet
+4 Mutagenic Growth
+3 Steam Vents
+1 Violent Urge
+2 Mountain
+4 Lightning Bolt
+3 Scalding Tarn
+4 Slickshot Show-Off
+4 Bloodstained Mire
+1 Thundering Falls
+4 Preordain
+4 Mishra's Bauble
+3 Expressive Iteration
+4 Monastery Swiftspear
+1 Tormod's Crypt
+1 Unholy Heat
+Sideboard
+1 Expressive Iteration
+3 Unholy Heat
+4 Consign to Memory
+2 Meltdown
+2 Spell Pierce
+1 Soul-Guide Lantern
+1 Murktide Regent
+1 Spell Snare
+@@ MTGO Challenge 32|2026-11-25|94461|1|Living End|MeninoNey|916969
+1 Stomping Ground
+4 Subtlety
+1 Colossal Skyturtle
+4 Street Wraith
+1 Waker of Waves
+4 Shardless Agent
+4 Misty Rainforest
+3 Generous Ent
+3 Living End
+1 Island
+1 Hedge Maze
+1 Steam Vents
+1 Temple Garden
+1 Forest
+4 Endurance
+1 Sink into Stupor
+1 Thundering Falls
+1 Breeding Pool
+4 Violent Outburst
+1 Commercial District
+4 Wistfulness
+4 Oliphaunt
+1 Sacred Foundry
+1 Valakut Awakening
+4 Force of Negation
+3 Striped Riverwinder
+1 Teferi, Time Raveler
+Sideboard
+2 Teferi, Time Raveler
+4 Mystical Dispute
+4 Clarion Conqueror
+2 Force of Vigor
+1 Brotherhood's End
+2 Inevitable Betrayal
+@@ MTGO Challenge 32|2026-11-25|94461|2|UrzaTron|FynnOfBlood|916968
+4 Devourer of Destiny
+4 Eldrazi Temple
+4 Karn, the Great Creator
+4 Mind Stone
+4 Expedition Map
+4 Kozilek's Command
+3 Glaring Fleshraker
+2 Ulamog, the Ceaseless Hunger
+4 Ugin, Eye of the Storms
+4 Urza's Mine
+4 Urza's Power Plant
+4 Thought-Knot Seer
+2 Dismember
+1 Trinisphere
+4 Urza's Tower
+1 Chalice of the Void
+1 Swamp
+4 Ugin's Labyrinth
+1 Wastes
+1 Relic of Progenitus
+Sideboard
+1 Trinisphere
+1 Chalice of the Void
+1 Ensnaring Bridge
+3 Disruptor Flute
+1 Sundering Titan
+1 Liquimetal Coating
+1 Extinguisher Battleship
+1 Tormod's Crypt
+1 Torpor Orb
+1 Walking Ballista
+1 The Stone Brain
+1 The Filigree Sylex
+1 Grafdigger's Cage
+@@ MTGO Challenge 32|2026-11-25|94461|3-4|Jeskai Energy|MayoDominaria|916963
+2 Sacred Foundry
+4 Ajani, Nacatl Pariah
+1 Starfield Shepherd
+3 Voice of Victory
+1 Dalkovan Encampment
+4 Guide of Souls
+3 Goblin Bombardment
+2 Galvanic Discharge
+2 Thraben Charm
+1 Meticulous Archive
+1 Steam Vents
+4 Ocelot Pride
+1 Scalding Tarn
+1 Arena of Glory
+4 Solitude
+3 Quantum Riddler
+1 Consign to Memory
+3 Ephemerate
+3 Ragavan, Nimble Pilferer
+1 Mountain
+1 Elegant Parlor
+2 Plains
+4 Flooded Strand
+1 Teferi, Time Raveler
+1 Windswept Heath
+4 Arid Mesa
+2 Hallowed Fountain
+Sideboard
+2 Consign to Memory
+2 High Noon
+1 Prismatic Ending
+1 Grafdigger's Cage
+3 Obsidian Charmaw
+1 Surgical Extraction
+2 Spell Snare
+1 March of Otherworldly Light
+2 Wrath of the Skies
+@@ MTGO Challenge 32|2026-11-25|94461|3-4|UW Control|Gerardo94|916965
+2 Polluted Delta
+1 The Theorist, Jace Beleren
+2 Erode
+2 Consult the Star Charts
+1 Floodfarm Verge
+2 Wrath of the Skies
+2 Sink into Stupor
+1 Monumental Henge
+1 Thundering Falls
+2 Meticulous Archive
+1 Otawara, Soaring City
+1 Godless Shrine
+3 Prismatic Ending
+2 Island
+4 Silence
+3 Arid Mesa
+1 Preordain
+4 Orim's Chant
+4 Flooded Strand
+4 Day's Undoing
+1 Geier Reach Sanitarium
+4 Narset, Parter of Veils
+4 Solitude
+2 Plains
+4 Teferi, Time Raveler
+2 Hallowed Fountain
+Sideboard
+1 Wrath of the Skies
+1 Celestial Purge
+1 Surgical Extraction
+3 Mystical Dispute
+1 Kaheera, the Orphanguard
+4 Sanctifier en-Vec
+2 Consign to Memory
+2 Sanctum Prelate
+@@ MTGO Challenge 32|2026-11-25|94461|5-8|4/5c Aggro|ElGaiteiro|916972
+1 Thundering Falls
+4 Leyline Binding
+4 Consign to Memory
+1 Temple Garden
+4 Quantum Riddler
+1 Indatha Triome
+4 Scion of Draco
+4 Leyline of the Guildpact
+3 Phelia, Exuberant Shepherd
+1 Plains
+1 Mountain
+4 Flooded Strand
+4 Territorial Kavu
+1 Godless Shrine
+2 Stubborn Denial
+4 Arid Mesa
+4 Lightning Bolt
+1 Arena of Glory
+4 Wooded Foothills
+1 Lush Portico
+1 Fable of the Mirror-Breaker
+4 Ragavan, Nimble Pilferer
+2 Steam Vents
+Sideboard
+2 Mystical Dispute
+2 Obsidian Charmaw
+2 Rest in Peace
+1 Teferi, Time Raveler
+1 Wear/Tear
+2 Clarion Conqueror
+1 Vexing Bauble
+2 High Noon
+2 Wrath of the Skies
+@@ MTGO Challenge 32|2026-11-25|94461|5-8|Esper Control|Silentstorm1003|916970
+1 No More Lies
+1 Fatal Push
+2 Consign to Memory
+2 Ephemerate
+2 Spell Snare
+2 March of Otherworldly Light
+3 Prismatic Ending
+4 Relic of Progenitus
+4 Thoughtseize
+4 Solitude
+4 Ketramose, the New Dawn
+4 Psychic Frog
+4 Quantum Riddler
+1 Meticulous Archive
+1 Plains
+1 Swamp
+1 Watery Grave
+1 Island
+1 Hallowed Fountain
+1 Godless Shrine
+1 Floodfarm Verge
+1 Bleachbone Verge
+1 Shadowy Backstreet
+1 Undercity Sewers
+4 Flooded Strand
+4 Polluted Delta
+4 Marsh Flats
+Sideboard
+2 Wrath of the Skies
+1 Clarion Conqueror
+1 Teferi, Time Raveler
+1 Mystical Dispute
+2 Force of Negation
+2 High Noon
+2 Ashiok, Dream Render
+1 Fatal Push
+2 Consign to Memory
+1 Spell Snare
+@@ MTGO Challenge 32|2026-11-25|94461|5-8|Necrodominance|CarlosZ|916959
+1 Inquisition of Kozilek
+3 Force of Despair
+4 Soul Spike
+4 Fatal Push
+4 March of Wretched Sorrow
+4 Necrodominance
+4 Fell the Profane
+4 Thoughtseize
+2 Dauthi Voidwalker
+3 Khan, Vengeful Heart
+3 Sheoldred, the Apocalypse
+4 Boggart Trawler
+4 Orcish Bowmasters
+1 Urborg, Tomb of Yawgmoth
+1 Realm of Koh
+2 Bojuka Bog
+3 Castle Locthwain
+9 Swamp
+Sideboard
+1 Shatter Assumptions
+1 Toxic Deluge
+2 Ratchet Bomb
+3 Surgical Extraction
+2 Requiting Hex
+4 Break the Ice
+2 Dauthi Voidwalker
+@@ MTGO Challenge 32|2026-11-25|94372|1|UW Control|Gerardo94|916355
+2 Polluted Delta
+1 The Theorist, Jace Beleren
+2 Erode
+2 Consult the Star Charts
+1 Floodfarm Verge
+2 Wrath of the Skies
+2 Sink into Stupor
+1 Monumental Henge
+1 Thundering Falls
+2 Meticulous Archive
+1 Otawara, Soaring City
+1 Godless Shrine
+3 Prismatic Ending
+2 Island
+4 Silence
+3 Arid Mesa
+1 Preordain
+4 Orim's Chant
+4 Flooded Strand
+4 Day's Undoing
+1 Geier Reach Sanitarium
+4 Narset, Parter of Veils
+4 Solitude
+2 Plains
+4 Teferi, Time Raveler
+2 Hallowed Fountain
+Sideboard
+1 Wrath of the Skies
+1 Celestial Purge
+1 Surgical Extraction
+3 Mystical Dispute
+1 Kaheera, the Orphanguard
+4 Sanctifier en-Vec
+2 Consign to Memory
+2 Sanctum Prelate
+@@ MTGO Challenge 32|2026-11-25|94372|2|Broodscale Bloodchief|manohito|916359
+4 Ugin's Labyrinth
+4 Kozilek's Command
+3 Basking Broodscale
+4 Malevolent Rumble
+1 Vexing Bauble
+4 Eldrazi Temple
+1 Haywire Mite
+1 Springleaf Drum
+4 Urza's Saga
+2 Blade of the Bloodchief
+9 Forest
+4 Emrakul, the Promised End
+1 Soul-Guide Lantern
+4 Sowing Mycospawn
+1 Boseiju, Who Endures
+3 Dismember
+4 Ancient Stirrings
+2 Talisman of Resilience
+1 Cavern of Souls
+2 World Breaker
+1 Emrakul, the Exigent Doom
+Sideboard
+2 Vexing Bauble
+1 Dismember
+2 Trinisphere
+2 Nature's Claim
+2 Grafdigger's Cage
+1 Pithing Needle
+1 Shadowspear
+1 Bojuka Bog
+1 Oblivion Sower
+2 Sire of Seven Deaths
+@@ MTGO Challenge 32|2026-11-25|94372|3-4|Jeskai Energy|gazmon48|916352
+4 Ajani, Nacatl Pariah
+1 Steam Vents
+1 Scalding Tarn
+1 Consign to Memory
+1 Dalkovan Encampment
+1 Elegant Parlor
+3 Ephemerate
+2 Sacred Foundry
+2 Galvanic Discharge
+2 Plains
+4 Guide of Souls
+4 Ocelot Pride
+1 Mountain
+1 Meticulous Archive
+2 Hallowed Fountain
+3 Quantum Riddler
+3 Ragavan, Nimble Pilferer
+3 Goblin Bombardment
+4 Flooded Strand
+4 Solitude
+1 Starfield Shepherd
+4 Arid Mesa
+1 Teferi, Time Raveler
+2 Thraben Charm
+3 Voice of Victory
+1 Arena of Glory
+1 Windswept Heath
+Sideboard
+2 Consign to Memory
+2 Wrath of the Skies
+2 High Noon
+1 March of Otherworldly Light
+3 Obsidian Charmaw
+1 Prismatic Ending
+1 Surgical Extraction
+2 Spell Snare
+1 Grafdigger's Cage
+@@ MTGO Challenge 32|2026-11-25|94372|3-4|Living End|niuwaid001|916357
+1 Watery Grave
+1 Colossal Skyturtle
+1 Disciple of Freyalise
+4 Endurance
+1 Underground Mortuary
+2 Troll of Khazad-dum
+4 Force of Negation
+4 Wistfulness
+1 Formidable Speaker
+4 Generous Ent
+1 Halo Forager
+1 Hedge Maze
+2 Flare of Denial
+1 Flooded Grove
+1 Mistrise Village
+1 Island
+4 Misty Rainforest
+1 Overgrown Tomb
+4 Seasoned Cryomancer
+3 Living End
+1 Sink into Stupor
+4 Subtlety
+4 Overlord of the Balemurk
+1 Forest
+4 Shardless Agent
+1 Undercity Sewers
+1 Sunken Ruins
+1 Breeding Pool
+1 Swamp
+Sideboard
+1 Ashiok, Dream Render
+1 Culling Ritual
+3 Leyline of the Void
+1 Force of Vigor
+1 Foundation Breaker
+2 Inevitable Betrayal
+1 Dismember
+1 Murderous Rider
+4 Mystical Dispute
+@@ Nationals Italy 2026|2026-11-22|94360|1|Pinnacle Affinity|Andrea Abbarchi|916231
+4 Kappa Cannoneer
+4 Pinnacle Emissary
+3 Emry, Lurker of the Loch
+4 Engineered Explosives
+4 Mishra's Bauble
+4 Mox Opal
+4 Tormod's Crypt
+3 Claws of Gix
+2 Welding Jar
+1 Pithing Needle
+1 Skateboard
+2 Metallic Rebuke
+1 Sink into Stupor
+2 Preordain
+4 Urza's Saga
+4 Weapons Manufacturing
+4 Fiery Islet
+3 Spirebluff Canal
+2 Island
+2 Shivan Reef
+1 Steam Vents
+1 Shadowspear
+Sideboard
+3 Consign to Memory
+3 Galvanic Blast
+2 Test of Talents
+1 Cursed Totem
+1 Damping Sphere
+1 Disruptor Flute
+1 Grafdigger's Cage
+1 Mystical Dispute
+1 Vexing Bauble
+1 Whipflare
+@@ Nationals Italy 2026|2026-11-22|94360|2|Broodscale Bloodchief|Decio Sacco|916232
+4 Basking Broodscale
+4 Emrakul, the Promised End
+4 Sowing Mycospawn
+3 Devourer of Destiny
+2 Sire of Seven Deaths
+1 Haywire Mite
+3 Blade of the Bloodchief
+1 Pithing Needle
+1 Soul-Guide Lantern
+1 Springleaf Drum
+1 Vexing Bauble
+4 Kozilek's Command
+2 Dismember
+4 Malevolent Rumble
+3 Ancient Stirrings
+4 Urza's Saga
+7 Forest
+4 Eldrazi Temple
+4 Ugin's Labyrinth
+2 Boseiju, Who Endures
+1 Yavimaya, Cradle of Growth
+Sideboard
+1 Dismember
+2 Chalice of the Void
+2 Nature's Claim
+2 Thief of Existence
+2 Thought-Knot Seer
+1 Ba Sing Se
+1 Cavern of Souls
+1 Disruptor Flute
+1 Gemstone Caverns
+1 Grafdigger's Cage
+1 Trinisphere
+@@ Nationals Italy 2026|2026-11-22|94360|3-4|Twin Exarch|Marco Rossi|916234
+4 Divining Duelist
+4 Thundertrap Trainer
+3 Ragavan, Nimble Pilferer
+2 Snapcaster Mage
+1 Tamiyo, Inquisitive Student
+4 Flame of Anor
+4 Galvanic Discharge
+3 Counterspell
+2 Consult the Star Charts
+2 Flare of Denial
+2 Lightning Bolt
+2 Sink into Stupor
+2 Spell Snare
+1 Consign to Memory
+1 Minor Misstep
+1 Lorien Revealed
+3 Splinter Twin
+4 Flooded Strand
+4 Island
+4 Steam Vents
+3 Scalding Tarn
+2 Riverpyre Verge
+2 Thundering Falls
+Sideboard
+3 Consign to Memory
+3 Mystical Dispute
+3 Obsidian Charmaw
+2 Blood Moon
+2 Meltdown
+1 Murktide Regent
+1 Relic of Progenitus
+@@ Nationals Italy 2026|2026-11-22|94360|3-4|Yawgmoth|Gabriele Del Tempora|916233
+4 Badgermole Cub
+4 Delighted Halfling
+3 Walking Ballista
+3 Yawgmoth, Thran Physician
+3 Young Wolf
+2 Endurance
+1 Captain Kathryn Janeway
+1 Formidable Speaker
+1 Mole Man, Moloid Master
+1 Ouroboroid
+1 Strangleroot Geist
+4 Agatha's Soul Cauldron
+3 Green Sun's Zenith
+2 Malevolent Rumble
+4 Dredger's Insight
+1 Grist, the Hunger Tide
+1 Dryad Arbor
+4 Verdant Catacombs
+3 Overgrown Tomb
+2 Boseiju, Who Endures
+2 Forest
+2 Spymaster's Vault
+2 Windswept Heath
+1 Ba Sing Se
+1 Ghost Quarter
+1 Shifting Woodland
+1 Swamp
+1 Underground Mortuary
+1 Wooded Foothills
+Sideboard
+1 Ba Sing Se
+1 Ghost Quarter
+3 Fatal Push
+2 Force of Vigor
+2 Thoughtseize
+2 Vexing Bauble
+1 Abrupt Decay
+1 Ashiok, Dream Render
+1 Guerrilla Gorilla
+1 Icetill Explorer
+@@ Nationals Italy 2026|2026-11-22|94360|5-8|Esper Blink|Matteo Palma|916238
+4 Overlord of the Balemurk
+4 Phelia, Exuberant Shepherd
+4 Quantum Riddler
+4 Solitude
+4 Witch Enchanter
+3 Flickerwisp
+2 Emperor of Bones
+1 Boggart Trawler
+1 Orcish Bowmasters
+4 Fatal Push
+2 Ephemerate
+4 Thoughtseize
+2 Pest Control
+2 Teferi, Time Raveler
+4 Flooded Strand
+4 Marsh Flats
+2 Godless Shrine
+2 Plains
+1 Hallowed Fountain
+1 Meticulous Archive
+1 Polluted Delta
+1 Shadowy Backstreet
+1 Swamp
+1 Undercity Sewers
+1 Watery Grave
+Sideboard
+4 Consign to Memory
+3 Sanctum Prelate
+2 Mystical Dispute
+2 Wrath of the Skies
+1 Ashiok, Dream Render
+1 Clarion Conqueror
+1 Sanctifier en-Vec
+1 White Orchid Phantom
 @@ MTGO Challenge 32|2026-11-22|94216|1|Boros Aggro|klien7|915173
 1 Snow-Covered Plains
 4 Ocelot Pride
@@ -910,896 +1999,3 @@ Sideboard
 1 Pick Your Poison
 2 Obsidian Charmaw
 3 Unholy Heat
-@@ MTGO Challenge 32|2026-11-14|93814|1|UrzaTron|Bradykiesling13|912442
-2 Swamp
-4 Ugin, Eye of the Storms
-4 Devourer of Destiny
-3 Glaring Fleshraker
-4 Kozilek's Command
-4 Ugin's Labyrinth
-3 Chalice of the Void
-4 Expedition Map
-4 Karn, the Great Creator
-1 Emrakul, the Promised End
-3 Thought-Knot Seer
-1 All Is Dust
-4 Eldrazi Temple
-4 Urza's Mine
-2 Dismember
-4 Urza's Tower
-4 Mind Stone
-4 Urza's Power Plant
-1 Warping Wail
-Sideboard
-1 Extinguisher Battleship
-2 Disruptor Flute
-1 Torpor Orb
-1 Ensnaring Bridge
-1 The Stone Brain
-1 Cityscape Leveler
-1 Cursed Totem
-1 Walking Ballista
-1 Skysovereign, Consul Flagship
-1 Trinisphere
-1 Liquimetal Coating
-1 Grafdigger's Cage
-1 Tormod's Crypt
-1 The Filigree Sylex
-@@ MTGO Challenge 32|2026-11-13|93794|1|UR Aggro|O_danielakos|912319
-1 Unholy Heat
-1 Tormod's Crypt
-2 Mutagenic Growth
-2 Violent Urge
-4 Mishra's Bauble
-4 Cori-Steel Cutter
-4 Expressive Iteration
-4 Lightning Bolt
-4 Lava Dart
-4 Preordain
-4 Monastery Swiftspear
-4 Dragon's Rage Channeler
-4 Slickshot Show-Off
-1 Thundering Falls
-1 Fiery Islet
-1 Stomping Ground
-2 Mountain
-3 Steam Vents
-3 Wooded Foothills
-3 Bloodstained Mire
-4 Scalding Tarn
-Sideboard
-1 Surgical Extraction
-2 Spell Pierce
-1 Mystical Dispute
-1 Heritage Reclamation
-1 Meltdown
-3 Consign to Memory
-1 Pick Your Poison
-2 Obsidian Charmaw
-3 Unholy Heat
-@@ MTGO Challenge 32|2026-11-12|93719|1|Rakdos Delirium|Pnutz47|911768
-1 Arid Mesa
-1 Blackcleave Cliffs
-4 Bloodstained Mire
-4 Lightning Bolt
-4 Dark Matter Manipulator
-4 Detective's Phoenix
-4 Fear of Missing Out
-3 Flare of Malice
-4 Marsh Flats
-4 Mishra's Bauble
-4 Moonshadow
-4 Street Wraith
-2 Swamp
-4 Nethergoyf
-1 Raucous Theater
-3 Stitcher's Supplier
-4 Thoughtseize
-1 Mountain
-1 Troll of Khazad-dum
-3 Blood Crypt
-Sideboard
-1 Blood Moon
-2 Fatal Push
-2 Glistening Deluge
-1 Inquisition of Kozilek
-2 Ob Nixilis, the Adversary
-1 Nihil Spellbomb
-3 Obsidian Charmaw
-3 Meltdown
-@@ MTGO Challenge 32|2026-11-11|93671|1|Living End|MeninooNey|911444
-1 Stomping Ground
-4 Subtlety
-1 Colossal Skyturtle
-4 Street Wraith
-1 Waker of Waves
-4 Shardless Agent
-4 Misty Rainforest
-3 Generous Ent
-3 Living End
-1 Island
-1 Hedge Maze
-1 Steam Vents
-1 Temple Garden
-1 Forest
-4 Endurance
-1 Sink into Stupor
-1 Thundering Falls
-1 Breeding Pool
-4 Violent Outburst
-1 Commercial District
-4 Wistfulness
-4 Oliphaunt
-1 Sacred Foundry
-1 Valakut Awakening
-4 Force of Negation
-3 Striped Riverwinder
-1 Teferi, Time Raveler
-Sideboard
-2 Teferi, Time Raveler
-4 Mystical Dispute
-4 Clarion Conqueror
-2 Force of Vigor
-1 Brotherhood's End
-1 Faerie Macabre
-1 Ingot Chewer
-@@ MTGO Challenge 32|2026-11-14|93814|2|Amulet Titan|Capriccioso|912437
-4 Primeval Titan
-4 Arboreal Grazer
-2 Forest
-4 Spelunking
-2 Summoner's Pact
-4 Urza's Saga
-1 Dryad Arbor
-1 Tolaria West
-1 Echoing Deeps
-4 Amulet of Vigor
-1 Vesuva
-1 Hanweir Battlements
-1 Otawara, Soaring City
-4 Crumbling Vestige
-4 Simic Growth Chamber
-2 Dryad of the Ilysian Grove
-4 Gruul Turf
-3 Scapeshift
-1 Azusa, Lost but Seeking
-4 Green Sun's Zenith
-3 Boseiju, Who Endures
-1 Yavimaya, Cradle of Growth
-1 Cultivator Colossus
-1 Roiling Canopy
-1 Mirrorpool
-1 Valakut, the Molten Pinnacle
-1 Genesis Device
-Sideboard
-1 Bojuka Bog
-1 Skyline Cascade
-1 Thrun, the Last Troll
-3 Dismember
-2 Trinisphere
-2 Force of Vigor
-1 Vexing Bauble
-1 Ba Sing Se
-1 Icetill Explorer
-1 Aftermath Analyst
-1 Endurance
-@@ MTGO Challenge 32|2026-11-12|93719|2|Instant Reanimator|Rvng|911763
-1 Faithful Mending
-1 March of Otherworldly Light
-2 Prismatic Ending
-2 Force of Negation
-4 Goryo's Vengeance
-4 Thoughtseize
-4 Ephemerate
-2 Quantum Riddler
-2 Fallaji Archaeologist
-2 Griselbrand
-3 Emperor of Bones
-4 Solitude
-4 Psychic Frog
-4 Atraxa, Grand Unifier
-1 Undercity Sewers
-1 Swamp
-1 Overgrown Tomb
-1 Shadowy Backstreet
-1 Watery Grave
-1 Godless Shrine
-1 Island
-1 Plains
-1 Meticulous Archive
-1 Hallowed Fountain
-3 Flooded Strand
-4 Polluted Delta
-4 Marsh Flats
-Sideboard
-2 Celestial Purge
-2 Teferi, Time Raveler
-3 Wrath of the Skies
-3 Mystical Dispute
-4 Consign to Memory
-1 Quantum Riddler
-@@ MTGO Challenge 32|2026-11-11|93671|2|Pinnacle Affinity|Tinker147|911443
-4 Engineered Explosives
-2 Island
-2 Shivan Reef
-1 Welding Jar
-1 Steam Vents
-4 Mishra's Bauble
-3 Claws of Gix
-1 Pithing Needle
-1 Salvage Titan
-3 Preordain
-4 Mox Opal
-4 Tormod's Crypt
-4 Spirebluff Canal
-2 Metallic Rebuke
-4 Fiery Islet
-1 Emry, Lurker of the Loch
-1 Shadowspear
-4 Urza's Saga
-1 Sink into Stupor
-4 Kappa Cannoneer
-4 Pinnacle Emissary
-4 Weapons Manufacturing
-1 Skateboard
-Sideboard
-1 Metallic Rebuke
-1 Emry, Lurker of the Loch
-2 Galvanic Blast
-1 Whipflare
-1 Grafdigger's Cage
-2 Swan Song
-1 Abrade
-2 Damping Sphere
-1 Cursed Totem
-3 Consign to Memory
-@@ MTGO Challenge 32|2026-11-14|93814|3-4|Scepter Chant|nahuel10|912440
-4 Silence
-4 Day's Undoing
-3 Preordain
-4 Solitude
-1 Geier Reach Sanitarium
-2 Polluted Delta
-2 Plains
-2 Island
-2 Meticulous Archive
-1 Monumental Henge
-4 Narset, Parter of Veils
-4 Orim's Chant
-1 Otawara, Soaring City
-2 Hallowed Fountain
-3 Prismatic Ending
-1 Razorgrass Ambush
-1 Godless Shrine
-1 Sink into Stupor
-4 Flooded Strand
-4 Teferi, Time Raveler
-1 Thundering Falls
-3 Arid Mesa
-1 Isochron Scepter
-2 Wrath of the Skies
-2 Erode
-1 Celestial Colonnade
-Sideboard
-3 Consign to Memory
-3 Mystical Dispute
-3 Sanctifier en-Vec
-2 The Wandering Emperor
-4 Sanctum Prelate
-@@ MTGO Challenge 32|2026-11-13|93794|3-4|Broodscale Bloodchief|Capitano_CL|912317
-4 Basking Broodscale
-4 Eldrazi Temple
-1 Shifting Woodland
-2 Devourer of Destiny
-4 Sowing Mycospawn
-4 Ancient Stirrings
-1 Gemstone Caverns
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-1 Soul-Guide Lantern
-4 Ugin's Labyrinth
-1 Springleaf Drum
-2 Sire of Seven Deaths
-4 Urza's Saga
-1 Vexing Bauble
-1 Talisman of Resilience
-2 Blade of the Bloodchief
-4 Emrakul, the Promised End
-6 Forest
-3 Dismember
-2 Boseiju, Who Endures
-Sideboard
-1 Vexing Bauble
-2 Nature's Claim
-3 Thought-Knot Seer
-1 Cavern of Souls
-1 Grafdigger's Cage
-1 Pithing Needle
-2 The Stone Brain
-2 Chalice of the Void
-2 Trinisphere
-@@ MTGO Challenge 32|2026-11-12|93719|3-4|Landless Belcher|Pafru|911773
-4 Goblin Charbelcher
-3 Legion Leadership
-4 Sundering Eruption
-4 Pinnacle Monk
-4 Witch Enchanter
-1 Razorgrass Ambush
-1 Brotherhood's End
-3 March of Reckless Joy
-4 Ragavan, Nimble Pilferer
-4 Desperate Ritual
-4 Pyretic Ritual
-2 Talisman of Conviction
-4 Irencrag Feat
-4 Shatterskull Smashing
-2 Spikefield Hazard
-2 Strike It Rich
-1 Bonecrusher Giant
-3 Stormscale Scion
-2 Fable of the Mirror-Breaker
-4 Blood Moon
-Sideboard
-1 Brotherhood's End
-1 Bonecrusher Giant
-1 Mountain
-1 Orim's Chant
-2 Wear/Tear
-3 Obsidian Charmaw
-1 Sire of Seven Deaths
-1 Magus of the Moon
-3 Vexing Bauble
-1 Untimely Malfunction
-@@ MTGO Challenge 32|2026-11-11|93726|3-4|Mardu Aggro|NuBlkAu|911807
-2 Practiced Offense
-4 Lightning Bolt
-4 Flare of Malice
-4 Mishra's Bauble
-4 Thoughtseize
-1 Troll of Khazad-dum
-4 Hardened Academic
-4 Dark Matter Manipulator
-4 Detective's Phoenix
-4 Moonshadow
-4 Nethergoyf
-4 Street Wraith
-1 Arid Mesa
-1 Sacred Foundry
-1 Verdant Catacombs
-1 Raucous Theater
-1 Swamp
-1 Shadowy Backstreet
-1 Mountain
-1 Godless Shrine
-2 Marsh Flats
-3 Blood Crypt
-4 Bloodstained Mire
-Sideboard
-2 Break the Ice
-2 Damping Sphere
-2 Toxic Deluge
-3 Wear/Tear
-2 Kataki, War's Wage
-4 Leyline of the Void
-@@ MTGO Challenge 32|2026-11-14|93814|5-8|Rakdos Aggro|DragonFodder|912436
-1 Case of the Crimson Pulse
-2 Village Rites
-2 Corrupted Conviction
-2 Fatal Push
-2 Unholy Heat
-4 Lightning Bolt
-4 Faithless Looting
-4 Mishra's Bauble
-4 Flare of Malice
-2 Orcish Bowmasters
-4 Bloodghast
-4 Stitcher's Supplier
-4 Nethergoyf
-4 Moonshadow
-1 Wooded Foothills
-1 Spymaster's Vault
-2 Mountain
-2 Polluted Delta
-2 Raucous Theater
-3 Swamp
-3 Blood Crypt
-4 Bloodstained Mire
-Sideboard
-1 Path of Peril
-2 Magus of the Moon
-2 Vexing Bauble
-2 Extract the Truth
-3 Obsidian Charmaw
-3 Rakdos Charm
-2 Brotherhood's End
-@@ MTGO Challenge 32|2026-11-14|93814|5-8|Reanimator|WestvalePreacher|912439
-4 Archon of Cruelty
-3 Emperor of Bones
-4 Ephemerate
-4 Faithful Mending
-1 Watery Grave
-1 Undercity Sewers
-4 Solitude
-1 Swamp
-1 Shadowy Backstreet
-4 Persist
-4 Quantum Riddler
-4 Flooded Strand
-4 Prismatic Ending
-4 Marsh Flats
-1 Meticulous Archive
-4 Psychic Frog
-1 Hallowed Fountain
-1 Godless Shrine
-4 Thoughtseize
-1 Island
-1 Plains
-4 Polluted Delta
-Sideboard
-3 Break the Ice
-4 Consign to Memory
-4 Wrath of the Skies
-4 Force of Negation
-@@ MTGO Challenge 32|2026-11-13|93794|5-8|Boros Aggro|jdenora|912329
-4 Ajani, Nacatl Pariah
-4 Arid Mesa
-1 Dalkovan Encampment
-4 Marsh Flats
-4 Flooded Strand
-4 Galvanic Discharge
-4 Goblin Bombardment
-4 Guide of Souls
-1 Mountain
-3 Lightning Bolt
-1 Blood Moon
-1 Elegant Parlor
-4 Seasoned Pyromancer
-4 Ragavan, Nimble Pilferer
-1 Thraben Charm
-4 Ocelot Pride
-2 Plains
-4 Voice of Victory
-3 Sacred Foundry
-2 Arena of Glory
-1 Haliya, Guided by Light
-Sideboard
-1 Blood Moon
-1 The Legend of Roku
-2 Wrath of the Skies
-2 High Noon
-3 Obsidian Charmaw
-1 Vexing Bauble
-2 Wear/Tear
-2 Celestial Purge
-1 Surgical Extraction
-@@ MTGO Challenge 32|2026-11-12|93719|5-8|Allosaurus Combo|JPA93|911764
-4 Allosaurus Rider
-1 Xenagos, God of Revels
-1 Ureni, the Song Unending
-1 Breeding Pool
-1 Bridgeworks Battle
-4 Summoner's Pact
-1 Polluted Delta
-4 Eldritch Evolution
-3 Pact of Negation
-1 Flooded Strand
-2 Generous Ent
-1 Nourishing Shoal
-4 Misty Rainforest
-3 Hedge Maze
-1 Hooting Mandrills
-1 Griselbrand
-4 Neoform
-3 Ghalta, Stampede Tyrant
-1 Endurance
-4 Planar Genesis
-4 Disciple of Freyalise
-1 Scalding Tarn
-1 Snow-Covered Forest
-1 Snow-Covered Island
-4 Consign to Memory
-1 Boseiju, Who Endures
-1 Veil of Summer
-1 Wooded Foothills
-1 Atraxa, Grand Unifier
-Sideboard
-2 Hooting Mandrills
-3 Veil of Summer
-2 Nature's Claim
-1 Into the Flood Maw
-4 Mystical Dispute
-2 Natural State
-1 Elesh Norn, Grand Cenobite
-@@ MTGO Challenge 32|2026-11-12|93719|5-8|UW Control|Gerardo94|911766
-4 Orim's Chant
-1 The Theorist, Jace Beleren
-2 Erode
-2 Consult the Star Charts
-1 Floodfarm Verge
-2 Sink into Stupor
-1 Monumental Henge
-1 Thundering Falls
-2 Meticulous Archive
-1 Otawara, Soaring City
-4 Teferi, Time Raveler
-3 Arid Mesa
-2 Plains
-1 Force of Negation
-2 Island
-1 Mystic Gate
-4 Silence
-1 Preordain
-1 Godless Shrine
-4 Flooded Strand
-1 Polluted Delta
-4 Day's Undoing
-1 Geier Reach Sanitarium
-4 Narset, Parter of Veils
-2 Prismatic Ending
-2 Wrath of the Skies
-4 Solitude
-2 Hallowed Fountain
-Sideboard
-2 Wrath of the Skies
-4 Mystical Dispute
-1 Kaheera, the Orphanguard
-3 Sanctifier en-Vec
-2 Consign to Memory
-3 Sanctum Prelate
-@@ MTGO Challenge 32|2026-11-11|93726|5-8|Esper Blink|BienTech|911820
-1 Boggart Trawler
-3 Fatal Push
-2 Ephemerate
-4 Marsh Flats
-4 Overlord of the Balemurk
-4 Thoughtseize
-4 Solitude
-1 Hallowed Fountain
-2 Pest Control
-1 Meticulous Archive
-4 Quantum Riddler
-2 Teferi, Time Raveler
-1 Swamp
-1 Polluted Delta
-2 Plains
-1 Shadowy Backstreet
-4 Flooded Strand
-3 Flickerwisp
-1 Undercity Sewers
-1 Watery Grave
-4 Witch Enchanter
-3 Emperor of Bones
-1 Consign to Memory
-1 Godless Shrine
-1 Bleachbone Verge
-4 Phelia, Exuberant Shepherd
-Sideboard
-1 Pest Control
-3 Consign to Memory
-3 High Noon
-2 Nihil Spellbomb
-1 Elesh Norn, Mother of Machines
-2 Clarion Conqueror
-3 White Orchid Phantom
-@@ MTGO Challenge 32|2026-11-11|93726|5-8|UR Cutter Prowess|HolaChico|911821
-4 Mishra's Bauble
-1 Bloodstained Mire
-4 Preordain
-4 Expressive Iteration
-2 Fiery Islet
-4 Cori-Steel Cutter
-4 Mutagenic Growth
-4 Lightning Bolt
-4 Monastery Swiftspear
-4 Lava Dart
-2 Wooded Foothills
-3 Slickshot Show-Off
-3 Mountain
-1 Thundering Falls
-1 Violent Urge
-4 Dragon's Rage Channeler
-3 Scalding Tarn
-3 Arid Mesa
-2 Pompous Battlemage
-3 Steam Vents
-Sideboard
-2 Tormod's Crypt
-1 Into the Flood Maw
-1 Meltdown
-1 Spell Pierce
-4 Unholy Heat
-2 Spell Snare
-4 Consign to Memory
-@@ MTGO Challenge 32|2026-11-14|93814|3-4|Pinnacle Affinity|xfile|912446
-1 Welding Jar
-3 Emry, Lurker of the Loch
-4 Tormod's Crypt
-4 Fiery Islet
-1 Steam Vents
-4 Spirebluff Canal
-4 Metallic Rebuke
-2 Shivan Reef
-2 Preordain
-4 Pinnacle Emissary
-1 Pithing Needle
-4 Mox Opal
-1 Shadowspear
-4 Mishra's Bauble
-1 Skateboard
-4 Kappa Cannoneer
-2 Island
-4 Engineered Explosives
-4 Urza's Saga
-4 Weapons Manufacturing
-2 Claws of Gix
-Sideboard
-3 Consign to Memory
-2 Swan Song
-2 Mystical Dispute
-3 Obsidian Charmaw
-2 Shattering Spree
-2 Galvanic Blast
-1 Vexing Bauble
-@@ MTGO Challenge 32|2026-11-13|93794|2|Rakdos Delirium|MisterTwin|912328
-4 Thoughtseize
-2 Swamp
-4 Street Wraith
-1 Raucous Theater
-4 Dark Matter Manipulator
-1 Nihil Spellbomb
-1 Fatal Push
-4 Fear of Missing Out
-1 Mountain
-4 Marsh Flats
-4 Mishra's Bauble
-4 Moonshadow
-4 Lightning Bolt
-4 Nethergoyf
-4 Detective's Phoenix
-4 Bloodstained Mire
-1 Blood Moon
-3 Blood Crypt
-1 Blackcleave Cliffs
-1 Arid Mesa
-2 Unholy Heat
-2 Troll of Khazad-dum
-Sideboard
-1 Nihil Spellbomb
-2 Fatal Push
-1 Blood Moon
-2 Ob Nixilis, the Adversary
-2 Glistening Deluge
-2 Meltdown
-1 Inquisition of Kozilek
-1 Ingot Chewer
-3 Obsidian Charmaw
-@@ MTGO Challenge 32|2026-11-13|93794|3-4|Pinnacle Affinity|Walker735|912326
-4 Kappa Cannoneer
-4 Tormod's Crypt
-4 Fiery Islet
-4 Mishra's Bauble
-2 Claws of Gix
-4 Mox Opal
-2 Shivan Reef
-4 Pinnacle Emissary
-1 Pithing Needle
-1 Welding Jar
-1 Shadowspear
-4 Spirebluff Canal
-3 Emry, Lurker of the Loch
-1 Skateboard
-2 Island
-4 Weapons Manufacturing
-1 Steam Vents
-4 Urza's Saga
-2 Preordain
-4 Metallic Rebuke
-4 Engineered Explosives
-Sideboard
-2 Shattering Spree
-3 Consign to Memory
-2 Galvanic Blast
-1 Vexing Bauble
-2 Swan Song
-2 Mystical Dispute
-3 Obsidian Charmaw
-@@ MTGO Challenge 32|2026-11-12|93719|3-4|Broodscale Bloodchief|Redman1034|911776
-4 Basking Broodscale
-3 Dismember
-1 Ba Sing Se
-2 Devourer of Destiny
-4 Eldrazi Temple
-4 Ancient Stirrings
-1 Gemstone Caverns
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-1 Soul-Guide Lantern
-4 Sowing Mycospawn
-1 Springleaf Drum
-4 Ugin's Labyrinth
-4 Urza's Saga
-1 Vexing Bauble
-1 Talisman of Resilience
-2 Blade of the Bloodchief
-2 Boseiju, Who Endures
-2 Sire of Seven Deaths
-4 Emrakul, the Promised End
-6 Forest
-Sideboard
-1 Gemstone Caverns
-1 Vexing Bauble
-3 Trinisphere
-2 Nature's Claim
-2 Thought-Knot Seer
-1 Cavern of Souls
-1 Grafdigger's Cage
-2 The Stone Brain
-2 Engineered Explosives
-@@ MTGO Challenge 32|2026-11-11|93726|1|Rakdos Delirium|rastaf|911806
-3 Stitcher's Supplier
-3 Flare of Malice
-3 Blood Crypt
-4 Moonshadow
-4 Detective's Phoenix
-1 Raucous Theater
-4 Fear of Missing Out
-4 Dark Matter Manipulator
-4 Marsh Flats
-4 Street Wraith
-1 Troll of Khazad-dum
-2 Swamp
-4 Nethergoyf
-4 Lightning Bolt
-4 Thoughtseize
-1 Arid Mesa
-1 Mountain
-4 Bloodstained Mire
-1 Blackcleave Cliffs
-4 Mishra's Bauble
-Sideboard
-2 Ob Nixilis, the Adversary
-1 Inquisition of Kozilek
-1 Blood Moon
-1 Nihil Spellbomb
-3 Obsidian Charmaw
-3 Meltdown
-2 Fatal Push
-2 Glistening Deluge
-@@ MTGO Challenge 32|2026-11-11|93726|2|Amulet Titan|reidq7|911819
-2 Summoner's Pact
-3 Gruul Turf
-4 Crumbling Vestige
-3 Boseiju, Who Endures
-3 Primeval Titan
-1 Cultivator Colossus
-4 Scapeshift
-4 Arboreal Grazer
-1 Hanweir Battlements
-2 Malevolent Rumble
-1 Mirrorpool
-1 Otawara, Soaring City
-1 Roiling Canopy
-1 Echoing Deeps
-1 Dryad Arbor
-4 Spelunking
-4 Amulet of Vigor
-4 Urza's Saga
-1 Yavimaya, Cradle of Growth
-1 Tolaria West
-4 Simic Growth Chamber
-1 Vesuva
-4 Green Sun's Zenith
-3 Forest
-2 Genesis Device
-Sideboard
-1 Otawara, Soaring City
-3 Trinisphere
-1 Bojuka Bog
-1 Sowing Mycospawn
-3 Dismember
-1 Force of Vigor
-2 Ba Sing Se
-1 Thrun, the Last Troll
-1 Endurance
-1 Aftermath Analyst
-@@ MTGO Challenge 32|2026-11-11|93726|3-4|Broodscale Bloodchief|Fransadness|911818
-2 Blade of the Bloodchief
-4 Basking Broodscale
-2 Boseiju, Who Endures
-3 Dismember
-2 Devourer of Destiny
-4 Eldrazi Temple
-4 Emrakul, the Promised End
-6 Forest
-1 Gemstone Caverns
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-1 Shifting Woodland
-2 Sire of Seven Deaths
-1 Soul-Guide Lantern
-4 Sowing Mycospawn
-1 Springleaf Drum
-1 Cavern of Souls
-4 Ugin's Labyrinth
-4 Urza's Saga
-1 Vexing Bauble
-4 Ancient Stirrings
-Sideboard
-1 Vexing Bauble
-2 Nature's Claim
-1 Grafdigger's Cage
-2 Chalice of the Void
-1 Thief of Existence
-3 Thought-Knot Seer
-2 Trinisphere
-2 Warping Wail
-1 Pithing Needle
-@@ MTGO Challenge 32|2026-11-11|93671|3-4|Rakdos Delirium|rastaf|911430
-2 Troll of Khazad-dum
-4 Street Wraith
-1 Raucous Theater
-4 Bloodstained Mire
-4 Dark Matter Manipulator
-1 Mountain
-4 Moonshadow
-4 Mishra's Bauble
-4 Marsh Flats
-4 Lightning Bolt
-4 Fear of Missing Out
-1 Fatal Push
-4 Nethergoyf
-1 Nihil Spellbomb
-4 Detective's Phoenix
-1 Blood Moon
-3 Blood Crypt
-1 Arid Mesa
-2 Unholy Heat
-1 Blackcleave Cliffs
-2 Swamp
-4 Thoughtseize
-Sideboard
-2 Fatal Push
-1 Nihil Spellbomb
-1 Blood Moon
-2 Glistening Deluge
-1 Ingot Chewer
-1 Inquisition of Kozilek
-2 Meltdown
-3 Obsidian Charmaw
-2 Ob Nixilis, the Adversary
-@@ MTGO Challenge 32|2026-11-11|93671|3-4|Scepter Chant|nahuel10|911434
-4 Silence
-4 Day's Undoing
-3 Preordain
-4 Solitude
-1 Geier Reach Sanitarium
-2 Polluted Delta
-2 Plains
-2 Island
-2 Meticulous Archive
-1 Monumental Henge
-4 Narset, Parter of Veils
-4 Orim's Chant
-1 Otawara, Soaring City
-2 Hallowed Fountain
-3 Prismatic Ending
-1 Razorgrass Ambush
-1 Godless Shrine
-1 Sink into Stupor
-4 Flooded Strand
-4 Teferi, Time Raveler
-1 Thundering Falls
-3 Arid Mesa
-1 Isochron Scepter
-2 Wrath of the Skies
-2 Erode
-1 Celestial Colonnade
-Sideboard
-3 Consign to Memory
-3 Mystical Dispute
-3 Sanctifier en-Vec
-2 The Wandering Emperor
-4 Sanctum Prelate

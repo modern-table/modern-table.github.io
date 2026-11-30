@@ -23,9 +23,11 @@ Arena of Glory
 Arid Archway
 Arid Mesa
 Artist's Talent
+Ashaya, Soul of the Wild
 Ashiok, Dream Render
 Assassin's Trophy
 Atraxa, Grand Unifier
+Avatar of Burgeoning Echoes
 Aven Mindcensor
 Avengers Disassembled
 Azusa, Lost but Seeking
@@ -69,10 +71,12 @@ Bridgeworks Battle
 Brotherhood's End
 Burning Inquiry
 Captain James T. Kirk
+Captain Kathryn Janeway
 Carrion Feeder
 Case of the Crimson Pulse
 Castle Ardenvale
 Castle Garenbrig
+Castle Locthwain
 Castle Vantress
 Cauldron Familiar
 Cavern of Souls
@@ -125,6 +129,8 @@ Dauthi Voidwalker
 Day's Undoing
 Dead // Gone
 Deafening Silence
+Deep Space 9
+Defense Grid
 Deflecting Palm
 Delighted Halfling
 Delney, Streetwise Lookout
@@ -139,10 +145,12 @@ Dismember
 Dispatch
 Disrupting Shoal
 Disruptor Flute
+Divining Duelist
 Doorkeeper Thrull
 Dragon's Rage Channeler
 Drannith Magistrate
 Dreams of Steel and Oil
+Dredger's Insight
 Dress Down
 Drown in the Loch
 Dryad Arbor
@@ -185,6 +193,7 @@ Faerie Macabre
 Faithful Mending
 Faithless Looting
 Fallaji Archaeologist
+Farseek
 Fatal Push
 Fear of Missing Out
 Federation Outpost
@@ -216,12 +225,14 @@ Fractured Sanity
 Gaddock Teeg
 Galvanic Blast
 Galvanic Discharge
+Galvanic Relay
 Geier Reach Sanitarium
 Gemstone Caverns
 Generous Ent
 Genesis Device
 Get Lost
 Ghalta, Stampede Tyrant
+Ghost Quarter
 Giant's Boulder
 Gilded Goose
 Glaring Fleshraker
@@ -258,7 +269,9 @@ Haywire Mite
 Hedge Maze
 Hedron Crab
 Heritage Reclamation
+Heroic Intervention
 Hex Magic
+Hexhaven Invigorator
 Hidetsugu Consumes All
 High Noon
 Hollow One
@@ -274,6 +287,7 @@ Indomitable Creativity
 Inevitable Betrayal
 Ingot Chewer
 Inquisition of Kozilek
+Insidious Fungus
 Inspiring Vantage
 Into the Flood Maw
 Iona, Shield of Emeria
@@ -292,6 +306,7 @@ Kataki, War's Wage
 Keen-Eyed Curator
 Ketramose, the New Dawn
 Ketria Triome
+Khan, Vengeful Heart
 Kolaghan's Command
 Kor Firewalker
 Kozilek's Command
@@ -331,6 +346,8 @@ Meltdown
 Metallic Rebuke
 Meticulous Archive
 Mind Stone
+Mine Collapse
+Minor Misstep
 Mirrorpool
 Mishra's Bauble
 Mistcaller
@@ -338,6 +355,7 @@ Mistrise Village
 Misty Rainforest
 Mjolnir, Hammer of Thor
 Mockingbird
+Mole Man, Moloid Master
 Molten Collapse
 Monastery Swiftspear
 Monumental Henge
@@ -361,6 +379,7 @@ Necromentia
 Neoform
 Nethergoyf
 Nettlecyst
+Nexus of Becoming
 Nihil Spellbomb
 Nishoba Brawler
 Nissa, Resurgent Animist
@@ -422,10 +441,12 @@ Rakdos Charm
 Ral, Monsoon Mage
 Ranger-Captain of Eos
 Raph & Mikey, Troublemakers
+Ratchet Bomb
 Raucous Theater
 Ravenous Robots
 Razorgrass Ambush
 Razortide Bridge
+Realm of Koh
 Reckless Impulse
 Reclamation Sage
 Recruiter of the Guard
@@ -442,6 +463,7 @@ Rough // Tumble
 Ruby Medallion
 Ruin Crab
 Sacred Foundry
+Sakura-Tribe Elder
 Salvage Titan
 Samwise Gamgee
 Sanctifier en-Vec
@@ -465,9 +487,12 @@ Settle the Wreckage
 Shadowspear
 Shadowy Backstreet
 Shang-Chi, Master of Kung Fu
+Shape Anew
 Shardless Agent
+Shatter Assumptions
 Shattering Spree
 Shatterskull Smashing
+Sheltered Thicket
 Sheoldred's Edict
 Sheoldred, the Apocalypse
 Shifting Woodland
@@ -504,6 +529,8 @@ Spell Snare
 Spelunking
 Spikefield Hazard
 Spirebluff Canal
+Splinter Twin
+Springheart Nantuko
 Springleaf Drum
 Spymaster's Vault
 Starfield Shepherd
@@ -519,6 +546,7 @@ Stomping Ground
 Stone of Erech
 Stormchaser's Talent
 Stormscale Scion
+Strangleroot Geist
 Strategic Betrayal
 Street Wraith
 Strike It Rich
@@ -556,6 +584,7 @@ Temple Garden
 Temporary Lockdown
 Terrasymbiosis
 Territorial Kavu
+Test of Courage
 Test of Talents
 The Echoverse Fulcrum
 The Filigree Sylex
@@ -576,8 +605,10 @@ Thought-Knot Seer
 Thoughtcast
 Thoughtseize
 Thraben Charm
+Thraben Inspector
 Thrun, the Last Troll
 Thundering Falls
+Thundertrap Trainer
 Timeline Culler
 Tolaria West
 Tormod's Crypt
@@ -591,6 +622,7 @@ Tunnel Ignus
 Twinned Vision
 Tyvar, Jubilant Brawler
 Tyvar, the Pummeler
+U.S.S. Voyager, Lone Wanderer
 Ugin's Labyrinth
 Ugin, Eye of the Storms
 Ulamog, the Ceaseless Hunger
@@ -650,6 +682,7 @@ Witch Enchanter
 Witherbloom Charm
 Wonder
 Wooded Foothills
+World Breaker
 Wrath of God
 Wrath of the Skies
 Wrenn and Six
