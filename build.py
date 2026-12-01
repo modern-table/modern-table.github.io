@@ -16,12 +16,17 @@ for line in open('src/decks.txt', encoding='utf-8'):
 def placenum(p):
     m=re.match(r'\d+',p); return int(m.group()) if m else 99
 decks.sort(key=lambda d:(-int(d['date'].replace('-','')), -int(d['tid'] or 0), placenum(d['place'])))
-out=[]; bad=0
+# The Modern banned list (src/banned.txt, one name per line): a tournament deck running a banned card is left out (2026-11-30: Basking
+# Broodscale and Malevolent Rumble banned, so lists from before the ban stop showing up), and the list is built into the Modern Table page as BANNED.
+BANNED=[l.strip() for l in open('src/banned.txt', encoding='utf-8') if l.strip() and not l.lstrip().startswith('#')]
+_bk={n.lower() for n in BANNED}
+def _banned_in(d): return sorted({n for n in list(d['main'])+list(d['side']) if n.strip().lower() in _bk or re.split(r'\s*/{1,2}\s*', n.strip().lower())[0] in _bk})
+out=[]; bad=0; banned_out=0
 for d in decks:
-    m=sum(d['main'].values()); s=sum(d['side'].values())
-    ok = m>=60 and s<=15
-    print(f"{d['date']} {d['place']:4} {d['arch'][:28]:28} {d['pilot'][:18]:18} main={m} side={s}{'' if ok else '  <-- DROPPED'}")
-    if not ok: bad+=1; continue
+    m=sum(d['main'].values()); s=sum(d['side'].values()); bn=_banned_in(d)
+    ok = m>=60 and s<=15 and not bn
+    print(f"{d['date']} {d['place']:4} {d['arch'][:28]:28} {d['pilot'][:18]:18} main={m} side={s}{'' if ok else '  <-- DROPPED'+(' (banned: '+', '.join(bn)+')' if bn else '')}")
+    if not ok: bad+=1; banned_out+=bool(bn); continue
     d['main']=[[n,c] for n,c in d['main'].items()]; d['side']=[[n,c] for n,c in d['side'].items()]
     out.append(d)
 if len(out)<10: sys.exit(f'Only {len(out)} valid decks; refusing to build.')
@@ -81,11 +86,13 @@ if len(learned)!=_before or not os.path.exists('src/learned.txt'):
         for k in sorted(learned): f.write(learned[k]+'\n')
     print(f'src/learned.txt: {len(learned)} names ({len(learned)-_before} new)')
 assert '/*__LEARNED__*/[]' in src
+assert '/*__BANNED__*/[]' in src
+src=src.replace('/*__BANNED__*/[]', json.dumps(BANNED, ensure_ascii=False))
 src=src.replace('/*__LEARNED__*/[]', json.dumps(sorted(learned), ensure_ascii=False).replace('</','<\\/'))
 html=src.replace('/*__DECKS__*/[]',json.dumps(out,separators=(',',':'),ensure_ascii=False)).replace('/*__CARDS__*/{}',json.dumps(cards,separators=(',',':'),ensure_ascii=False).replace('</','<\\/')).replace('/*__PEERJS__*/',peer)
 open('index.html','w', encoding='utf-8').write(html)
 ver=re.search(r"const VERSION = '([^']+)'", src).group(1)
-print(f'built index.html: {len(html)//1024} KB, {len(out)} decks, {bad} dropped, version {ver}, cards built in for {len(have)} of {len(need)} names')
+print(f'built index.html: {len(html)//1024} KB, {len(out)} decks, {bad} dropped ({banned_out} for banned cards), version {ver}, cards built in for {len(have)} of {len(need)} names')
 
 # The phone table (m/, since v5.29): the same page plus src/mobile.css and src/mobile.js, which re-lay the table out for a phone held sideways
 # and turn taps into the phone's gestures. Nothing in index.html changes: the phone layer is only in m/index.html. Paths to the repo's own

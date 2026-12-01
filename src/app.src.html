@@ -817,7 +817,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.47';
+const VERSION = 'v5.48';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -833,6 +833,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.48','Nov 30',"Basking Broodscale and Malevolent Rumble are banned in Modern as of today. Tournament decks running them are gone from This week's decks (and Game Night), the deck editor won't add them, and playing a saved deck that has them asks first: go back and fix it, or play on as a playtest."],
   ['v5.47','Nov 30',"This week's new cards from the tournament decks now play themselves: Ashaya, Soul of the Wild (your creatures are Forests), Captain Kathryn Janeway, Castle Locthwain, Deep Space 9, Dredger's Insight, Insidious Fungus (choose its mode as you activate it), Khan, Vengeful Heart (cast it from exile), Mole Man's Moloids, Nexus of Becoming, Realm of Koh's Spirits, Shape Anew, Shatter Assumptions, Splinter Twin, Springheart Nantuko, Thundertrap Trainer (offspring in the payment window) and U.S.S. Voyager. Spacecraft counters are now charge counters, not +1/+1 counters, and their \"N+\" abilities switch on once they have enough (Extinguisher Battleship was getting +1/+1 for each)."],
   ['v5.46','Nov 29',"Life gained from several sources at once now counts as separate gains, as the rules say: two lifelink creatures dealing combat damage together trigger Ajani Resolute, Ajani's Pridemate and other \"whenever you gain life\" cards twice, not once. Life gained in the same step that you take damage (a lifelink blocker while you're hit) now triggers them too."],
   ['v5.45','Nov 26',"The tour is now three tours. Getting started (about a minute) shows the front page and the decks and sits you down at a practice table. How to play (about three minutes) sets up a game in progress, Boros Aggro against Practice's UR Aggro, and plays part of a turn with you: a land, paying for a spell, a trigger, your friend's OK, an attack and a block. And Tour the deck editor, beside Modify this deck on the deck screen, shows how to change a list. Both new-player tours are on the front page; ☰ → Take the tour opens How to play."],
@@ -1235,6 +1236,9 @@ const ALIASES = /*__ALIASES__*/{};
    cards printed in the Draft Table's ready sets (READY_SETS, read from src/draft.src.html by the build), basic lands and cards with no rules text.
    Any other card can be played, by hand where needed, and carries a violet ring (.unlr) with a legend under the game log. */
 const READY_SETS = /*__READY__*/[], READY_NAMES = new Set(/*__READYN__*/[]);   // the ready cubes' card names
+const BANNED = new Set((/*__BANNED__*/[]).map(n=>n.toLowerCase()));   // v5.48: the Modern banned list (src/banned.txt, built in by build.py; Basking Broodscale and Malevolent Rumble since 2026-11-30)
+const isBanned = n => { const k=String(n||'').trim().toLowerCase(); return !!k && (BANNED.has(k) || BANNED.has(k.split(/\s*\/{1,2}\s*/)[0])); };
+const bannedIn = d => [...new Set([...(d.main||[]), ...(d.side||[])].map(([n])=>n).filter(isBanned))];
 const LEARNED = new Set(/*__LEARNED__*/[]);   // v4.132: every card that has been in a built-in tournament deck (src/learned.txt, kept by build.py), learned even after the refresh drops it
 const learnedK = k => { if(!k || BAKED[k]) return true; const e=DB[k]; if(!e) return true; { const n=String(e.n||'').toLowerCase(), f=n.split(' // ')[0], kf=String(k).split(' // ')[0]; if(BAKED[n] || BAKED[f] || BAKED[kf]) return true; }  /* v4.50: a double-faced card named in full or by printing is baked under its front face */ if(READY_SETS.includes(e.set) || READY_NAMES.has(String(e.n||'').toLowerCase()) || READY_NAMES.has(k)) return true; { const n=String(e.n||'').toLowerCase(); if(LEARNED.has(k) || LEARNED.has(n) || LEARNED.has(n.split(' // ')[0]) || LEARNED.has(String(k).split(' // ')[0])) return true; } if(/\bBasic\b[^—]*\bLand\b/.test(e.t||'')) return true; return !e.tmp && !String(e.o||'').replace(/\([^)]*\)/g,'').trim(); };
 const unlearned = c => !!c && !!c.k && !c.tok && !c.cu && !c.fd && !learnedK(c.k);
@@ -9467,7 +9471,7 @@ function paintUnl(){ const el=$('#unlBox'); if(!el) return; const seen=new Set()
 const BASIC_RE=/^(?:Snow-Covered )?(?:Plains|Island|Swamp|Mountain|Forest)$|^Wastes$/i;
 const isLimited = d => Object.keys((d&&d.art)||{}).length>0;
 function deckIssues(d){ const m=deckCount(d.main), s=deckCount(d.side), w=[];
-  if(isLimited(d)){ if(m<40) w.push(`${m}-card main deck`); } else { if(m<60) w.push(`${m}-card main deck`); if(s>15) w.push(`${s} sideboard cards`); } return w; }
+  if(isLimited(d)){ if(m<40) w.push(`${m}-card main deck`); } else { if(m<60) w.push(`${m}-card main deck`); if(s>15) w.push(`${s} sideboard cards`); const bn=bannedIn(d); if(bn.length) w.push(`banned ${bn.length>1?'cards':'card'} (${bn.join(', ')})`); } return w; }
 /* Play this deck: a deck that isn't tournament legal asks first; "I'm playtesting" plays it and puts a note in my box (G.me.ptest, published) */
 function playDeck(d, name, btn, msgEl, fix){ const w=deckIssues(d);
   const go=async pt=>{ if(btn) btn.disabled=true; if(msgEl) msgEl.textContent='Fetching cards…'; await loadDeck(d, name, (a,t)=>{ if(msgEl) msgEl.textContent=`Fetching cards ${a}/${t}…`; });
@@ -9475,7 +9479,7 @@ function playDeck(d, name, btn, msgEl, fix){ const w=deckIssues(d);
     if(missingCards().length){ toast('Scryfall is not answering, so some cards show as text for now. Their images will fill in when it answers.'); retryMissing(); } };
   if(!w.length){ go(''); return; }
   const a=t=>/^\d+-card/.test(t)?'a '+t:t;
-  modal("This deck isn't tournament legal", `<span class="hint">It has ${esc(w.map(a).join(' and '))}. ${isLimited(d) ? 'A draft deck needs at least 40 cards in the main deck.' : 'A tournament deck needs at least 60 cards in the main deck and at most 15 in the sideboard.'}<br><br>Playtesting with it is fine: a note in your box at the table says so, and your opponent sees it too.</span>`,
+  modal("This deck isn't tournament legal", `<span class="hint">It has ${esc(w.map(a).join(' and '))}. ${isLimited(d) ? 'A draft deck needs at least 40 cards in the main deck.' : `A tournament deck needs at least 60 cards in the main deck and at most 15 in the sideboard${bannedIn(d).length ? ', and no cards banned in Modern' : ''}.`}<br><br>Playtesting with it is fine: a note in your box at the table says so, and your opponent sees it too.</span>`,
     [['Go back and fix it',()=>{ closeModal(); fix && fix(); },'ghost'], ["I'm playtesting",()=>{ closeModal(); go(w.join(', ')); },'go']]); }
 let ED=null;
 const edLimited = () => !!ED && isLimited(ED);
@@ -9533,13 +9537,15 @@ async function edSearch(q){ if(!ED) return; const my=++ED.sq; let names=[];
     .sort((a,b)=>(plainName(a).startsWith(pq)?0:1)-(plainName(b).startsWith(pq)?0:1) || a.localeCompare(b)); }   // Scryfall not answering: the cards this computer already knows
   ED.hits=names.slice(0,8); ED.act=0; ED.looking=false; paintSugg();
   const need=ED.hits.filter(n=>{ const e=DB[keyOf(n)]; return !e || e.tmp; }); if(need.length){ await ensureCards(need); if(ED && my===ED.sq) paintSugg(); } }
-const edBad = e => !!e && (e.lg==='banned' || e.lg==='not_legal');
+const edLg = (e, n) => isBanned((e && !e.tmp && e.n) || n) ? 'banned' : e ? e.lg : '';   // v5.48: our banned list first (Scryfall's legality can lag a ban, and built-in cards carry none)
+const edBad = (e, n) => { if(ED && edLimited()) return false; const l=edLg(e, n);   // a draft or cube deck plays its own cards (Ponder in a cube)
+  return l==='banned' || l==='not_legal'; };
 function paintSugg(){ const el=$('#edSugg'), q=$('#edQ'); if(!el || !q || !ED) return; const show=document.activeElement===q && q.value.trim().length>=2; el.hidden=!show; if(!show) return;
   if(!ED.hits.length){ el.innerHTML=`<li class="empty">${ED.looking ? 'Looking…' : 'No card by that name.'}</li>`; return; }
-  el.innerHTML=ED.hits.map((n,i)=>{ const e=DB[keyOf(n)], ok=e && !e.tmp, nm=ok ? e.n : n, bad=edBad(e), have=edCopies(nm), full=have>=copyCap(nm), unl=ok && !learnedK(keyOf(n));
-    return `<li role="option" data-i="${i}" class="${i===ED.act?'act':''}${bad||full?' no':''}" aria-disabled="${bad||full}">${unl?'<span class="unlr inl" title="Not learned by the table yet"></span>':'<span></span>'}<span class="nm">${esc(nm)}</span><span class="edcost">${ok ? mcHTML(e.mc) : ''}</span><span class="ty">${esc(ok?e.t:'')}${bad?` · <span class="edbad">${e.lg==='banned'?'Banned in Modern':'Not legal in Modern'}</span>`:''}${have?` · ${have} in the deck${full?' (the most allowed)':''}`:''}</span></li>`; }).join(''); }
+  el.innerHTML=ED.hits.map((n,i)=>{ const e=DB[keyOf(n)], ok=e && !e.tmp, nm=ok ? e.n : n, bad=edBad(e, nm), have=edCopies(nm), full=have>=copyCap(nm), unl=ok && !learnedK(keyOf(n));
+    return `<li role="option" data-i="${i}" class="${i===ED.act?'act':''}${bad||full?' no':''}" aria-disabled="${bad||full}">${unl?'<span class="unlr inl" title="Not learned by the table yet"></span>':'<span></span>'}<span class="nm">${esc(nm)}</span><span class="edcost">${ok ? mcHTML(e.mc) : ''}</span><span class="ty">${esc(ok?e.t:'')}${bad?` · <span class="edbad">${edLg(e, nm)==='banned'?'Banned in Modern':'Not legal in Modern'}</span>`:''}${have?` · ${have} in the deck${full?' (the most allowed)':''}`:''}</span></li>`; }).join(''); }
 function edPick(i){ if(!ED) return; const n=ED.hits[i]; if(!n) return; const e=DB[keyOf(n)];
-  if(edBad(e)){ toast(`${e.n} is ${e.lg==='banned'?'banned':'not legal'} in Modern.`); return; } edAdd(e && !e.tmp ? e.n : n, ED.into); }
+  if(edBad(e, n)){ toast(`${(e && !e.tmp && e.n) || n} is ${edLg(e, n)==='banned'?'banned':'not legal'} in Modern.`); return; } edAdd(e && !e.tmp ? e.n : n, ED.into); }
 const edGroup = e => { const t=String((e&&e.t)||'').split(' // ')[0]; return /\bLand\b/.test(t) ? 'Lands' : /\bCreature\b/.test(t) ? 'Creatures' : /\b(Instant|Sorcery)\b/.test(t) ? 'Instants and sorceries' : 'Other spells'; };
 function edBtns(n, z){ const full=edCopies(n)>=copyCap(n);
   return [`<button data-ed="-" data-n="${esc(n)}" data-z="${z}" aria-label="One less ${esc(n)}">−</button>`, `<button data-ed="+" data-n="${esc(n)}" data-z="${z}" aria-label="One more ${esc(n)}" ${full?`disabled title="${copyCap(n)} copies is the most a deck may have"`:''}>+</button>`, `<button class="mv" data-ed="mv" data-n="${esc(n)}" data-z="${z}" title="Move one copy to the ${z==='main'?'sideboard':'main deck'}">${z==='main'?'side':'main'}</button>`]; }
@@ -9557,7 +9563,7 @@ function edFit(){ const b=$('#edBody'), w=b && b.querySelector('.edcards'); if(!
   w.style.setProperty('--ew', Math.max(78, Math.min(132, Math.floor((W-10*(n-1)-14)/Math.max(1,n))))+'px'); }
 function paintEdBody(){ if(!ED) return; const b=$('#edBody'); if(!b) return; const d=edDeck(), m=deckCount(d.main), s=deckCount(d.side), w=deckIssues(d), ch=edText(d)!==ED.base, mode=evMode();
   document.querySelectorAll('#deckView [data-into]').forEach(x=>x.classList.toggle('on', x.dataset.into===ED.into)); document.querySelectorAll('#deckView [data-ev]').forEach(x=>x.classList.toggle('on', x.dataset.ev===mode));
-  $('#edTally').innerHTML=`<span class="${w.some(x=>/main/.test(x))?'edbad':''}">${m} main</span> · <span class="${w.some(x=>/sideboard/.test(x))?'edbad':''}">${s} sideboard</span>${edLimited()?' · draft deck, at least 40':''}`;
+  $('#edTally').innerHTML=`<span class="${w.some(x=>/main/.test(x))?'edbad':''}">${m} main</span> · <span class="${w.some(x=>/sideboard/.test(x))?'edbad':''}">${s} sideboard</span>${edLimited()?' · draft deck, at least 40':''}${w.filter(x=>/^banned/.test(x)).map(x=>` · <span class="edbad">${esc(x[0].toUpperCase()+x.slice(1))}</span>`).join('')}`;
   $('#edTip').textContent = mode==='cards' && (m||s) ? 'Point at a card to see it enlarged.' : '';
   const sb=$('#edSave'); const chN = ED.kind==='saved' && ED.name!==ED.name0; sb.textContent = ED.kind==='saved' ? (chN ? `Save as new deck “${edSaveName()}”` : ch ? 'Save changes' : 'Saved') : `Save as “${edSaveName()}”`; sb.title = chN ? `“${ED.name0}” stays as it was` : ''; sb.disabled = ED.kind==='saved' ? !(ch||chN) : !(m+s);
   $('#edUndo').disabled=!ch;

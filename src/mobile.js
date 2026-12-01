@@ -7,7 +7,7 @@
    - choosing targets has a strip that says what to tap, legal targets outlined in orange, and a Done button (m0.5)
    - blocking is guided: tap a blocker, then the attacker it blocks; blockers group under their attackers (m0.6) */
 'use strict';
-const MVERSION = 'm0.17';
+const MVERSION = 'm0.18';
 const M = {look:false, view:null, lands:null, autoLands:false, tap:null, swallow:0, lastTouch:0, stN:0};
 const HT = document.documentElement;
 /* m0.17: during the phone tour's steps the player does, only what the step outlines takes a tap (registered first, so it runs before the
@@ -670,7 +670,7 @@ function mdViewHTML(){ const cur = mdCur();
   const d = cur.d, nm = deckCount(d.main), ns = deckCount(d.side), w = deckIssues(d), ed = MD.ed;
   const note = MD.note && MD.sel && MD.note.i === MD.sel.i && MD.sel.kind === 'saved' ? `<div class="mdnote">${MD.note.html}</div>` : '';
   return `<div class="mdhd"><div class="mdti"><h3>${esc(cur.name)}</h3><span class="mdsub">${esc(ed ? 'Editing: every change is saved to My decks' : cur.sub)}</span>
-      <span class="mdcnt${w.length?' bad':''}">${nm} main · ${ns} sideboard${w.length ? ' · '+esc(w.map(x=>/main/.test(x)?(isLimited(d)?'a draft deck needs 40':'needs 60'):'15 at most').join(', ')) : ''}</span></div>
+      <span class="mdcnt${w.length?' bad':''}">${nm} main · ${ns} sideboard${w.length ? ' · '+esc(w.map(x=>/main/.test(x)?(isLimited(d)?'a draft deck needs 40':'needs 60'):/^banned/.test(x)?x:'15 at most').join(', ')) : ''}</span></div>
     <div class="mdbt">${ed ? `<button data-mde="undo"${ed.hist.length?'':' disabled'}>Undo</button><button class="go" data-mde="done">Done</button>`
       : `<button class="go" id="mdPlay" data-mde="play">Play this deck</button><button data-mde="edit">Edit</button>${cur.mine && MD.sel.kind==='saved' ? '<button data-mde="del">Delete</button>' : ''}`}<span class="mdmsg" id="mdMsg"></span></div></div>${note}
   ${ed ? `<div class="mdaddw"><input id="mdQ" placeholder="Add a card to the ${MD.part==='main'?'main deck':'sideboard'}: type its name" autocomplete="off" autocapitalize="words" aria-label="Add a card"><div id="mdSug" hidden></div></div>` : ''}
@@ -760,7 +760,7 @@ function mdCount(){ const el = $('#mdPC'), t = $('#mdPT'); if(!el || !t) return;
   const add = $('#mdPAdd'); if(add) add.disabled = !nm;
   el.className = 'mdcnt' + (nm && w.length ? ' bad' : '');
   el.innerHTML = !t.value.trim() ? 'Paste or type the list.' : !nm ? 'No card lines found yet.'
-    : `${nm} main · ${ns} sideboard${w.length ? ' · '+esc(w.map(x=>/main/.test(x)?'a deck needs 60':'15 at most in the sideboard').join(', ')) : ' ✓'}${d.skip.length ? ` <span class="mdskip" title="${esc(d.skip.join('\n'))}">· left out ${d.skip.length} line${d.skip.length>1?'s':''}: ${esc(d.skip.slice(0,2).join(', '))}${d.skip.length>2?', …':''}</span>` : ''}`; }
+    : `${nm} main · ${ns} sideboard${w.length ? ' · '+esc(w.map(x=>/main/.test(x)?'a deck needs 60':/^banned/.test(x)?x:'15 at most in the sideboard').join(', ')) : ' ✓'}${d.skip.length ? ` <span class="mdskip" title="${esc(d.skip.join('\n'))}">· left out ${d.skip.length} line${d.skip.length>1?'s':''}: ${esc(d.skip.slice(0,2).join(', '))}${d.skip.length>2?', …':''}</span>` : ''}`; }
 async function mdPasteAdd(){ const t = $('#mdPT'), nmEl = $('#mdPN'); if(!t) return; const d = parseDeck(t.value); if(!d.main.length){ toast('No card lines found in that text.'); return; }
   const name = (nmEl && nmEl.value.trim()) || 'My deck', sv = mdSaved(); sv.unshift({name, text:mdText(d)}); store.set('mt_decks', sv);
   MD.paste = null; MD.ed = null; MD.src = 'saved'; store.set('mt_mdsrc', 'saved'); MD.sel = {kind:'saved', i:0}; MD.part = 'main';

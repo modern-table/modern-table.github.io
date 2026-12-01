@@ -52,7 +52,7 @@ try:
     ctx = b.new_context(viewport={'width': 844, 'height': 390}, is_mobile=True, has_touch=True); block(ctx)
     p = ctx.new_page(); errs = []; p.on('pageerror', lambda e: errs.append(str(e)))
     front(p)
-    check('m0.17: the phone front page offers How to play', J(p, "() => { const b=document.querySelector('#mNote [data-mnav=tour]'); return !!b && /How to play/.test(b.textContent) && b.getBoundingClientRect().width>0; }") and J(p, "() => MVERSION==='m0.17'"))
+    check('m0.17: the phone front page offers How to play', J(p, "() => { const b=document.querySelector('#mNote [data-mnav=tour]'); return !!b && /How to play/.test(b.textContent) && b.getBoundingClientRect().width>0; }") and J(p, "() => parseFloat(MVERSION.slice(1))>=0.17"))
     p.tap('#mNote [data-mnav=tour]'); p.wait_for_timeout(3500)
     c = J(p, CARD); s = J(p, ST)
     check('it stages the board: turn 3, Boros Aggro against UR Aggro, the intro card centred', c and c['from'] == 'play' and c['t'] == 'How to play' and s['n'] == 3 and s['deck'] == 'Boros Aggro' and s['odeck'] == 'UR Aggro' and c['next'], (c, s))

@@ -260,39 +260,6 @@ Sideboard
 1 Heroic Intervention
 1 Gaddock Teeg
 2 Mystical Dispute
-@@ MTGO Challenge 32|2026-11-27|94572|2|Broodscale Bloodchief|Urthstrype|917715
-1 Springleaf Drum
-1 Ba Sing Se
-4 Urza's Saga
-2 Devourer of Destiny
-4 Kozilek's Command
-1 Shifting Woodland
-1 Vexing Bauble
-4 Sowing Mycospawn
-4 Malevolent Rumble
-4 Basking Broodscale
-1 Haywire Mite
-5 Forest
-4 Ugin's Labyrinth
-2 Sire of Seven Deaths
-4 Emrakul, the Promised End
-1 Talisman of Resilience
-2 Boseiju, Who Endures
-1 Gemstone Caverns
-2 Blade of the Bloodchief
-4 Ancient Stirrings
-4 Eldrazi Temple
-3 Dismember
-1 Soul-Guide Lantern
-Sideboard
-1 Ba Sing Se
-1 Vexing Bauble
-2 Grafdigger's Cage
-2 Nature's Claim
-1 Pithing Needle
-3 Trinisphere
-3 Thought-Knot Seer
-2 The Stone Brain
 @@ MTGO Challenge 32|2026-11-27|94572|3-4|Red Deck Wins|GiestOfIWin|917717
 4 Monastery Swiftspear
 4 Lightning Bolt
@@ -418,46 +385,6 @@ Sideboard
 3 Wear/Tear
 4 Thoughtseize
 1 Brotherhood's End
-@@ MTGO RC Qualifier|2026-11-26|94506|3-4|Amulet Titan|Capriccioso|917249
-4 Primeval Titan
-4 Arboreal Grazer
-3 Forest
-4 Spelunking
-2 Summoner's Pact
-4 Urza's Saga
-1 Dryad Arbor
-1 Tolaria West
-1 Echoing Deeps
-4 Amulet of Vigor
-1 Vesuva
-1 Hanweir Battlements
-1 Otawara, Soaring City
-4 Crumbling Vestige
-3 Simic Growth Chamber
-4 Gruul Turf
-3 Scapeshift
-3 Malevolent Rumble
-4 Green Sun's Zenith
-3 Boseiju, Who Endures
-1 Yavimaya, Cradle of Growth
-1 Cultivator Colossus
-1 Roiling Canopy
-1 Mirrorpool
-2 Genesis Device
-Sideboard
-1 Bojuka Bog
-1 Skyline Cascade
-2 Dismember
-1 Trinisphere
-1 Force of Vigor
-1 Vexing Bauble
-1 Ba Sing Se
-1 Icetill Explorer
-1 Aftermath Analyst
-1 Endurance
-2 Choke
-1 Shifting Woodland
-1 Insidious Fungus
 @@ MTGO RC Qualifier|2026-11-26|94506|3-4|Boros Aggro|moon11|917251
 3 Flooded Strand
 1 Dalkovan Encampment
@@ -800,39 +727,6 @@ Sideboard
 4 Sanctifier en-Vec
 2 Consign to Memory
 2 Sanctum Prelate
-@@ MTGO Challenge 32|2026-11-25|94372|2|Broodscale Bloodchief|manohito|916359
-4 Ugin's Labyrinth
-4 Kozilek's Command
-3 Basking Broodscale
-4 Malevolent Rumble
-1 Vexing Bauble
-4 Eldrazi Temple
-1 Haywire Mite
-1 Springleaf Drum
-4 Urza's Saga
-2 Blade of the Bloodchief
-9 Forest
-4 Emrakul, the Promised End
-1 Soul-Guide Lantern
-4 Sowing Mycospawn
-1 Boseiju, Who Endures
-3 Dismember
-4 Ancient Stirrings
-2 Talisman of Resilience
-1 Cavern of Souls
-2 World Breaker
-1 Emrakul, the Exigent Doom
-Sideboard
-2 Vexing Bauble
-1 Dismember
-2 Trinisphere
-2 Nature's Claim
-2 Grafdigger's Cage
-1 Pithing Needle
-1 Shadowspear
-1 Bojuka Bog
-1 Oblivion Sower
-2 Sire of Seven Deaths
 @@ MTGO Challenge 32|2026-11-25|94372|3-4|Jeskai Energy|gazmon48|916352
 4 Ajani, Nacatl Pariah
 1 Steam Vents
@@ -945,40 +839,6 @@ Sideboard
 1 Mystical Dispute
 1 Vexing Bauble
 1 Whipflare
-@@ Nationals Italy 2026|2026-11-22|94360|2|Broodscale Bloodchief|Decio Sacco|916232
-4 Basking Broodscale
-4 Emrakul, the Promised End
-4 Sowing Mycospawn
-3 Devourer of Destiny
-2 Sire of Seven Deaths
-1 Haywire Mite
-3 Blade of the Bloodchief
-1 Pithing Needle
-1 Soul-Guide Lantern
-1 Springleaf Drum
-1 Vexing Bauble
-4 Kozilek's Command
-2 Dismember
-4 Malevolent Rumble
-3 Ancient Stirrings
-4 Urza's Saga
-7 Forest
-4 Eldrazi Temple
-4 Ugin's Labyrinth
-2 Boseiju, Who Endures
-1 Yavimaya, Cradle of Growth
-Sideboard
-1 Dismember
-2 Chalice of the Void
-2 Nature's Claim
-2 Thief of Existence
-2 Thought-Knot Seer
-1 Ba Sing Se
-1 Cavern of Souls
-1 Disruptor Flute
-1 Gemstone Caverns
-1 Grafdigger's Cage
-1 Trinisphere
 @@ Nationals Italy 2026|2026-11-22|94360|3-4|Twin Exarch|Marco Rossi|916234
 4 Divining Duelist
 4 Thundertrap Trainer
@@ -1011,47 +871,6 @@ Sideboard
 2 Meltdown
 1 Murktide Regent
 1 Relic of Progenitus
-@@ Nationals Italy 2026|2026-11-22|94360|3-4|Yawgmoth|Gabriele Del Tempora|916233
-4 Badgermole Cub
-4 Delighted Halfling
-3 Walking Ballista
-3 Yawgmoth, Thran Physician
-3 Young Wolf
-2 Endurance
-1 Captain Kathryn Janeway
-1 Formidable Speaker
-1 Mole Man, Moloid Master
-1 Ouroboroid
-1 Strangleroot Geist
-4 Agatha's Soul Cauldron
-3 Green Sun's Zenith
-2 Malevolent Rumble
-4 Dredger's Insight
-1 Grist, the Hunger Tide
-1 Dryad Arbor
-4 Verdant Catacombs
-3 Overgrown Tomb
-2 Boseiju, Who Endures
-2 Forest
-2 Spymaster's Vault
-2 Windswept Heath
-1 Ba Sing Se
-1 Ghost Quarter
-1 Shifting Woodland
-1 Swamp
-1 Underground Mortuary
-1 Wooded Foothills
-Sideboard
-1 Ba Sing Se
-1 Ghost Quarter
-3 Fatal Push
-2 Force of Vigor
-2 Thoughtseize
-2 Vexing Bauble
-1 Abrupt Decay
-1 Ashiok, Dream Render
-1 Guerrilla Gorilla
-1 Icetill Explorer
 @@ Nationals Italy 2026|2026-11-22|94360|5-8|Esper Blink|Matteo Palma|916238
 4 Overlord of the Balemurk
 4 Phelia, Exuberant Shepherd
@@ -1118,39 +937,6 @@ Sideboard
 1 Wrath of the Skies
 1 The Legend of Roku
 1 Blood Moon
-@@ MTGO Challenge 32|2026-11-21|94149|1|Broodscale Bloodchief|Redman1034|914747
-4 Basking Broodscale
-3 Dismember
-1 Ba Sing Se
-2 Devourer of Destiny
-4 Eldrazi Temple
-4 Ancient Stirrings
-1 Gemstone Caverns
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-1 Soul-Guide Lantern
-4 Sowing Mycospawn
-1 Springleaf Drum
-4 Ugin's Labyrinth
-4 Urza's Saga
-1 Vexing Bauble
-1 Talisman of Resilience
-2 Blade of the Bloodchief
-2 Boseiju, Who Endures
-2 Sire of Seven Deaths
-4 Emrakul, the Promised End
-6 Forest
-Sideboard
-1 Gemstone Caverns
-1 Vexing Bauble
-3 Trinisphere
-2 Nature's Claim
-2 Thought-Knot Seer
-1 Cavern of Souls
-1 Grafdigger's Cage
-2 The Stone Brain
-2 Engineered Explosives
 @@ MTGO Challenge 32|2026-11-16|94007|2|Scepter Chant|GWT|913832
 2 Wrath of the Skies
 4 Day's Undoing
@@ -1667,39 +1453,6 @@ Sideboard
 1 Sanctum Prelate
 1 Vexing Bauble
 1 Skyclave Apparition
-@@ MTGO Challenge 32|2026-11-22|94216|2|Broodscale Bloodchief|Raydric|915172
-6 Forest
-1 Ba Sing Se
-4 Basking Broodscale
-2 Boseiju, Who Endures
-2 Devourer of Destiny
-4 Emrakul, the Promised End
-4 Eldrazi Temple
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-3 Dismember
-2 Blade of the Bloodchief
-4 Sowing Mycospawn
-4 Ancient Stirrings
-1 Talisman of Resilience
-4 Ugin's Labyrinth
-4 Urza's Saga
-1 Vexing Bauble
-1 Gemstone Caverns
-2 Sire of Seven Deaths
-1 Soul-Guide Lantern
-1 Springleaf Drum
-Sideboard
-1 Vexing Bauble
-1 Gemstone Caverns
-3 Trinisphere
-2 Nature's Claim
-1 Grafdigger's Cage
-2 Engineered Explosives
-2 The Stone Brain
-2 Thought-Knot Seer
-1 Cavern of Souls
 @@ MTGO Challenge 32|2026-11-22|94216|3-4|Scepter Chant|nahuel10|915170
 4 Silence
 4 Day's Undoing
@@ -1835,39 +1588,6 @@ Sideboard
 2 Wear/Tear
 2 Blood Moon
 2 High Noon
-@@ MTGO Challenge 32|2026-11-19|94100|3-4|Broodscale Bloodchief|Capitano_CL|914417
-4 Basking Broodscale
-4 Eldrazi Temple
-1 Shifting Woodland
-2 Devourer of Destiny
-4 Sowing Mycospawn
-4 Ancient Stirrings
-1 Gemstone Caverns
-1 Haywire Mite
-4 Kozilek's Command
-4 Malevolent Rumble
-1 Soul-Guide Lantern
-4 Ugin's Labyrinth
-1 Springleaf Drum
-2 Sire of Seven Deaths
-4 Urza's Saga
-1 Vexing Bauble
-1 Talisman of Resilience
-2 Blade of the Bloodchief
-4 Emrakul, the Promised End
-6 Forest
-3 Dismember
-2 Boseiju, Who Endures
-Sideboard
-1 Vexing Bauble
-2 Nature's Claim
-3 Thought-Knot Seer
-1 Cavern of Souls
-1 Grafdigger's Cage
-1 Pithing Needle
-2 The Stone Brain
-2 Chalice of the Void
-2 Trinisphere
 @@ MTGO Challenge 32|2026-11-19|94100|3-4|Rakdos Delirium|Dark_Shine|914429
 4 Thoughtseize
 2 Swamp

@@ -1,0 +1,59 @@
+# Modern banned list (Wizards of the Coast, magic.wizards.com/en/banned-restricted-list), one card per line.
+# Current as of 2026-11-30: Basking Broodscale and Malevolent Rumble banned, effective 2026-11-30.
+# build.py leaves out any built-in tournament deck that runs one of these (main or sideboard) and builds the list into the
+# Modern Table page as BANNED: the deck editor won't add them, and Play this deck asks first (Go back and fix it / I'm playtesting).
+# When Wizards changes the list, edit this file and rebuild. (Lutri, the Spellchaser is banned only as a companion; not listed.)
+Amped Raptor
+Ancient Den
+Arcum's Astrolabe
+Basking Broodscale
+Birthing Pod
+Blazing Shoal
+Bridge from Below
+Chrome Mox
+Cloudpost
+Dark Depths
+Deathrite Shaman
+Dig Through Time
+Dread Return
+Eye of Ugin
+Field of the Dead
+Fury
+Gitaxian Probe
+Glimpse of Nature
+Golgari Grave-Troll
+Great Furnace
+Grief
+Hogaak, Arisen Necropolis
+Hypergenesis
+Jegantha, the Wellspring
+Krark-Clan Ironworks
+Lotus Field
+Lurrus of the Dream-Den
+Malevolent Rumble
+Mental Misstep
+Mycosynth Lattice
+Mystic Sanctuary
+Nadu, Winged Wisdom
+Oko, Thief of Crowns
+Once Upon a Time
+Phlage, Titan of Fire's Fury
+Ponder
+Punishing Fire
+Rite of Flame
+Seat of the Synod
+Second Sunrise
+Seething Song
+Sensei's Divining Top
+Simian Spirit Guide
+Skullclamp
+Summer Bloom
+The One Ring
+Tibalt's Trickery
+Treasure Cruise
+Tree of Tales
+Underworld Breach
+Up the Beanstalk
+Uro, Titan of Nature's Wrath
+Vault of Whispers
+Yorion, Sky Nomad
