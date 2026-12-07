@@ -5,6 +5,7 @@ Abhorrent Oculus
 Abrade
 Abrupt Decay
 Abstergo Entertainment
+Aether Spellbomb
 Aether Vial
 Aftermath Analyst
 Agatha's Soul Cauldron
@@ -13,6 +14,7 @@ All Is Dust
 Allosaurus Rider
 Amulet of Vigor
 Ancient Stirrings
+Anthropological Mission
 Arboreal Grazer
 Arcbound Ravager
 Archdruid's Charm
@@ -96,6 +98,7 @@ Clarion Conqueror
 Claws of Gix
 Cleansing Wildfire
 Cling to Dust
+Coiling Oracle
 Collector Ouphe
 Colossal Skyturtle
 Commandeer
@@ -164,6 +167,7 @@ Eldritch Evolution
 Elegant Parlor
 Elesh Norn, Grand Cenobite
 Elesh Norn, Mother of Machines
+Elixir of Immortality
 Elven Chorus
 Emperor of Bones
 Empty the Warrens
@@ -247,6 +251,7 @@ Goryo's Vengeance
 Grafdigger's Cage
 Gran-Gran
 Grapeshot
+Great Hall of the Biblioplex
 Green Sun's Zenith
 Griselbrand
 Grist, the Hunger Tide
@@ -282,6 +287,7 @@ Hydroelectric Specimen
 Ice-Fang Coatl
 Icetill Explorer
 Ifnir Deadlands
+Illness in the Ranks
 Indatha Triome
 Indomitable Creativity
 Inevitable Betrayal
@@ -389,6 +395,7 @@ Null Elemental Blast
 Nurturing Peatland
 Ob Nixilis, the Adversary
 Oblivion Sower
+Oblivion Stone
 Oboro, Palace in the Clouds
 Obsidian Charmaw
 Ocelot Pride
@@ -421,6 +428,7 @@ Planar Genesis
 Polluted Delta
 Pompous Battlemage
 Portable Hole
+Portent of Calamity
 Practiced Offense
 Preordain
 Press the Enemy
@@ -453,6 +461,7 @@ Recruiter of the Guard
 Relic of Progenitus
 Requiting Hex
 Rest in Peace
+Return the Favor
 Rift Bolt
 River of Tears
 Riverpyre Verge
@@ -464,10 +473,12 @@ Ruby Medallion
 Ruin Crab
 Sacred Foundry
 Sakura-Tribe Elder
+Sakura-Tribe Scout
 Salvage Titan
 Samwise Gamgee
 Sanctifier en-Vec
 Sanctum Prelate
+Sapling Nursery
 Satoru, the Infiltrator
 Savai Triome
 Scalding Tarn
@@ -508,6 +519,7 @@ Skateboard
 Skewer the Critics
 Skullcrack
 Skyclave Apparition
+Skycoach Conductor
 Skyline Cascade
 Skysovereign, Consul Flagship
 Slickshot Show-Off
@@ -568,9 +580,11 @@ Surgical Extraction
 Swamp
 Swan Song
 Sylvan Safekeeper
+Takenuma, Abandoned Mire
 Tale's End
 Talisman of Conviction
 Talisman of Curiosity
+Talisman of Dominance
 Talisman of Resilience
 Tameshi, Reality Architect
 Tamiyo's Safekeeping
@@ -587,6 +601,7 @@ Territorial Kavu
 Test of Courage
 Test of Talents
 The Echoverse Fulcrum
+The Endstone
 The Filigree Sylex
 The Legend of Roku
 The Mind Stone
@@ -614,6 +629,7 @@ Tolaria West
 Tormod's Crypt
 Torpor Orb
 Toxic Deluge
+Treasure Vault
 Treetop Village
 Tribal Flames
 Trinisphere
@@ -652,6 +668,7 @@ Vexing Bauble
 Vibrance
 Village Rites
 Vindicate
+Vindictive Triumph
 Violent Outburst
 Violent Urge
 Viscera Seer
