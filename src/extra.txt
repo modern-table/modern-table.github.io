@@ -265,3 +265,20 @@ Sideboard
 1 Thundertrap Trainer
 1 U.S.S. Voyager, Lone Wanderer
 1 World Breaker
+# The 2026-12-07 weekly cards (v5.49, tests/test_v549.py)
+1 Anthropological Mission
+1 Coiling Oracle
+1 Elixir of Immortality
+1 Great Hall of the Biblioplex
+1 Illness in the Ranks
+1 Oblivion Stone
+1 Portent of Calamity
+1 Return the Favor
+1 Sakura-Tribe Scout
+1 Sapling Nursery
+1 Skycoach Conductor
+1 Takenuma, Abandoned Mire
+1 Talisman of Dominance
+1 The Endstone
+1 Treasure Vault
+1 Vindictive Triumph

@@ -46,7 +46,7 @@ try:
         J(p, f"() => {{ showDecks && showDecks(); editDeck({{d:{BROOD}, name:'Old Broodscale', kind:'paste'}}); }}"); p.wait_for_timeout(500)
         t = J(p, "() => (document.querySelector('#edTally')||{}).innerText || ''")
         check('the deck editor shows the banned cards in its tally', 'Banned cards (Basking Broodscale, Malevolent Rumble)' in t, t)
-        check('NEWS has the line', J(p, "() => NEWS[0][0]==='v5.48' && /Basking Broodscale/.test(NEWS[0][2])"))
+        check('NEWS has the line', J(p, "() => NEWS.some(n=>n[0]==='v5.48' && /Basking Broodscale/.test(n[2]))"))
         check('no page errors', not errs, errs)
         br.close()
     gd = json.load(open(os.path.join(ROOT, 'night', 'decks.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'night', 'decks.json')) else []

@@ -44,11 +44,14 @@ assert '/*__DECKS__*/[]' in src and '/*__PEERJS__*/' in src
 import os
 cards=json.load(open('src/cards.json', encoding='utf-8')) if os.path.exists('src/cards.json') else {}
 assert '/*__CARDS__*/{}' in src
-need={n.strip().lower() for d in out for n,_ in d['main']+d['side']}
+slash2=lambda n: ' // '.join(x.strip() for x in n.split('/')) if '/' in n and '//' not in n else n   # MTGTop8 writes split cards as Wear/Tear; the card data has Wear // Tear (it went unbaked before 2026-12-07)
+for d in out:   # the pages get the card data's spelling too, so the deck's cards are found in BAKED
+    for part in ('main','side'): d[part]=[[slash2(n.strip()), k] for n,k in d[part]]
+need={slash2(n.strip()).lower() for d in out for n,_ in d['main']+d['side']}
 if os.path.exists('src/extra.txt'):   # cards from decks we paste and play (see src/extra.txt)
     for line in open('src/extra.txt', encoding='utf-8'):
         mm=re.match(r'\s*(\d+)\s+(.+)', line)
-        if mm and not line.lstrip().startswith('#'): need.add(mm.group(2).strip().lower())
+        if mm and not line.lstrip().startswith('#'): need.add(slash2(mm.group(2).strip()).lower())
 have=need & set(cards)
 cards={k:v for k,v in cards.items() if k in need or k.startswith('id:')}
 import unicodedata

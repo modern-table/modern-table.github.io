@@ -117,8 +117,11 @@ async def main():
         await p.tap('[data-mde="edit"]'); await p.wait_for_timeout(200)
         n0 = await p.evaluate("JSON.parse(localStorage.getItem('mt_decks')||'[]').length")
         check('Edit alone saves nothing yet', n0 == 0, n0)
-        first = await p.evaluate("document.querySelector('#mdBody .mdpic').dataset.mn")
-        await p.locator('#mdBody .mdpic').first.tap(); await p.wait_for_timeout(200)
+        # a 4-of (not a basic): the first card shown changes with the weekly decks (2026-12-07: Dimir Control starts with a 1-of)
+        i4 = await p.evaluate("[...document.querySelectorAll('#mdBody .mdpic')].findIndex(x=>((x.querySelector('.mdn')||{}).textContent||'').trim()==='4' && !/^(?:Snow-Covered )?(?:Plains|Island|Swamp|Mountain|Forest|Wastes)$/.test(x.dataset.mn))")
+        check('the deck has a 4-of to edit', i4 >= 0, i4)
+        first = await p.evaluate("(i) => document.querySelectorAll('#mdBody .mdpic')[i].dataset.mn", i4)
+        await p.locator('#mdBody .mdpic').nth(i4).tap(); await p.wait_for_timeout(200)
         await p.tap('#mView [data-mdv="main-"]'); await p.wait_for_timeout(250)
         e = await p.evaluate("""(()=>{ const sv=JSON.parse(localStorage.getItem('mt_decks')||'[]'), d=sv[0] && parseDeck(sv[0].text);
           return {n:sv.length, name:sv[0]&&sv[0].name, main:d?deckCount(d.main):0, seg:document.querySelector('[data-mds="saved"]').classList.contains('on'), sheet:(document.querySelector('#mView .mdrow b')||{}).textContent}; })()""")
