@@ -287,3 +287,4 @@ Sideboard
 1 Carnage, Crimson Chaos
 1 Kolaghan's Command
 1 Sheoldred's Edict
+1 Oscorp Industries
