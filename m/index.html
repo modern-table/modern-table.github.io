@@ -1268,7 +1268,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.51';
+const VERSION = 'v5.52';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1284,6 +1284,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.52','Dec 12',"Draft Table: Essence Burn, Suplex and Mawloc now exile the creature they kill on your opponent's side too (before, only your own was exiled; theirs went to the graveyard)."],
   ['v5.51','Dec 12',"Snarling Gorehound now surveils 1 whenever another creature with power 2 or less enters under your control, a second Gorehound included. It had never triggered with the card's real text. Jolted Awake now gives two energy, not four."],
   ['v5.50','Dec 7',"Salt Vampire and Carnage, Crimson Chaos now play themselves. Salt Vampire looks at your opponent's hand: pick a nonland card and they exile it, then draw. Carnage brings back a creature card with mana value 3 or less from your graveyard, which must attack each combat and is sacrificed when it deals combat damage to a player. New: Mayhem. On a turn you discarded a card with mayhem, right-click it in your graveyard to cast it for its mayhem cost (it shows a MAYHEM band until the turn ends). A creature with more than one combat damage trigger now gets all of them."],
   ['v5.49','Dec 7',"This week's new cards from the tournament decks now play themselves: Anthropological Mission, Coiling Oracle, Elixir of Immortality, Great Hall of the Biblioplex (its {5} makes it a 2/4 Wizard for good), Illness in the Ranks, Oblivion Stone (fate counters on either side, then the wipe), Portent of Calamity (pick one card per type to exile, and cast one free with four or more), Return the Favor (copy or redirect any spell or ability, yours or your opponent's), Sapling Nursery, The Endstone and Treasure Vault."],
@@ -4343,7 +4344,7 @@ async function simpleEffects(c, text, srcId){
       log(`${by}: ${hit ? `${cname(hit)} goes ${bf ? 'onto the battlefield'+(ru[3]?' '+ru[3].trim():'') : 'into their hand'}` : `no ${desc} card was found`}; ${rest.length ? `the other ${rest.length} go${rest.length===1?'es':''} to the bottom in a random order` : 'nothing else was revealed'}.`); changed(); text=text.replace(ru[0],' '); } }
   { const ss=sortSpec(text, c); if(ss){ waited=true; await sortWin(ss, by); text=text.replace(ss.src,' '); } }
   text=String(text||'').replace(/\bSacrifice any number of lands you control, then search your library for up to that many land cards/i, 'Sacrifice any number of lands. Search your library for up to that many land cards');   // v4.135 Genesis Device: Scapeshift's two sentences in one
-  if(/If a permanent dealt damage this way would die this turn, exile it instead/i.test(String(text))) exDieMark(tg);   // v4.135: before the damage (see exDieMark)
+  if(/If (?:a permanent dealt damage this way|a creature dealt damage this way|that creature|that permanent) would die this turn, exile it instead/i.test(String(text))) exDieMark(tg);   // v4.135: before the damage (see exDieMark); v5.52: Essence Burn's "that permanent", Suplex's and Mawloc's "that creature"
   const self='(?:this creature|it|'+escRe(nm||'@@')+'|'+escRe((nm||'@@').split(',')[0])+')';
   // several target phrases (v4.04): when every arrow has a phrase number and the text still has all its phrases, a sentence uses only its own targets
   const SLT = (()=>{ if(!tgAll.length || tgS.length!==tgAll.length || !tgS.every(x=>typeof x==='number')) return false; const all=tgtPhrases(text).length;
@@ -4597,7 +4598,7 @@ async function simpleEffects(c, text, srcId){
     if((r=sen.match(/^exile all cards that are (white|blue|black|red|green) or (white|blue|black|red|green) from all graveyards\.?$/i))){ const ks=[COLW[r[1].toLowerCase()], COLW[r[2].toLowerCase()]], hit=c=>!c.fd && cardColors(c).some(k=>ks.includes(k)); const mine=m.gy.filter(hit); for(const x of mine) move(x.id,'ex',{silent:true}); const theirs=((G.opp&&G.opp.gy)||[]).filter(hit); for(const x of theirs) send({t:'gyexile', id:x.id, by, who:m.name}); log(`${by}: exiles ${mine.length+theirs.length} ${r[1]} or ${r[2]} card${mine.length+theirs.length===1?'':'s'} from all graveyards.`); changed(); continue; }
     // Chandra, Awakened Inferno
     if((r=sen.match(/^each opponent gets an emblem with ["“](.+?)["”]\.?$/i))){ if(G.opp){ send({t:'emblem', o:r[1], src:String(by).split(':')[0]}); log(`${by}: ${G.opp.name} gets an emblem: "${r[1]}"`); } continue; }
-    if(/^if a permanent dealt damage this way would die this turn, exile it instead\.?$/i.test(sen)){ exDieMark(tg); continue; }
+    if(/^if (?:a permanent dealt damage this way|a creature dealt damage this way|that permanent) would die this turn, exile it instead\.?$/i.test(sen)){ exDieMark(tg); continue; }   /* v5.52: "that creature" keeps its own handler below */
     if((r=sen.match(/^(?:it|this \w+|[A-Z][A-Za-z']+(?:, [A-Za-z ]+)?) deals (\d+) damage to them\.?$/i))){ dealDamage(G.turn.active||G.myId, +r[1], by); continue; }
     if((r=sen.match(/^this emblem deals (\d+) damage to you\.?$/i))){ dealDamage(G.myId, +r[1], by); continue; }
     // Ob Nixilis, the Adversary +1
