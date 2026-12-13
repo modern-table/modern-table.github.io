@@ -1268,7 +1268,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.52';
+const VERSION = 'v5.53';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1284,6 +1284,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.53','Dec 13',"Draft Table: the Swords now trigger when the equipped creature hits a player (Fire and Ice, Feast and Famine, Body and Mind, Truth and Justice, Sinew and Steel, Hearth and Home), and so does Buster Sword. Umezawa's Jitte gets its two charge counters whenever its creature deals combat damage, attacking or blocking."],
   ['v5.52','Dec 12',"Draft Table: Essence Burn, Suplex and Mawloc now exile the creature they kill on your opponent's side too (before, only your own was exiled; theirs went to the graveyard)."],
   ['v5.51','Dec 12',"Snarling Gorehound now surveils 1 whenever another creature with power 2 or less enters under your control, a second Gorehound included. It had never triggered with the card's real text. Jolted Awake now gives two energy, not four."],
   ['v5.50','Dec 7',"Salt Vampire and Carnage, Crimson Chaos now play themselves. Salt Vampire looks at your opponent's hand: pick a nonland card and they exile it, then draw. Carnage brings back a creature card with mana value 3 or less from your graveyard, which must attack each combat and is sacrificed when it deals combat damage to a player. New: Mayhem. On a turn you discarded a card with mayhem, right-click it in your graveyard to cast it for its mayhem cost (it shows a MAYHEM band until the turn ends). A creature with more than one combat damage trigger now gets all of them."],
@@ -3175,6 +3176,24 @@ const cdmgLines = c => { const nm=faceName(c,0); return [...(frontText(c)||'').m
 const cdmgLine = c => cdmgLines(c)[0] || null;
 function cdmgTrig(id, pw){ const f=find(id); if(!f) return; const c=f.c, d=cdata(c), ls=cdmgLines(c).filter(l=>!pw || /to a player or planeswalker/i.test(l)); if(!ls.length) return; const short=d.n.split(',')[0], t0=Date.now();
   ls.forEach((l,i)=>G.me.st.push(mk(null,{tok:true, ts:t0+i, ab:{id:c.id, tr:true}, cu:{n:`${short}: combat damage trigger`, t:'Triggered ability', o:l, img:d.img||''}}))); log(`${short} deals combat damage to a ${pw?'planeswalker':'player'}: ${ls.length>1?`its ${ls.length} triggers go`:'its trigger goes'} on the stack.`); changed(); }
+/* v5.53: Equipment combat damage triggers (the Swords, Umezawa's Jitte, Buster Sword, Beamtown Beatstick): "Whenever equipped creature deals combat
+   damage to a player(, or battle), …" and Jitte's "Whenever equipped creature deals combat damage, …" (any combat damage, blocking too). The trigger's
+   source is the Equipment; its text is rewritten for the sentence reader: "that player" is the opponent ("each opponent", two players), "… and you …" /
+   "… and that player …" become two sentences, "that damage" the damage dealt to the player (ab.dmg). eqDmgTrig(creature id, damage to the player)
+   runs from applyCombat (my attackers), takeCombat (my blockers, from the attacker's page's cdmg.dlt) and the by-hand combatDamage. */
+const EQDMG_RE=/^Whenever equipped creature deals combat damage(?: to (a player(?: or battle)?))?, (.+)$/i;
+const eqDmgLines = eq => (frontText(eq)||'').split('\n').map(l=>l.trim().match(EQDMG_RE)).filter(Boolean).map(m=>({pl:!!m[1], eff:m[2]}));
+const eqDmgText = (eff, n, nm) => { let t=eff.replace(/\bthat player mills\b/gi,'target player mills').replace(/\bthat player\b/gi,'each opponent')
+    .replace(/,? and (you|each opponent|target player) /gi, (m0,w)=>'. '+w[0].toUpperCase()+w.slice(1)+' ').replace(/, then (proliferate|you may cast)\b/gi, (m0,w)=>'. '+w[0].toUpperCase()+w.slice(1))
+    .replace(/\bthat damage\b/gi, String(n||0)).replace(/^(destroy|exile) up to one target (\w+) and up to one target (\w+)\.?$/i, (m0,v,a,b)=>{ const V=v[0].toUpperCase()+v.slice(1).toLowerCase(); return `${V} up to one target ${a}. ${V} up to one target ${b}.`; });
+  if(nm) t=t.split(nm).join('this artifact'); t=t.replace(/(^|\. )you (create|untap|draw) /gi, (m0,a,v)=>a+v[0].toUpperCase()+v.slice(1)+' '); return t[0].toUpperCase()+t.slice(1); };
+function eqDmgTrig(cid, toP){ const f=find(cid); if(!f || f.z!=='bf') return 0; let k=0, t0=Date.now();
+  for(const eq of G.me.bf.filter(x=>x.att===cid && !x.fd)){ const d=cdata(eq), short=d.n.split(',')[0];
+    for(const L of eqDmgLines(eq)){ if(L.pl && !(toP>0)) continue;
+      const tx=eqDmgText(L.eff, toP, d.n), mk1=mk(null,{tok:true, ts:t0+k, ab:{id:eq.id, tr:true, eqc:cid, dmg:toP||0}, cu:{n:`${short}: combat damage trigger`, t:'Triggered ability', o:tx, img:d.img||''}}); G.me.st.push(mk1); k++;
+      if(/^target player mills\b|\. Target player mills\b/.test(tx) && G.opp) G.me.arrows.push({a:mk1.id, b:oppId()});   // "that player" is the damaged player: the arrow is drawn for it
+      log(`${cname(f.c)} deals combat damage${L.pl?' to a player':''}: ${short}'s trigger goes on the stack.`); } }
+  if(k) changed(); return k; }
 const dashCost = c => { const m=(frontText(c)||'').match(/(?:^|\n)Dash\s*((?:\{[^}]+\})+)/); return m ? m[1] : ''; };
 const fbExtra = c => { const m=(frontText(c)||'').match(/(?:^|\n)Flashback\s*[—–-]\s*((?:\{[^}]+\})*)(?:,\s*)?(Sacrifice an? [A-Za-z ]+?|Discard an? card|Discard a card|Tap \w+ untapped [a-z ]+? creatures you control)\.?\s*(?:\(|$|\n)/i); return m ? {mana:m[1]||'', extra:m[2]} : null; };
 async function castFbExtra(id){ const f=find(id); if(!f || f.z!=='gy') return; const c=f.c, fx=fbExtra(c), m=G.me; let r;
@@ -4396,6 +4415,20 @@ async function simpleEffects(c, text, srcId){
     if(/^until end of turn, if a nontoken creature would enter(?: the battlefield)? and it wasn(?:'|’)t cast, exile it instead\.?$/i.test(sen)){ m.mistT=G.turn.n||0; m.mistBy=(nm||'An effect').split(',')[0]; log(`${by}: until end of turn, a nontoken creature that would enter without being cast is exiled instead.`); changed(); continue; }   /* v4.82: Mistcaller */
     if(/choose up to one target [^.]*? card in your graveyard\. you get \{E\}/i.test(text||'')) continue;   /* v5.51: Jolted Awake is done whole by joltResolve (gyResolve); its "You get {E}{E}" sentence gave the energy a second time */
     if(/^(?:When|Whenever|At) [^.]*,$/.test(sen) || !sen) continue;   // only the trigger's opening was left (the rest was handled above)
+    // ---- v5.53: the Equipment combat damage triggers' effects (Sword of Truth and Justice, Buster Sword, Sword of Hearth and Home)
+    if(/^put a \+1\/\+1 counter on a creature you control\.?$/i.test(sen)){ const cs=m.bf.filter(x=>isCreature(x) && !x.fd); if(!cs.length){ log(`${by}: ${m.name} controls no creature.`); continue; }
+      const p=cs.length===1 ? cs[0] : await pickP(`${by}: put a +1/+1 counter on a creature you control`, cs, 'None'); if(!p){ log(`${by}: no counter is put.`); continue; }
+      p.c=(p.c||0)+1; log(`${by}: ${cname(p)} gets a +1/+1 counter.`); changed(); continue; }
+    if((r=sen.match(/^you may cast a spell from your hand with mana value (?:less than or equal to |)(\d+)(?: or less)? without paying its mana cost\.?$/i))){ const k=+r[1], cs=m.hand.filter(x=>!isLand(x) && manaValue(x)<=k);
+      if(!cs.length){ log(`${by}: no spell in ${m.name}'s hand has mana value ${k} or less.`); continue; }
+      const p=await pickP(`${by}: you may cast a spell with mana value ${k} or less from your hand for free`, cs, "Don't cast"); if(!p){ log(`${by}: ${m.name} doesn't cast a spell.`); continue; }
+      castSpell(p.id, {silent:true, nm:1, res:1}, ()=>log(`${m.name} casts ${cname(p)} without paying its mana cost (${by}).`)); await sleep(300); continue; }
+    if(/^exile up to one target creature you own, then search your library for a basic land card\.?$/i.test(sen)){ skipS.push(/^put both cards onto the battlefield under your control, then shuffle\.?$/i);
+      const t=tg.map(x=>find(x)).find(f=>f && f.z==='bf' && isCreature(f.c) && (f.c.o==null || f.c.o===G.myId)); let back=null;
+      if(t){ const nm=cname(t.c); move(t.c.id,'ex',{silent:true}); back=find(t.c.id); log(`${by}: ${m.name} exiles ${nm}.`); }
+      const ls=searchLib(m).filter(x=>isLand(x) && /\bBasic\b/.test(faceTypeOf(x,0))); const land=ls.length ? await pickP(`${by}: search your library for a basic land card`, ls, 'Find nothing') : null;
+      if(back && back.z==='ex'){ move(back.c.id,'bf',{silent:true}); const g=find(back.c.id); if(g && g.z==='bf'){ log(`${by}: ${cname(g.c)} returns to the battlefield.`); entered(g.c); } }
+      if(land) putLandNow(land, by, false); else log(`${by}: ${m.name} finds no basic land.`); shuffleLib(true); changed(); continue; }
     // ---- v5.49: the weekly new cards of 2026-12-07 (Anthropological Mission, Coiling Oracle, Elixir of Immortality, Great Hall of the Biblioplex, Oblivion Stone, Portent of Calamity, Return the Favor, Sapling Nursery, The Endstone, Treasure Vault)
     { let q;
       if((q=sen.match(/^(?:then )?discard a card unless (?:this (?:enchantment|artifact|creature|permanent)|it) has (two|three|four|five|\d+) or more ([a-z]+) counters on it\.?$/i))){   /* Anthropological Mission */
@@ -7730,7 +7763,7 @@ function dealtDamage(c, n, toP){ const f=find(c.id); if(!f || f.z!=='bf' || c.fd
 async function applyCombat(step){ if(G.combatBusy) return; G.combatBusy=true; try{
   const t=G.turn, m=G.me, on=G.opp?G.opp.name:'the opponent', atk=m.bf.filter(c=>c.atk);
   const blkd = t.blkd || atk.filter(c=>((G.opp&&G.opp.arrows)||[]).some(a=>a.blk && a.b===c.id)).map(c=>c.id);
-  const mine=[], theirs=[], said=[], dealt=new Set(), toPlayer=[], toPw=[], dmgBy=[], gainPartsMe=[], gainPartsThem=[]; let gainMe=0, gainThem=0;
+  const mine=[], theirs=[], said=[], dealt=new Set(), toPlayer=[], toPw=[], dmgBy=[], gainPartsMe=[], gainPartsThem=[], blkDlt=[]; let gainMe=0, gainThem=0;
   const fog=G.fogT===G.turn.n; if(fog) said.push('combat damage is prevented this turn');
   const add=(arr, to, n, src, dt)=>{ if(n>0 && !fog) arr.push({to, n, src:cname(src), dt:dt?1:0}); };
   for(const c of atk){ if(!dealsIn(c, step)) continue; const p=combatAmt(c, true); if(p<=0) continue; dealt.add(c.id); if(c.mazeT===G.turn.n){ said.push(`${cname(c)}'s combat damage is prevented`); continue; }
@@ -7745,19 +7778,20 @@ async function applyCombat(step){ if(G.combatBusy) return; G.combatBusy=true; tr
     if(kwOn(c,'lifelink') && !fog){ gainMe+=p; gainPartsMe.push(p); } }
   for(const b of (G.opp&&G.opp.bf)||[]){ if(!isCreature(b) || b.fd) continue; const as=((G.opp.arrows)||[]).filter(a=>a.blk && a.a===b.id).map(a=>find(a.b)).filter(f=>f && f.z==='bf' && f.c.atk).map(f=>f.c); if(!as.length || !dealsIn(b, step)) continue;
     const p=combatAmt(b, false); if(p<=0) continue; dealt.add(b.id); const dt=kwOn(b,'deathtouch'); let left=p;
-    as.forEach((a,i)=>{ const k=i===as.length-1 ? left : Math.min(left, lethalLeft(a, true, dt)); left-=k; if(a.mazeT===G.turn.n){ if(k>0) said.push(`${cname(b)}'s ${k} damage to ${cname(a)} is prevented`); return; } add(mine, a.id, k, b, dt); if(k>0) said.push(`${cname(b)} deals ${k} to ${cname(a)}`); });
+    as.forEach((a,i)=>{ const k=i===as.length-1 ? left : Math.min(left, lethalLeft(a, true, dt)); left-=k; if(a.mazeT===G.turn.n){ if(k>0) said.push(`${cname(b)}'s ${k} damage to ${cname(a)} is prevented`); return; } add(mine, a.id, k, b, dt); if(k>0){ said.push(`${cname(b)} deals ${k} to ${cname(a)}`); if(!fog && !blkDlt.includes(b.id)) blkDlt.push(b.id); } });
     if(kwOn(b,'lifelink') && !fog){ gainThem+=p; gainPartsThem.push(p); } }
   // apply: my creatures, my life; the opponent's share by message
   for(const e of mine){ const f=find(e.to); if(!f || f.z!=='bf') continue; damage(e.to, e.n, on); if(e.dt) f.c.dtd=G.turn.n; }
   if(gainMe>0 && gainOK(gainMe, 'Lifelink')){ const l0=m.life; m.life+=gainMe; gainEvents(gainPartsMe); gainNow(); if(m.life>l0) said.push(`${m.name} gains ${gainMe} life (lifelink)`); }
   for(let i=theirs.length-1;i>=0;i--){ const f=find(theirs[i].to); if(!f || f.z!=='bf') continue; const e=theirs.splice(i,1)[0];   // a battle I control (the opponent protects it): defense counters come off here
     if(/\bBattle\b/.test(faceType(f.c))){ f.c.c=Math.max(0,(f.c.c||0)-e.n); log(`${e.src} deals ${e.n} combat damage to ${cname(f.c)} (${f.c.c} defense left)${f.c.c?'':': it is defeated'}.`); if(!f.c.c){ const nm=cname(f.c); move(f.c.id,'gy',{silent:true}); log(`${nm} is put into its owner's graveyard. If it's a Siege, its owner may cast the back face.`); } } }
-  if(theirs.length || gainThem) send({t:'cdmg', items:theirs, gain:gainThem, gainEv:gainPartsThem, by:m.name, step});
+  if(theirs.length || gainThem || blkDlt.length) send({t:'cdmg', items:theirs, gain:gainThem, gainEv:gainPartsThem, by:m.name, step, dlt:blkDlt});   // v5.53 dlt: their blockers that dealt damage (Jitte)
   if(G.opp && G.opp.monarch && theirs.some(e=>e.to===oppId() && +e.n>0)) setTimeout(()=>becomeMonarch(`${m.name} dealt combat damage to the monarch`), 0);
   for(const id of toPlayer){ const f=find(id); if(f && f.c.lyraT===G.turn.n){ log(`${cname(f.c)} dealt combat damage to a player: ${m.name} draws two cards.`); draw(2); } }   // v4.06: the monarch moves by itself
   if(gainThem>0) said.push(`${on} gains ${gainThem} life (lifelink)`);
   log(`${step==='fs' ? 'First-strike damage' : 'Combat damage'}: ${said.join('; ') || 'no damage is dealt'}.`);
   for(const id of toPlayer) cdmgTrig(id); for(const id of toPw) cdmgTrig(id, true);
+  for(const e of dmgBy) eqDmgTrig(e.c.id, e.toP);   // v5.53: the Swords, Jitte
   for(const e of dmgBy) dealtDamage(e.c, e.n, e.toP);   // v4.106 Hidetsugu Consumes All's back face
   const nt=Object.assign({}, t, {cs: step==='fs' ? 'fs' : 'dmg', blkd}); if(step==='fs') nt.fsd=[...dealt]; setTurn(nt);
   combatDeaths(); changed();
@@ -7769,6 +7803,7 @@ function takeCombat(msg){ const m=G.me, by=String(msg.by||'Opponent').slice(0,40
     if(isPW(f.c)){ f.c.c=Math.max(0, (f.c.c||0)-n); f.c.lhit=G.turn.n; log(`${String(e.src||'').slice(0,60)} deals ${n} combat damage to ${m.name}'s ${cname(f.c)} (loyalty ${f.c.c}).`); continue; }
     damage(e.to, n, by); if(e.dt) f.c.dtd=G.turn.n; }
   const gain=Math.max(0, Math.min(999, +msg.gain||0)); if(gain){ const g=gainOK(gain, 'Lifelink'); m.life+=g; if(g && Array.isArray(msg.gainEv)) gainEvents(msg.gainEv); if(g) gainNow(); }
+  if(Array.isArray(msg.dlt)) for(const id of msg.dlt.slice(0,40)) if(typeof id==='string') eqDmgTrig(id, 0);   // v5.53: my blockers dealt combat damage (Jitte)
   const done=()=>{ combatDeaths(); changed(); };
   if(toMe>0){ if(m.palm && m.palm.n===G.turn.n){ const pv=m.palm; m.palm=null; yesNo(`${pv.by}`, `${by} deals ${toMe} combat damage to you. Prevent it with ${pv.by} and deal ${toMe} damage to them?`, 'Prevent and reflect', 'Take it').then(y=>{ if(y){ log(`${pv.by}: ${m.name} prevents ${toMe} damage and deals ${toMe} damage to ${G.opp?G.opp.name:'the opponent'}.`); send({t:'adj', life:-toMe}); } else { m.life-=toMe; log(`${m.name} takes ${toMe} combat damage (now ${m.life}).`); } done(); }); return; }
     m.life-=toMe; }
@@ -7788,11 +7823,11 @@ function combatDeaths(){ const m=G.me, gone=[], gone0=[], busy0=!$('#modal').hid
   if(late0){ clearTimeout(G.sba0T); G.sba0T=setTimeout(sbaDeaths, 700); }
   if(gone0.length) log(`${m.name}'s ${gone0.join(', ')} ${gone0.length>1?'die':'dies'} (0 toughness).`);
   if(gone.length) log(`${m.name}'s ${gone.join(', ')} ${gone.length>1?'die':'dies'} (lethal damage).`); return gone.length+gone0.length; }
-function combatDamage(){ const t=G.turn, m=G.me, oa=(G.opp&&G.opp.arrows)||[], parts=[], trig=[];
+function combatDamage(){ const t=G.turn, m=G.me, oa=(G.opp&&G.opp.arrows)||[], parts=[], trig=[], eqT=[];
   for(const c of m.bf.filter(x=>x.atk)){ const bl=oa.filter(a=>a.blk && a.b===c.id).map(a=>{ const g=findAny(a.a); return g ? cname(g.c) : 'a creature'; }), pa=m.arrows.find(a=>a.atk && a.a===c.id), pw=pa && findAny(pa.b), p=powerOf(c);
     if(bl.length) parts.push(`${cname(c)} (power ${p}) is blocked by ${bl.join(' and ')}`);
-    else { parts.push(`${cname(c)} (power ${p}) is unblocked${pw ? ', attacking '+cname(pw.c) : ''}`); const ls=cdmgLines(c); if(!pw && ls.length) trig.push(c.id); else if(pw && ls.some(l=>/to a player or planeswalker/i.test(l))) trig.push('pw:'+c.id); } }
-  setTurn(Object.assign({}, t, {cs:'dmg'})); log(`Combat damage: ${parts.join('; ') || 'no attackers'}. Adjust life and creatures by hand.`); for(const id of trig) cdmgTrig(id.replace(/^pw:/,''), id.startsWith('pw:')); changed(); }
+    else { parts.push(`${cname(c)} (power ${p}) is unblocked${pw ? ', attacking '+cname(pw.c) : ''}`); const ls=cdmgLines(c); if(!pw && ls.length) trig.push(c.id); else if(pw && ls.some(l=>/to a player or planeswalker/i.test(l))) trig.push('pw:'+c.id); if(!pw && p>0) eqT.push([c.id, p]); } }
+  setTurn(Object.assign({}, t, {cs:'dmg'})); log(`Combat damage: ${parts.join('; ') || 'no attackers'}. Adjust life and creatures by hand.`); for(const id of trig) cdmgTrig(id.replace(/^pw:/,''), id.startsWith('pw:')); for(const [id, p] of eqT) eqDmgTrig(id, p); changed(); }
 function doneBlocking(force){ if(!force){ const iss=blockSetIssues(); if(iss.length){ modal('These blocks may break the rules', `<ul style="margin:0;padding-left:18px;line-height:1.5">${iss.map(x=>`<li>${esc(unlink(x))}</li>`).join('')}</ul><span class="hint">The table can misread a card, so you decide.</span>`, [['Go back',()=>closeModal(),'ghost'],['Finish anyway',()=>{ closeModal(); log(`${G.me.name} keeps blocks the table flagged: ${iss.join('; ')}.`); doneBlocking(true); },'go']]); return; } }
   const bl=G.me.arrows.filter(a=>a.blk).map(a=>{ const f=find(a.a), g=findAny(a.b); return `${f?cname(f.c):'a creature'} blocks ${g?cname(g.c):'an attacker'}`; });
   log(`${G.me.name} is done blocking${bl.length ? ': '+bl.join('; ') : ' (no blocks)'}.`); const nt=Object.assign({}, G.turn, {cs:'blkd', blkd:blkdOf(G.me.arrows)}); if(nt.okd){ nt.okd={...nt.okd}; delete nt.okd.dmg; delete nt.okd.dmg2; } setTurn(nt); changed(); }   /* v5.10: an additional combat's damage is asked about again */
