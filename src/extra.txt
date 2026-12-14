@@ -289,3 +289,34 @@ Sideboard
 1 Carnage, Crimson Chaos
 1 Kolaghan's Command
 1 Sheoldred's Edict
+# The 2026-12-14 weekly cards (v5.54, tests/test_v554.py)
+1 Anticausal Vestige
+1 Aven Interrupter
+1 Blightstep Pathway
+1 Callous Sell-Sword
+1 Captain Marvel, Earth's Protector
+1 Chancellor of the Annex
+1 Chancellor of the Tangle
+1 Copperline Gorge
+1 Cosmogoyf
+1 Darkbore Pathway
+1 Fire // Ice
+1 Gemstone Mine
+1 Gingerbread Cabin
+1 Helga, Skittish Seer
+1 Keruga, the Macrosage
+1 Leyline of Sanctity
+1 Molten Rain
+1 Providence
+1 Serum Powder
+1 Shard Volley
+1 Spoils of the Vault
+1 Superior Spider-Man
+1 Temur Battle Rage
+1 Thud
+1 Tune the Narrative
+1 Whispers of Emrakul
+1 Zagoth Triome
+1 Primeval Titan
+1 Urza's Saga
+1 Walking Ballista
