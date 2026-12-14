@@ -15,6 +15,7 @@ Allosaurus Rider
 Amulet of Vigor
 Ancient Stirrings
 Anthropological Mission
+Anticausal Vestige
 Arboreal Grazer
 Arcbound Ravager
 Archdruid's Charm
@@ -30,6 +31,7 @@ Ashiok, Dream Render
 Assassin's Trophy
 Atraxa, Grand Unifier
 Avatar of Burgeoning Echoes
+Aven Interrupter
 Aven Mindcensor
 Avengers Disassembled
 Azusa, Lost but Seeking
@@ -52,6 +54,7 @@ Blasphemous Act
 Blazemire Verge
 Blazing Rootwalla
 Bleachbone Verge
+Blightstep Pathway
 Blood Crypt
 Blood Moon
 Bloodghast
@@ -72,8 +75,10 @@ Breeding Pool
 Bridgeworks Battle
 Brotherhood's End
 Burning Inquiry
+Callous Sell-Sword
 Captain James T. Kirk
 Captain Kathryn Janeway
+Captain Marvel, Earth's Protector
 Carrion Feeder
 Case of the Crimson Pulse
 Castle Ardenvale
@@ -87,6 +92,8 @@ Celestial Purge
 Cephalid Coliseum
 Ceremonious Rejection
 Chalice of the Void
+Chancellor of the Annex
+Chancellor of the Tangle
 Chandra, Awakened Inferno
 Chandra, Chill of Compliance
 Choke
@@ -108,9 +115,11 @@ Consign to Memory
 Consult the Star Charts
 Containment Priest
 Cool but Rude
+Copperline Gorge
 Cori Mountain Monastery
 Cori-Steel Cutter
 Corrupted Conviction
+Cosmogoyf
 Counterspell
 Cranial Plating
 Craterhoof Behemoth
@@ -126,6 +135,7 @@ Cursed Totem
 Dalkovan Encampment
 Damping Sphere
 Dark Matter Manipulator
+Darkbore Pathway
 Darkslick Shores
 Darksteel Citadel
 Dauthi Voidwalker
@@ -205,6 +215,7 @@ Fell the Profane
 Field of Ruin
 Fiend Artisan
 Fiery Islet
+Fire // Ice
 Fire Magic
 Firespout
 Flagstones of Trokair
@@ -232,6 +243,7 @@ Galvanic Discharge
 Galvanic Relay
 Geier Reach Sanitarium
 Gemstone Caverns
+Gemstone Mine
 Generous Ent
 Genesis Device
 Get Lost
@@ -239,6 +251,7 @@ Ghalta, Stampede Tyrant
 Ghost Quarter
 Giant's Boulder
 Gilded Goose
+Gingerbread Cabin
 Glaring Fleshraker
 Glimpse the Unthinkable
 Glistening Deluge
@@ -273,6 +286,7 @@ Hardened Scales
 Haywire Mite
 Hedge Maze
 Hedron Crab
+Helga, Skittish Seer
 Heritage Reclamation
 Heroic Intervention
 Hex Magic
@@ -310,6 +324,7 @@ Karn, Argent Defender
 Karn, the Great Creator
 Kataki, War's Wage
 Keen-Eyed Curator
+Keruga, the Macrosage
 Ketramose, the New Dawn
 Ketria Triome
 Khan, Vengeful Heart
@@ -323,6 +338,7 @@ Lava Spike
 Legion Leadership
 Leyline Binding
 Leyline of Abundance
+Leyline of Sanctity
 Leyline of the Guildpact
 Leyline of the Void
 Liberator, Urza's Battlethopter
@@ -363,6 +379,7 @@ Mjolnir, Hammer of Thor
 Mockingbird
 Mole Man, Moloid Master
 Molten Collapse
+Molten Rain
 Monastery Swiftspear
 Monumental Henge
 Moonshadow
@@ -425,6 +442,7 @@ Pinnacle Monk
 Pithing Needle
 Plains
 Planar Genesis
+Plunge into Darkness
 Polluted Delta
 Pompous Battlemage
 Portable Hole
@@ -437,6 +455,7 @@ Primeval Titan
 Prismatic Ending
 Prismatic Vista
 Professor Dellian Fel
+Providence
 Psychic Frog
 Pyretic Ritual
 Pyrite Spellbomb
@@ -474,6 +493,7 @@ Ruin Crab
 Sacred Foundry
 Sakura-Tribe Elder
 Sakura-Tribe Scout
+Salt Vampire
 Salvage Titan
 Samwise Gamgee
 Sanctifier en-Vec
@@ -494,11 +514,13 @@ Searing Blood
 Seasoned Cryomancer
 Seasoned Pyromancer
 Secret Identity
+Serum Powder
 Settle the Wreckage
 Shadowspear
 Shadowy Backstreet
 Shang-Chi, Master of Kung Fu
 Shape Anew
+Shard Volley
 Shardless Agent
 Shatter Assumptions
 Shattering Spree
@@ -542,6 +564,7 @@ Spelunking
 Spikefield Hazard
 Spirebluff Canal
 Splinter Twin
+Spoils of the Vault
 Springheart Nantuko
 Springleaf Drum
 Spymaster's Vault
@@ -596,6 +619,7 @@ Teferi, Hero of Dominaria
 Teferi, Time Raveler
 Temple Garden
 Temporary Lockdown
+Temur Battle Rage
 Terrasymbiosis
 Territorial Kavu
 Test of Courage
@@ -622,6 +646,7 @@ Thoughtseize
 Thraben Charm
 Thraben Inspector
 Thrun, the Last Troll
+Thud
 Thundering Falls
 Thundertrap Trainer
 Timeline Culler
@@ -634,6 +659,7 @@ Treetop Village
 Tribal Flames
 Trinisphere
 Troll of Khazad-dum
+Tune the Narrative
 Tunnel Ignus
 Twinned Vision
 Tyvar, Jubilant Brawler
@@ -690,6 +716,7 @@ Wear // Tear
 Welding Jar
 Whipflare
 Whir of Invention
+Whispers of Emrakul
 White Orchid Phantom
 Wild Nacatl
 Windswept Heath
@@ -710,3 +737,4 @@ Yavimaya, Cradle of Growth
 Yawgmoth, Thran Physician
 Young Wolf
 Zabaz, the Glimmerwasp
+Zagoth Triome
