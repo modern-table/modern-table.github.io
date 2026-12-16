@@ -320,3 +320,15 @@ Sideboard
 1 Primeval Titan
 1 Urza's Saga
 1 Walking Ballista
+
+# Requested 2026-12-16 (v5.55, tests/test_v555.py): the two Rakdos Lizards decks
+4 Iridescent Vinelasher
+4 Hired Claw
+2 Scorch Spitter
+4 Gev, Scaled Scorch
+4 Flamecache Gecko
+4 Master of Barbs
+4 Ingris Stingerquill
+1 Mount Doom
+2 Hidetsugu Consumes All
+2 Magebane Lizard
