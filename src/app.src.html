@@ -607,6 +607,9 @@ body.nomo #next.ok,body.nomo #stack .card.askme{animation:none;box-shadow:0 0 0 
 #ctx button,#ctx2 button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;border:0;background:transparent;padding:5px 10px;border-radius:5px;font-size:13px}
 #ctx button:hover,#ctx2 button:hover,#ctx button.sub.open{background:#1c3238}#ctx kbd,#ctx2 kbd{color:var(--dim);font:11px var(--ui)}#ctx2{z-index:91}#ctx button.sub span{color:var(--dim)}#ctx button.back{color:var(--dim)}#ctx hr,#ctx2 hr{border:0;border-top:1px solid var(--line);margin:4px 0}#ctx button.bad,#ctx2 button.bad{color:#ef7065}
 #modal{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:16px}
+html:not(.mob) #modal.wmv{background:#0002}html:not(.mob) #modal.wmv .sheet{position:relative;box-shadow:0 16px 44px #000c}
+html:not(.mob) :is(#modal .sheet>header,#payPanel>h3,#pactPanel>h3,#coPanel>header){cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+html:not(.mob) :is(#payPanel,#pactPanel)>h3{margin:-14px -16px 0;padding:14px 44px 0 16px}
 .sheet{background:var(--felt2);border:1px solid var(--line);border-radius:12px;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;min-width:min(360px,100%)}
 .sheet header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .sheet header h3{font-size:22px;margin-right:auto}
@@ -818,7 +821,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.55';
+const VERSION = 'v5.56';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -834,6 +837,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.56','Dec 19',"You can move the windows that ask you something. Drag a window by its title to see the cards behind it; the table brightens while the window is out of the way. The next window opens where you left the last one until the turn ends, and a double-click on the title puts it back. Works for the payment window and the trigger-ordering panel too."],
   ['v5.55','Dec 16',"Rakdos Lizards plays itself. Hired Claw triggers when you attack with Lizards, and its counter ability asks first if no opponent has lost life or you already used it this turn. Scorch Spitter hits the player or planeswalker it attacks. Flamecache Gecko adds its mana. Gev, Scaled Scorch gives your other creatures their extra counter as they enter and triggers on Lizard spells. Master of Barbs (and Massacre Girl, Most Wanted) sees every bit of noncombat damage your opponent takes. Mount Doom's big ability works too. Iridescent Vinelasher and Ingris Stingerquill are now known cards. Also new: a trigger that can only target your one opponent now targets them by itself."],
   ['v5.54','Dec 14',"This week's new cards from the tournament decks now play themselves: Anticausal Vestige, Aven Interrupter (the exiled spell is plotted for its owner), Callous Sell-Sword and Burn Together, Captain Marvel's power-up (cheaper the turn she entered, once only), Gemstone Mine, Helga, Keruga, Leyline of Sanctity, Molten Rain, Spoils of the Vault, Temur Battle Rage's trample, Thud and Whispers of Emrakul. Revealing Chancellor of the Annex, Chancellor of the Tangle or Providence from your opening hand now does what the card says, and Serum Powder gets its own button while you decide on a mulligan. Fixes: a random discard no longer makes that player draw a card first, and the Pathways tap only for the face you played."],
   ['v5.53','Dec 13',"Draft Table: the Swords now trigger when the equipped creature hits a player (Fire and Ice, Feast and Famine, Body and Mind, Truth and Justice, Sinew and Steel, Hearth and Home), and so does Buster Sword. Umezawa's Jitte gets its two charge counters whenever its creature deals combat damage, attacking or blocking."],
@@ -3219,7 +3223,7 @@ function pactGateAsk(src, cost){
     [['Open the pact for them',()=>{ closeModal(); send({t:'pactopen'}); log(`${G.me.name} asks ${on} to deal with the pact trigger before drawing.`); },'go'],['Let them draw',()=>{ closeModal(); send({t:'pactok'}); log(`${G.me.name} lets ${on} draw.`); },'ghost']]);
 }
 /* payment windows (auto-pay, pacts, cycling) sit just above my own mana pool */
-function placePay(el){ const av=$('#myAv'); if(!av || el.hidden) return; const r=av.getBoundingClientRect(); Object.assign(el.style, {left:'auto', top:'auto', transform:'none', right:Math.max(6, innerWidth-r.right+6)+'px', bottom:Math.max(6, innerHeight-r.top+6)+'px', width:Math.min(innerWidth-12, Math.max(320, r.width-12))+'px', maxHeight:Math.max(200, r.top-12)+'px', overflowY:'auto'}); }
+function placePay(el){ const av=$('#myAv'); if(!av || el.hidden) return; const r=av.getBoundingClientRect(); Object.assign(el.style, {left:'auto', top:'auto', transform:'none', right:Math.max(6, innerWidth-r.right+6)+'px', bottom:Math.max(6, innerHeight-r.top+6)+'px', width:Math.min(innerWidth-12, Math.max(320, r.width-12))+'px', maxHeight:Math.max(200, r.top-12)+'px', overflowY:'auto'}); const h=$('h3',el); if(h) h.title=WM_TIP; wmApply('pay', el); }
 function pactPanel(id){ PACT=id; paintPact(); }
 function closePact(){ PACT=null; const el=$('#pactPanel'); el.hidden=true; el.innerHTML=''; }
 function paintPact(){
@@ -3597,7 +3601,7 @@ async function holdIdle(){ const t0=Date.now(); await new Promise(r=>setTimeout(
 let CO=null;
 function coGeo(el){ const ob=$('#oppBack'), of=$('#oppFront'), bd=$('#board'); const r1=ob?ob.getBoundingClientRect():null, r2=of?of.getBoundingClientRect():null, rb=bd?bd.getBoundingClientRect():{left:140,width:innerWidth-420,top:8};
   const top=Math.max(6, r1?r1.top:rb.top), bot=Math.max(top+340, r2?r2.bottom:top+360), left=rb.left+8, w=Math.max(520, rb.width-16);
-  el.style.left=left+'px'; el.style.top=top+'px'; el.style.width=w+'px'; el.style.maxHeight=Math.min(innerHeight-top-8, Math.max(bot-top, innerHeight*.52))+'px'; }
+  el.style.left=left+'px'; el.style.top=top+'px'; el.style.width=w+'px'; el.style.maxHeight=Math.min(innerHeight-top-8, Math.max(bot-top, innerHeight*.52))+'px'; wmApply('co', el); }
 function coPaint(force){ if(!CO) return; if(CO.kind==='sim'){ ordPaint(force); return; } const el=CO.el, m=G.me, hd=CO.ord || heldTrigs(), ls=m.hand.filter(x=>isLand(x)), rest=m.hand.filter(x=>!isLand(x));
   const sig=[CO.ph, hd.map(x=>x.id).join(','), m.hand.map(x=>x.id).join(','), CO.drawn||'', CO.n].join('|'); if(!force && sig===CO.sig) return; CO.sig=sig; coGeo(el);
   const card=(c,z,cls)=>cardHTML(c, z, true, cls||'');
@@ -3609,7 +3613,7 @@ function coPaint(force){ if(!CO) return; if(CO.kind==='sim'){ ordPaint(force); r
     + (CO.ph==='pick' ? `<div class="cosplit"><div class="cohand"><h5>Rest of your hand <b>${rest.length}</b></h5><div class="corow2">${rest.map(c=>card(c,'hand', c.id===CO.drawn?'codr':'')).join('') || '<span class="hint">Nothing else.</span>'}</div></div><div class="colands"><h5>Lands you can put down <b>${ls.length}</b></h5><div class="corow2" id="coLands">${ls.map(c=>card(c,'hand','coland'+(c.id===CO.drawn?' codr':''))).join('') || '<span class="hint">No land cards in your hand.</span>'}</div></div></div>` : '');
 }
 function coOpen(by, tapped){ let el=$('#coPanel'); if(!el){ el=document.createElement('div'); el.id='coPanel'; document.body.appendChild(el); }
-  CO={el, by, tapped, ph:'pick', n:0, drawn:null, sig:'', res:null, ord:null, drag:null}; el.hidden=false;
+  wmWatch(el); CO={el, by, tapped, ph:'pick', n:0, drawn:null, sig:'', res:null, ord:null, drag:null}; el.hidden=false;
   const stop=e=>e.stopPropagation();
   el.onclick=e=>{ stop(e); const b=e.target.closest('[data-co]'); if(b){ const r=CO.res; CO.res=null; if(r) r(b.dataset.co==='add' || b.dataset.co==='addmem' ? b.dataset.co : null); return; }
     if(CO.ph!=='pick') return; const d=e.target.closest('#coLands .card[data-id]'); if(d){ const r=CO.res; CO.res=null; if(r) r(G.me.hand.find(x=>x.id===d.dataset.id)||null); } };
@@ -8526,7 +8530,7 @@ function fitLeft(){ FITL=0; const L=$('#left'), mr=$('#midRail'); if(!L || !mr |
 function fitLeftSoon(){ if(!FITL) FITL=requestAnimationFrame(fitLeft); }
 addEventListener('resize', fitLeftSoon);
 function render(){
-  if(DSW) return; if($('#table').hidden) return; LPID=lpIds(); holdDrop(); if(CO && !CO.drag) setTimeout(()=>coPaint(),0); const TS0=tapSnap(); autoArm(); paintUnl(); TGS=tgtSrcSpec();
+  if(DSW) return; if($('#table').hidden) return; wmTick(); LPID=lpIds(); holdDrop(); if(CO && !CO.drag) setTimeout(()=>coPaint(),0); const TS0=tapSnap(); autoArm(); paintUnl(); TGS=tgtSrcSpec();
   auraBC(); camText(); NMW=noManaWatch(); CHAL=chaliceWatch(); trackGain(); if(checkCity()) setTimeout(changed, 0); if(delneyWatch() | oppLandWatch() | ctrLockWatch() | norinWatch() | selfTgtWatch()) setTimeout(changed, 0);   /* v4.55: ascend is checked again at every render (the call had been lost) */ if(G.opp && typeof G.opp.life==='number'){ if(G.oppLastLife!=null && G.opp.life<G.oppLastLife && G.turn.n) G.oppLost=G.turn.n; G.oppLastLife=G.opp.life; }   // v4.37: spectacle sees any loss of life (Practice too)
   const m=G.me, o=G.opp;
   FX=landEffects();
@@ -8744,11 +8748,41 @@ const closeAbout = () => { const el=$('#about'); if(el) el.hidden=true; };
 document.addEventListener('pointerdown', e=>{ if(!e.target.closest('#about')) closeAbout(); }, true);
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('#about') && !$('#about').hidden){ closeAbout(); e.stopPropagation(); } }, true);
 let modalRefresh=null;
+/* v5.56 (the maintainer): windows can be dragged by their title bar. Three kinds, each with its own place: 'modal' (every window made by modal()),
+   'pay' (#payPanel and #pactPanel, docked by placePay) and 'co' (#coPanel, placed by coGeo). WM.pos[k] = {x, y, key, loose}: where the window's top
+   left corner was dropped. The next window of that kind opens there until the turn changes (wmKey; the maintainer's pick over "center every time" and
+   "all game"); a window that is open when the turn changes stays put. Outside a turn (front page, mulligans) nothing is remembered.
+   loose: while dragged, a window may hang over the edge as long as its title can still be grabbed; a newly opened one is always fully on screen.
+   Not on the phone (html.mob), where windows fill the screen. */
+const WM_TIP='Drag to move this window. Double-click to put it back.', WM={pos:{}, drag:null, ro:null};
+function wmPhone(){ return document.documentElement.classList.contains('mob'); }
+function wmKey(){ return G.turn && G.turn.n && !$('#table').hidden ? `${G.gid}:${G.turn.n}` : ''; }
+function wmEl(k){ const el = k==='modal' ? ($('#modal').hidden ? null : $('#modal .sheet')) : k==='co' ? $('#coPanel') : [$('#payPanel'), $('#pactPanel')].find(x=>x && !x.hidden); return el && !el.hidden ? el : null; }
+function wmTick(){ const key=wmKey(); for(const k in WM.pos){ if(wmEl(k)) continue; if(!key || WM.pos[k].key!==key) delete WM.pos[k]; else WM.pos[k].loose=false; } }
+function wmApply(k, el){ const P=WM.pos[k]; if(!P || !el || wmPhone()) return;
+  if(k==='pay') el.style.maxHeight=(innerHeight-12)+'px';
+  const r=el.getBoundingClientRect(), w=r.width, h=r.height; if(!w) return;
+  const lo=P.loose ? 120-w : 6, hi=P.loose ? innerWidth-120 : Math.max(6, innerWidth-w-6), x=Math.min(hi, Math.max(lo, P.x)), y=Math.max(6, Math.min(P.loose ? innerHeight-48 : innerHeight-h-6, P.y));
+  if(k==='modal'){ const bx=r.left-(parseFloat(el.style.left)||0), by=r.top-(parseFloat(el.style.top)||0); el.style.left=(x-bx)+'px'; el.style.top=(y-by)+'px'; }
+  else Object.assign(el.style, {left:x+'px', top:y+'px', right:'auto', bottom:'auto', transform:'none'}); }
+function wmWatch(el){ if(!WM.ro && window.ResizeObserver) WM.ro=new ResizeObserver(()=>{ for(const k of ['modal','co']) wmApply(k, wmEl(k)); }); if(WM.ro && el) WM.ro.observe(el); }   /* a window that grows (a longer list, a picture loading) stays on screen */
+function wmKind(t){ if(!t || !t.closest || wmPhone() || t.closest('button,a,input,select,textarea,label')) return null; return t.closest('#modal .sheet>header') ? 'modal' : t.closest('#payPanel>h3,#pactPanel>h3') ? 'pay' : t.closest('#coPanel>header') ? 'co' : null; }
+function wmReset(k){ delete WM.pos[k]; const el=wmEl(k); if(!el) return; if(k==='modal'){ el.style.left=el.style.top=''; $('#modal').classList.remove('wmv'); } else if(k==='pay') placePay(el); else if(CO) coPaint(true); }
+document.addEventListener('pointerdown', e=>{ if(e.button!==0) return; const k=wmKind(e.target), el=k && wmEl(k); if(!el) return; e.preventDefault();
+  const r=el.getBoundingClientRect(); WM.drag={k, id:e.pointerId, x0:e.clientX, y0:e.clientY, dx:e.clientX-r.left, dy:e.clientY-r.top, on:false}; }, true);
+document.addEventListener('pointermove', e=>{ const D=WM.drag; if(!D || e.pointerId!==D.id) return; const el=wmEl(D.k); if(!el){ WM.drag=null; return; }
+  if(!D.on){ if(Math.hypot(e.clientX-D.x0, e.clientY-D.y0)<4) return; D.on=true; hideZoom(); if(D.k==='modal') $('#modal').classList.add('wmv'); try{ (D.k==='modal' ? $('#modal') : el).setPointerCapture(e.pointerId); }catch(_){} }
+  WM.pos[D.k]={x:e.clientX-D.dx, y:e.clientY-D.dy, key:wmKey(), loose:true}; wmApply(D.k, el); }, true);
+for(const ev of ['pointerup','pointercancel']) document.addEventListener(ev, e=>{ const D=WM.drag; if(!D || e.pointerId!==D.id) return; WM.drag=null;
+  const P=WM.pos[D.k], el=wmEl(D.k); if(D.on && P && el){ const r=el.getBoundingClientRect(); P.x=r.left; P.y=r.top; } }, true);
+document.addEventListener('dblclick', e=>{ const k=wmKind(e.target); if(k && WM.pos[k]) wmReset(k); }, true);
+addEventListener('resize', ()=>{ for(const k of ['modal','co']) wmApply(k, wmEl(k)); });
 function modal(title, bodyHTML, buttons=[], opts={}){
-  const el=$('#modal'); el.hidden=false;
-  el.innerHTML = `<div class="sheet" style="${opts.wide?'width:1100px':opts.width?'width:'+opts.width+'px':''}"><header><h3>${esc(title)}</h3>${opts.noClose?'':'<button class="ghost" data-x>Close</button>'}</header><div class="body">${bodyHTML}</div>${buttons.length?'<footer></footer>':''}</div>`;
+  const el=$('#modal'); wmTick(); el.hidden=false;
+  el.innerHTML = `<div class="sheet" style="${opts.wide?'width:1100px':opts.width?'width:'+opts.width+'px':''}"><header><h3 title="${WM_TIP}">${esc(title)}</h3>${opts.noClose?'':'<button class="ghost" data-x>Close</button>'}</header><div class="body">${bodyHTML}</div>${buttons.length?'<footer></footer>':''}</div>`;
   const f=$('footer',el); buttons.forEach(([label,fn,cls])=>{ const b=document.createElement('button'); b.textContent=label; if(cls) b.className=cls; b.onclick=fn; f.appendChild(b); });
   const x=$('[data-x]',el); if(x) x.onclick=()=>closeModal(); el._onclose=opts.onClose; el._noClose=opts.noClose;
+  const sh=$('.sheet',el); el.classList.toggle('wmv', !!WM.pos.modal); wmApply('modal', sh); wmWatch(sh);
   return el;
 }
 function closeModal(){ const el=$('#modal'); if(el.hidden) return; el.hidden=true; PEEK.clear(); hideZoom(); modalRefresh=null; const f=el._onclose; el._onclose=null; el.innerHTML=''; f && f(); }
