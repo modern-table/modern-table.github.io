@@ -5,6 +5,7 @@ Abhorrent Oculus
 Abrade
 Abrupt Decay
 Abstergo Entertainment
+Academy Ruins
 Aether Spellbomb
 Aether Vial
 Aftermath Analyst
@@ -57,6 +58,7 @@ Bleachbone Verge
 Blightstep Pathway
 Blood Crypt
 Blood Moon
+Bloodchief's Thirst
 Bloodghast
 Bloodstained Mire
 Blooming Marsh
@@ -71,6 +73,7 @@ Boseiju, Who Endures
 Brainsurge
 Brazen Borrower
 Break the Ice
+Breaker of Creation
 Breeding Pool
 Bridgeworks Battle
 Brotherhood's End
@@ -94,6 +97,7 @@ Ceremonious Rejection
 Chalice of the Void
 Chancellor of the Annex
 Chancellor of the Tangle
+Chandra's Incinerator
 Chandra, Awakened Inferno
 Chandra, Chill of Compliance
 Choke
@@ -105,6 +109,7 @@ Clarion Conqueror
 Claws of Gix
 Cleansing Wildfire
 Cling to Dust
+Codex Shredder
 Coiling Oracle
 Collector Ouphe
 Colossal Skyturtle
@@ -186,6 +191,7 @@ Emrakul, the Exigent Doom
 Emrakul, the Promised End
 Emry, Lurker of the Loch
 End of the Hunt
+End the Festivities
 Endurance
 Engineered Explosives
 Enlightened Confidant
@@ -229,6 +235,7 @@ Flooded Grove
 Flooded Strand
 Floodfarm Verge
 Flow State
+Flusterstorm
 Force of Despair
 Force of Negation
 Force of Vigor
@@ -245,6 +252,7 @@ Geier Reach Sanitarium
 Gemstone Caverns
 Gemstone Mine
 Generous Ent
+Generous Plunderer
 Genesis Device
 Get Lost
 Ghalta, Stampede Tyrant
@@ -272,6 +280,7 @@ Grove of the Burnwillows
 Gruul Turf
 Guerrilla Gorilla
 Guide of Souls
+Guiding Hydra
 Gut Shot
 Haliya, Guided by Light
 Hall of Storm Giants
@@ -291,6 +300,7 @@ Heritage Reclamation
 Heroic Intervention
 Hex Magic
 Hexhaven Invigorator
+Hexing Squelcher
 Hidetsugu Consumes All
 High Noon
 Hollow One
@@ -328,11 +338,13 @@ Keruga, the Macrosage
 Ketramose, the New Dawn
 Ketria Triome
 Khan, Vengeful Heart
+Knight of Autumn
 Kolaghan's Command
 Kor Firewalker
 Kozilek's Command
 Kozilek's Return
 Kraul Harpooner
+Lantern of Insight
 Lava Dart
 Lava Spike
 Legion Leadership
@@ -353,6 +365,8 @@ Loading Zone
 Lorien Revealed
 Lotus Bloom
 Lush Portico
+Luxior, Giada's Gift
+Madcap Experiment
 Magebane Lizard
 Magus of the Moon
 Malevolent Rumble
@@ -362,6 +376,7 @@ Marauding Mako
 March of Otherworldly Light
 March of Reckless Joy
 March of Wretched Sorrow
+Marrow Shards
 Marsh Flats
 Masked Vandal
 Meltdown
@@ -436,12 +451,14 @@ Pawpatch Formation
 Persist
 Pest Control
 Phelia, Exuberant Shepherd
+Phyrexian Revoker
 Pick Your Poison
 Pinnacle Emissary
 Pinnacle Monk
 Pithing Needle
 Plains
 Planar Genesis
+Platinum Emperion
 Plunge into Darkness
 Polluted Delta
 Pompous Battlemage
@@ -460,6 +477,8 @@ Psychic Frog
 Pyretic Ritual
 Pyrite Spellbomb
 Pyroclasm
+Pyxis of Pandemonium
+Q, Stacking the Deck
 Quantum Riddler
 Quirion Ranger
 Ragavan, Nimble Pilferer
@@ -618,12 +637,14 @@ Tasha's Hideous Laughter
 Teferi, Hero of Dominaria
 Teferi, Time Raveler
 Temple Garden
+Temporal Anomaly
 Temporary Lockdown
 Temur Battle Rage
 Terrasymbiosis
 Territorial Kavu
 Test of Courage
 Test of Talents
+Tezzeret, Cruel Captain
 The Echoverse Fulcrum
 The Endstone
 The Filigree Sylex
@@ -634,6 +655,7 @@ The Naked Time
 The Ozolith
 The Stone Brain
 The Theorist, Jace Beleren
+The Underworld Cookbook
 The Wandering Emperor
 Theorist's Sanctum
 Theorix Charm
@@ -671,6 +693,7 @@ Ulamog, the Ceaseless Hunger
 Unable to Scream
 Undercity Sewers
 Underground Mortuary
+Underground River
 Unearth
 Unholy Heat
 Untimely Malfunction
@@ -701,6 +724,7 @@ Viscera Seer
 Visions of Beyond
 Vizier of Remedies
 Voice of Victory
+Void Mirror
 Vraska's Final Mercy
 Waker of Waves
 Walking Ballista
@@ -718,6 +742,7 @@ Whipflare
 Whir of Invention
 Whispers of Emrakul
 White Orchid Phantom
+Whitemane Lion
 Wild Nacatl
 Windswept Heath
 Wish
