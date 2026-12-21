@@ -341,3 +341,31 @@ Sideboard
 1 Brotherhood's End
 1 Shivan Reef
 1 Wrenn and Six
+# The 2026-12-21 weekly cards (v5.57, tests/test_v557.py)
+1 Academy Ruins
+1 Bloodchief's Thirst
+1 Breaker of Creation
+1 Chandra's Incinerator
+1 Codex Shredder
+1 Dead // Gone
+1 End the Festivities
+1 Flusterstorm
+1 Generous Plunderer
+1 Guiding Hydra
+1 Hexing Squelcher
+1 Knight of Autumn
+1 Lantern of Insight
+1 Luxior, Giada's Gift
+1 Madcap Experiment
+1 Marrow Shards
+1 Phyrexian Revoker
+1 Platinum Emperion
+1 Pyxis of Pandemonium
+1 Q, Stacking the Deck
+1 Temporal Anomaly
+1 Tezzeret, Cruel Captain
+1 The Underworld Cookbook
+1 Underground River
+1 Void Mirror
+1 Whitemane Lion
+1 Polluted Delta
