@@ -829,7 +829,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.57';
+const VERSION = 'v5.58';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -845,6 +845,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.58','Dec 22',"Amulet Titan fixes. One Amulet of Vigor now untaps a Vesuva or Echoing Deeps once, not twice, when Primeval Titan, Scapeshift, Arboreal Grazer or Cultivator Colossus puts it onto the battlefield. Finding both with Primeval Titan asks for each one's copy in turn, and Vesuva can't copy a land that enters together with it. A copy of Urza's Saga gets its first lore counter and chapter, and a copy of a Forest triggers Roiling Canopy. Urza's Saga makes Constructs only once chapter II has resolved. Genesis Device can find Planet cards, and Boil is a known card. In practice games, Practice now obeys Choke and Skyline Cascade, and Relic of Progenitus exiles a card from its graveyard."],
   ['v5.57','Dec 21',"This week's new cards play by themselves: Breaker of Creation (hexproof from each color), Chandra's Incinerator (its cost and its trigger), End the Festivities, Generous Plunderer, Hexing Squelcher (your spells can't be countered, ward for your other creatures), Lantern of Insight (both top cards shown), Luxior (a planeswalker becomes a creature), Madcap Experiment, Platinum Emperion, Pyxis of Pandemonium, Q, Stacking the Deck, Temporal Anomaly, Void Mirror and Whitemane Lion. Spells that say they can't be countered now really can't be."],
   ['v5.56','Dec 19',"You can move the windows that ask you something. Drag a window by its title to see the cards behind it; the table brightens while the window is out of the way. The next window opens where you left the last one until the turn ends, and a double-click on the title puts it back. Works for the payment window and the trigger-ordering panel too."],
   ['v5.55','Dec 16',"Rakdos Lizards plays itself. Hired Claw triggers when you attack with Lizards, and its counter ability asks first if no opponent has lost life or you already used it this turn. Scorch Spitter hits the player or planeswalker it attacks. Flamecache Gecko adds its mana. Gev, Scaled Scorch gives your other creatures their extra counter as they enter and triggers on Lizard spells. Master of Barbs (and Massacre Girl, Most Wanted) sees every bit of noncombat damage your opponent takes. Mount Doom's big ability works too. Iridescent Vinelasher and Ingris Stingerquill are now known cards. Also new: a trigger that can only target your one opponent now targets them by itself."],
@@ -1693,7 +1694,7 @@ function onMsg(m){
   else if(m.t==='blink'){ const f=find(m.id); if(f && f.z==='bf'){ blinkPerm(f.c, String(m.by||'An effect').slice(0,80)); changed(); } }
   else if(m.t==='flick'){ const f=find(m.id); if(f && f.z==='bf' && m.fl){ flickPerm(f.c, m.fl); changed(); } }
   else if(m.t==='voidfree'){ const f=find(m.id); if(f && f.z==='ex' && f.c.by && f.c.by.vd && f.c.by.pid===oppId()){ f.c.by.free=+m.n||G.turn.n; changed(); } }
-  else if(m.t==='gyexpick'){ G.noUndo=true; gyExilePick(String(m.by||'Relic of Progenitus').slice(0,60)); }
+  else if(m.t==='gyexpick'){ G.noUndo=true; DPROM=gyExilePick(String(m.by||'Relic of Progenitus').slice(0,60)); }
   else if(m.t==='gyall'){ for(const c of [...G.me.gy]) move(c.id,'ex',{silent:true}); changed(); }
   else if(m.t==='gyexile'){ const f=find(m.id); const by=String(m.by||'a spell').slice(0,80), who=String(m.who||'Opponent').slice(0,40); if(f && f.z==='gy'){ const nm=cname(f.c); move(m.id,'ex',{silent:true}); if(m.keep){ const g=find(m.id); if(g) g.c.empBy=oppId(); } log(`${who}'s ${by} exiles ${nm} from ${G.me.name}'s graveyard.`); changed(); } else { const t=`${by}'s target is no longer in ${G.me.name}'s graveyard, so nothing is exiled.`; addLog(t,'s'); send({t:'log', text:t}); } }
   else if(m.t==='hit'){ hitMe(m); }
@@ -1851,7 +1852,7 @@ function move(id, zone, o={}){
   if(from==='bf' || from==='st'){ const off=[]; for(const x of m.bf) if(x.att===id){ x.att=null; if(x.bw){ delete x.bw; log(`${cname(x)} is no longer attached to a creature, so it becomes a creature again.`); } else if(isAura(x)) off.push(x.id); } if(off.length) setTimeout(()=>auraOff(off), 0); if(from==='bf' && G.opp) send({t:'left', id}); m.arrows = m.arrows.filter(a=>a.a!==id && a.b!==id); }
   if(zone!=='bf'){ if(zone!=='st') delete c.xc; delete c.lbT; delete c.unb; delete c.atk1; delete c.fin; delete c.hst; delete c.exw; delete c.lvl; delete c.bc; delete c.fate; delete c.dlvIS; delete c.harn; delete c.prep; delete c.regen; if(zone!=='st') delete c.esc; c.tap=false; c.c=0; c.att=null; c.atk=false; c.flip=false; c.note=''; c.row=null; c.anim=false; c.fdk=null; c.exert=false; c.stun=0; delete c.tp; delete c.tt; delete c.kw; delete c.tkw; delete c.lt; delete c.sick; delete c.lft; delete c.cp; delete c.dmg; delete c.chosen; if(zone!=='st') c.imp=0; if(zone!=='ex' && zone!=='st') c.fd=false; }
   if(zone==='bf' && from!=='bf' && isLand(c)) m.landT=G.turn.n;
-  if(zone==='bf' && from!=='bf'){ c.psw=0; delete c.ptw; c.ent=newEnt(); c.bfT=G.turn.n||0;   /* v5.54: the turn it entered (power-up) */ if(G.turn.n && !o.pre){ c.sick=true; if(from==='hand' && !o.fd && isLand(c)) c.lft=G.turn.n; } c.fd=!!o.fd; c.fdk=o.fd&&o.fdk?o.fdk:null; c.tap=!!o.tap; if(c.tap && isLand(c) && !o.fd && untapLandsBy()){ c.tap=false; o=Object.assign({}, o, {tap:false}); } const d=cdata(c), L=c.flip&&d.back ? d.loy2 : d.loy; if(!c.fd && L && !isNaN(+L)) c.c=+L; }
+  if(zone==='bf' && from!=='bf'){ c.psw=0; delete c.ptw; c.ent=newEnt(); if(ENTB) c.tgr=ENTB; else delete c.tgr; c.bfT=G.turn.n||0;   /* v5.54: the turn it entered (power-up) */ if(G.turn.n && !o.pre){ c.sick=true; if(from==='hand' && !o.fd && isLand(c)) c.lft=G.turn.n; } c.fd=!!o.fd; c.fdk=o.fd&&o.fdk?o.fdk:null; c.tap=!!o.tap; if(c.tap && isLand(c) && !o.fd && untapLandsBy()){ c.tap=false; o=Object.assign({}, o, {tap:false}); } const d=cdata(c), L=c.flip&&d.back ? d.loy2 : d.loy; if(!c.fd && L && !isNaN(+L)) c.c=+L; }
   if(zone==='bf' && c.dash) delete c.sick;
   if(!['bf','st'].includes(zone)) delete c.wp; else if(zone==='bf' && from!=='bf' && c.wp) c.wp={n:G.turn.n||0, end:G.turn.phase===5};
   if(zone==='st'){ c.ts=Date.now(); if(from!=='st'){ if(from==='hand') c.fh=1; else delete c.fh; noteCast(c); } } else delete c.fh;
@@ -1877,7 +1878,7 @@ function move(id, zone, o={}){
     log(`${m.name} ${verb}${zone==='st' && o.note ? o.note : ''}.`);
   }
   if(zone==='bf' && from!=='bf' && !o.later) entered(c);
-  if(zone==='bf' && from!=='bf' && o.tap && c.tap) enteredTapped(c);
+  if(zone==='bf' && from!=='bf' && o.tap && c.tap && !copyPending(c)) enteredTapped(c);
 }
 function draw(n=1, quiet, step){ const m=G.me; let k=0; { const ns=((G.opp&&G.opp.bf)||[]).find(x=>!x.fd && (x.k||x.cu) && /Each opponent can(?:'|’)t draw more than one card each turn/i.test(frontText(x)||'')); if(ns){ if(!m.dn || m.dn.t!==G.turn.n) m.dn={t:G.turn.n, k:0}; const room=Math.max(0, 1-m.dn.k); if(n>room){ if(!quiet) log(`${cdata(ns).n.split(',')[0]}: ${m.name} can't draw more than one card this turn${room?'':', so they draw nothing'}.`); n=room; } m.dn.k+=n; if(!n) return 0; } } if(step && n===1 && !draw.noDredge && m.gy.some(x=>dredgeN(x) && m.lib.length>=dredgeN(x))){ setTimeout(dredgeAsk, 0); return 1; } if(n>0 && m.hand.length<=1){ const rq=m.bf.filter(x=>!x.fd && (x.k||x.cu) && /As long as you have one or fewer cards in hand, if you would draw one or more cards, you draw that many cards plus one instead/i.test(frontText(x)||'')); if(rq.length){ n+=rq.length; if(!quiet) log(`${rq.map(x=>cdata(x).n).join(', ')}: ${m.name} has one or fewer cards in hand, so they draw ${n} instead.`); } } const want=n; while(n-- > 0 && m.lib.length){ m.hand.push(m.lib.shift()); k++; } if(k<want && G.turn.n && m.kept){ if(m.dummy) m.emptyDraw=1; else { G.emptyDraw=true; lossCheck(); } } if(!quiet) log(`${m.name} draws ${k===1?'a card':k+' cards'}.`); if(k && G.turn.n) drawTrigs(k); if(!k && !quiet) toast('Your library is empty.'); if(k && !quiet && G.opp && G.turn.n) send({t:'drew', n:k, first:step?1:0}); return k; }
 function shuffleLib(quiet){ G.noUndo=true; shuffle(G.me.lib); if(!quiet) log(`${G.me.name} shuffles their library.`); }
@@ -2284,7 +2285,11 @@ function entered(c){
   { const hw=(frontText(c)||'').match(/(?:^|\n)Hideaway (\d+)/i); if(hw && G.me.bf.includes(c)) trg.push(['hideaway', ()=>{ pushTrig(c, `Hideaway: exile one of the top ${hw[1]} cards of your library face down.`, 'hideaway'); log(`${cname(c)} enters: hideaway ${hw[1]} goes on the stack.`); }, 1]); }
   { const oe=othersEnter(c); if(oe.length) trg.push([oe.length>1?'enter triggers of other permanents':'an enter trigger of another permanent', ()=>oe.forEach(f=>f()), 1]); }
   { const stop=trg.length && etbStop(c); if(stop) etbStopped(c, stop, trg); else { const dbl=trg.some(t=>t[2]) && nornDouble(); if(dbl) log(`${dbl}: ${cname(c)} entering makes ${G.me.name}'s triggers trigger an additional time.`); trg.forEach(t=>{ t[1](); if(dbl && t[2]) t[1](); }); } }
-  { const ce=copyEntry(c); if(ce){ setTimeout(()=>vesuvaPrompt(c, ce), 0); return; } }
+  { const ce=copyEntry(c); if(ce){ copyAsk(c, ce); return; } }
+  enteredRest(c);
+}
+/* the last part of entering: a Saga's lore counter, "enters with" counters, "exile all graveyards"; also for a land that entered as a copy (copyIn, v5.58) */
+function enteredRest(c){
   if(exilesAllGy(c)){ const d=cdata(c); G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, gyall:true}, cu:{n:`${d.n}: trigger`, t:'Triggered ability', o:'Exile all graveyards.', img:d.img||''}})); log(`${d.n} enters. Its trigger goes on the stack: exile all graveyards.`); return; }
   if(isSaga(c)){ c.lt=G.turn.n; { const mn=moonSaga(c); if(mn){ c.c=0; log(`${mn}: ${cname(c)} enters as a Mountain with no lore counters (entering with one is the Saga's own ability, which it doesn't have now) and no chapters.`); return; } } c.c=1; addChapter(c,1); log(`${cname(c)} gets its first lore counter. Chapter I goes on the stack.`); return; }
   const e=entersWith(c); if(!e) return; const cr=isCreature(c), many=e.n>1 ? e.n+' '+e.name+' counters' : 'a '+e.name+' counter';
@@ -3426,6 +3431,7 @@ function searchSpec(text){ let o=(text||'').replace(/\([^)]*\)/g,'');
   const m=o.match(/\bsearch your library for (up to (\w+) |an? |X |(?:that many) )?(.*?)\bcards?\b([^,.]*?)(?:,| and) (?:reveal (?:it|them|that card|those cards)(?: to [^,]+)?, )?(?:and )?put (?:it|them|that card|those cards) (onto the battlefield( tapped)?|into your hand)/i);
   if(!m || /that many/i.test(m[1]||'') || /^that$/i.test(m[2]||'')) return null;
   const n = m[2] ? (NUMW2[m[2].toLowerCase()] || +m[2] || 1) : /^X /.test(m[1]||'') ? 'X' : 1, w=m[4]||'', orKw=w.match(/^\s*or an? card with ([a-z]+)\s*$/i);   // "an instant card or a card with flash"
+  { const orT=w.match(/^\s*or (?:an? )?([A-Z][a-z]+) cards?\s*$/); if(orT) m[3]=`${(m[3]||'').trim()} or ${orT[1]}`; }   /* v5.58: "a basic land card or Planet card" (Genesis Device) */
   if(orKw) m[3]=`${(m[3]||'').trim()} or card with ${orKw[1].toLowerCase()}`;
   const mv = w.match(/mana value (X|\d+) or less|mana value less than or equal to (X|\d+)/i), mc=w.match(/mana cost \{(\d+)\} or \{(\d+)\}/i);
   const eq = !mv && !mc && w.match(/with mana value (\d+)\b/i);
@@ -3454,7 +3460,7 @@ function grantedKw(c, pid){ if(c.fd || !pid) return []; if(c.ntkw && G.turn && G
 const printedKw = c => { const out=[]; for(const l of (frontText(c)||'').split('\n')){ const ws=l.trim().toLowerCase().split(/,\s*/); if(ws.length && ws.every(w=>KW.includes(w) || /^annihilator \d+$/.test(w) || /^protection from spells that are one or more colors$/.test(w))) out.push(...ws.filter(w=>KW.includes(w))); } return out; };   /* v5.29: Emrakul's "Flying, protection from spells that are one or more colors, annihilator 6" line */
 const hasKw = (c, pid, k) => printedKw(c).includes(k) || (c.kw||[]).includes(k) || grantedKw(c, pid).some(o=>o.k===k);
 const giftsLine = (c, pid) => { const parts=[]; const ac=!c.fd && !isLand(c) && allColorsBy(pid); if(ac) parts.push(`All colors (${ac})`); const g=grantedKw(c, pid); if(g.length){ const by={}; for(const o of g) (by[o.src]=by[o.src]||[]).push(o.k); parts.push(Object.entries(by).map(([s,ks])=>`Has ${ks.join(', ')} (${s})`).join('\n')); } return parts.join('\n'); };
-const NOTCT=new Set('artifact creature enchantment land planeswalker instant sorcery battle legendary snow basic token tribal kindred equipment aura vehicle saga class food treasure clue blood forest island swamp mountain plains gate desert cave lesson trap adventure world spell ability'.split(' '));   // v4.11: words that are not creature types (changeling)
+const NOTCT=new Set('artifact creature enchantment land planeswalker instant sorcery battle legendary snow basic token tribal kindred equipment aura vehicle saga class food treasure clue blood forest island swamp mountain plains gate desert cave lesson trap adventure world spell ability planet'.split(' '));   // v4.11: words that are not creature types (changeling)
 function matchesDesc(c, desc){ if(!desc) return true; desc=String(desc).replace(/\b(non-?\w+),\s*(?=non-?\w+)/gi, '$1 '); const tl=faceTypeOf(c,0), cols=cardColors(c);
   const one = w => { w=w.toLowerCase(); let m; if((m=w.match(/^non-?(.+)$/))) return !one(m[1]); if(w==='basic') return /\bBasic\b/.test(tl); if(w==='historic') return /\b(Artifact|Legendary|Saga)\b/.test(tl); if(w==='tapped') return !!c.tap; if(w==='untapped') return !c.tap; if(w==='attacking') return !!c.atk;
     if(COLW[w]) return cols.includes(COLW[w]); if(w==='colorless') return !cols.length; if(w==='colored') return cols.length>0 && !isLand(c); if(w==='permanent') return !/\b(Instant|Sorcery)\b/.test(tl); if(w==='card') return true; if(new RegExp('\\b'+w.replace(/s$/,'')+'s?\\b','i').test(tl)) return true; return !NOTCT.has(w.replace(/s$/,'')) && /\b(?:Creature|Kindred|Tribal)\b/.test(tl) && /(?:^|\n)Changeling\b/i.test(frontText(c)||''); };
@@ -3621,7 +3627,7 @@ function putLandNow(p, by, tapped){ const m=G.me, sp=tapped && untapLandsBy(); m
 const isHeldTrig = x => (!!G.trigHold && !G.trigHold.before.has(x.id) && G.me.st.includes(x)) || (!!G.ordHold && G.ordHold.ids.has(x.id));
 function holdDrop(){ if((G.trigHold || G.ordHold) && G.mode && G.mode.type==='arrow'){ const x=G.me.st.find(y=>y.id===G.mode.from); if(x && isHeldTrig(x)){ if(x.ab) x.ab.tq=1; G.mode=null; } } }   // a held trigger's own arrow start waits too
 const heldTrigs = () => G.trigHold ? G.me.st.filter(x=>!G.trigHold.before.has(x.id)) : [];
-async function holdIdle(){ const t0=Date.now(); await new Promise(r=>setTimeout(r,250)); holdDrop(); while(Date.now()-t0<30000 && (!$('#modal').hidden || PAY || G.mode)){ await new Promise(r=>setTimeout(r,120)); holdDrop(); } }
+async function holdIdle(){ const t0=Date.now(); await new Promise(r=>setTimeout(r,250)); holdDrop(); while(Date.now()-t0<30000 && (!$('#modal').hidden || CPON || CPQ.length || PAY || G.mode)){ await new Promise(r=>setTimeout(r,120)); holdDrop(); } }
 /* v4.116 (the maintainer): the Colossus box is its own panel (#coPanel), docked over the opponent's half so my battlefield stays in view, and it stays put for the
    whole loop (a question a land asks opens on top of it). Top: the waiting triggers at table size, overlapping like the stack. Below: the rest of the hand
    (left) and the lands I can put down (right); the card just drawn carries DRAWN. After Done the same row is ordered by dragging, like the hand
@@ -3762,11 +3768,11 @@ function libSearch(sp, by, x, o={}){ let done=false;   // v4.42: once a search s
   const shown = n===1 ? cs.filter((c,i)=>cs.findIndex(x=>cdata(x).n===cdata(c).n)===i) : cs;   // picking one: a tile per name, with how many copies
   const fin=(ids, how)=>{ if(done) return;
     if(sp.dest==='split' || sp.dest==='landbf'){ done=true; closeModal(); splitFound(ids, sp, by); return; }
-    done=true; closeModal(); const names=[]; let paid=0;
+    done=true; closeModal(); const names=[]; let paid=0; ENTB=newEnt();
     for(const id of ids){ const f=find(id); if(f && f.z==='lib'){ const le=sp.dest==='bf' ? landEntry(f.c) : null, tap = sp.tapped || how==='tapped' || (le && le.kind==='tapped') || (le && le.kind==='shock' && how!=='pay');
         if(how==='pay' && le && le.kind==='shock' && !sp.tapped){ m.life-=le.life; paid+=le.life; }
         names.push(cname(f.c)+(sp.dest==='bf' && tap && !sp.tapped ? ' (tapped)' : '')); foundMove(id, sp.dest, {silent:true, tap}); if(sp.dest==='bf' && !tap){ const g=find(id); if(g && g.z==='bf') setTimeout(()=>enteredUntapped(g.c), 0); } if(sp.ctr){ const g=find(id); if(g && g.z==='bf'){ g.c.c=(g.c.c||0)+1; names[names.length-1]+=' with an additional +1/+1 counter'; } } } }
-    shuffleLib(true); log(names.length ? (sp.dest==='ex' ? `${by}: ${m.name} searches their library${censorNote()}, exiles ${names.join(', ')}, then shuffles.` : `${by}: ${m.name} searches their library${censorNote()}, puts ${names.join(', ')} ${sp.dest==='bf' ? 'onto the battlefield'+(sp.tapped?' tapped':'') : 'into their hand'}${paid?`, paying ${paid} life (now ${m.life})`:''}, then shuffles.`) : `${by}: ${m.name} searches their library${censorNote()}, finds no ${what}, then shuffles.`); changed(); if(o.after) o.after(ids.filter(id=>{ const g=find(id); return g && g.z!=='lib'; })); };   // v4.131: dest 'ex' (Bring to Light) and o.after(found ids)
+    ENTB=''; shuffleLib(true); log(names.length ? (sp.dest==='ex' ? `${by}: ${m.name} searches their library${censorNote()}, exiles ${names.join(', ')}, then shuffles.` : `${by}: ${m.name} searches their library${censorNote()}, puts ${names.join(', ')} ${sp.dest==='bf' ? 'onto the battlefield'+(sp.tapped?' tapped':'') : 'into their hand'}${paid?`, paying ${paid} life (now ${m.life})`:''}, then shuffles.`) : `${by}: ${m.name} searches their library${censorNote()}, finds no ${what}, then shuffles.`); changed(); if(o.after) o.after(ids.filter(id=>{ const g=find(id); return g && g.z!=='lib'; })); };   // v4.131: dest 'ex' (Bring to Light) and o.after(found ids)
   const el=modal(`${by}: ${n>1?'up to '+n:'a'}${/^[aeiou]/i.test(what)&&n===1?'n':''} ${what}${n>1?'s':''}`, `<span class="hint">Click ${n>1?'up to '+n+' cards':'the card'}${sp.dest==='split' ? ': one goes onto the battlefield'+(sp.tapped?' tapped':'')+', the other into your hand' : (sp.dest==='ex' ? ' to exile' : ' to put '+(sp.dest==='landbf' ? 'onto the battlefield'+(sp.tapped?' tapped':'')+' if it is a land, otherwise into your hand' : sp.dest==='bf' ? 'onto the battlefield'+(sp.tapped?' tapped':'') : 'into your hand'))}. Your library is shuffled afterwards.</span>${cs.length ? '' : `<span class="hint"> There is no ${esc(what)} in your library.</span>`}<div class="grid" id="lsGrid">${shownHTML()}</div>`,
     [['Fail to find (shuffle)',()=>fin([]),'ghost'], ['Look through the whole library',()=>lsToggle(),'ghost lsall'], ['Put onto the battlefield tapped',()=>fin([...sel],'tapped'),'alt'], ['Choose',()=>fin([...sel], el._how),'go']], {wide:true, noClose:!!o.must, onClose:()=>fin([])});
   // v4.41 (the maintainer): while searching you may look at the whole library; it is laid out in its order, the cards that can't be chosen greyed
@@ -4298,7 +4304,7 @@ async function simpleEffects(c, text, srcId){
       const tp=/Put those land cards onto the battlefield tapped/i.test(text), k=NUMW2[r[1].toLowerCase()]||+r[1]||2; skipS.push(/^put those land cards onto the battlefield/i);
       const rev=[], lands=[]; for(const x of m.lib){ if(lands.length>=k) break; rev.push(x); if(isLand(x)) lands.push(x); } G.noUndo=true;
       log(`${by}: ${m.name} reveals ${rev.map(cname).join(', ') || 'nothing (the library is empty)'}${lands.length<k ? ` (only ${lands.length} land${lands.length===1?'':'s'})` : ''}.`);
-      for(const x of lands) move(x.id,'bf',{silent:true, tap:tp, later:true});
+      ENTB=newEnt(); for(const x of lands) move(x.id,'bf',{silent:true, tap:tp, later:true}); ENTB='';
       const rest=rev.filter(x=>!lands.includes(x)); for(const x of rest){ const j=m.lib.indexOf(x); if(j>=0) m.lib.splice(j,1); } for(let i=rest.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; } m.lib.push(...rest);
       if(lands.length) log(`${by}: ${lands.map(cname).join(' and ')} ${lands.length===1?'goes':'go'} onto the battlefield${tp?' tapped':''}; ${rest.length ? `the other ${rest.length} card${rest.length===1?'':'s'} go${rest.length===1?'es':''} on the bottom in a random order` : 'nothing else was revealed'}.`);
       for(const x of lands){ const g=find(x.id); if(g && g.z==='bf') entered(g.c); } changed(); continue; }   // move() already ran enteredTapped
@@ -4818,7 +4824,7 @@ async function simpleEffects(c, text, srcId){
       for(const i of ids){ const f=find(i); if(f && f.z==='bf'){ nms.push(cname(f.c)); move(i,'gy',{silent:true}); } } sacPow=nms.length; log(`${by}: ${m.name} sacrifices ${nms.length ? nms.join(', ') : 'no lands'}.`); changed(); continue; }
     if(/^search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle\.?$/i.test(sen)){ const k=sacPow||0; if(k>0){ waited=true; await new Promise(res=>{ searchGate(()=>{ landSearch(k, by); const iv=setInterval(()=>{ if($('#modal').hidden){ clearInterval(iv); res(); } }, 150); }, by); }); } else { shuffleLib(true); log(`${by}: nothing was sacrificed, so ${m.name} finds no lands and shuffles.`); } continue; }
     if((r=sen.match(/^return all land cards from your graveyard to the battlefield( tapped)?\.?$/i))){ const ls=m.gy.filter(x=>isLand(x)); if(!ls.length){ log(`${by}: there are no land cards in ${m.name}'s graveyard.`); continue; } const nms=ls.map(cname);
-      for(const x of ls) move(x.id,'bf',{silent:true, tap:!!r[1]}); log(`${by}: ${m.name} returns ${nms.join(', ')} from their graveyard to the battlefield${r[1]?' tapped':''}.`); changed(); continue; }
+      ENTB=newEnt(); for(const x of ls) move(x.id,'bf',{silent:true, tap:!!r[1]}); ENTB=''; log(`${by}: ${m.name} returns ${nms.join(', ')} from their graveyard to the battlefield${r[1]?' tapped':''}.`); changed(); continue; }
     if((r=sen.match(/^return a (land|creature) you control to its owner(?:'|’)s hand\.?$/i))){ waited=true; const lw=r[1].toLowerCase(), ls=m.bf.filter(x=>!x.fd && (lw==='land' ? isLand(x) : isCreature(x))); if(!ls.length){ log(`${by}: ${m.name} controls no ${lw} to return.`); continue; }   /* v5.57: a creature too (Whitemane Lion) */
       const p=await pickP(`${by}: return a ${lw} you control to its owner's hand`, ls, 'None (skip)'); if(p && find(p.id) && find(p.id).z==='bf'){ move(p.id,'hand',{silent:true}); log(`${by}: ${m.name} returns ${cname(p)} to their hand.`); } else log(`${by}: no land was returned.`); changed(); continue; }
     if(/^add one mana of any color\.?$/i.test(sen)){ waited=true; const k=await manaColorP(`${by}: add one mana of any color`); if(k){ m.mana=m.mana||noMana(); m.mana[k]++; log(`${by}: ${m.name} adds {${k}}.`); changed(); } continue; }
@@ -6017,24 +6023,35 @@ const copyEntry = c => { if(c.cp) return null; const o=frontText(c);
   { const s=o.match(/enter as a copy of any creature card in a graveyard, except (?:his|her|its) name is ([^,]+?) and (?:he|she|it)(?:'s| is) an? (\d+)\/(\d+) ([A-Z][A-Za-z ]+?) in addition to (?:his|her|its) other types/i); if(s) return {gy:true, cr:true, name:s[1].trim(), pt:`${s[2]}/${s[3]}`, add:s[4].trim(), exile:/exile that card/i.test(o)}; }
   const m=o.match(/\bas a copy of (?:any|a) land (card in a graveyard|on the battlefield)/i); if(!m) return null;
   const x=o.match(/except it(?:'|’)s an? ([A-Z][a-z]+) in addition to its other types/); return {gy:/graveyard/i.test(m[1]), add:x ? x[1] : ''}; };
-function vesuvaPrompt(c, ce, ch){   // ch (v4.78): {orig, depth} when this copy is itself the result of copying a land that copies (Echoing Deeps → Vesuva)
-  const sides=ce.own ? [...G.me.bf] : [...G.me[ce.gy?'gy':'bf'], ...((G.opp&&G.opp[ce.gy?'gy':'bf'])||[])];
-  const lands=sides.filter(x=>x.id!==c.id && !x.fd && (x.k || x.cu) && (ce.bfcr ? isCreature(x) && manaValue(x)<=ce.max : ce.cr ? /\bCreature\b/.test(faceTypeOf(x,0)) : isLand(x)));
-  const orig=(ch && ch.orig) || faceName(c,0), as=x=>{ const f=find(c.id); if(!f || f.z!=='bf') return;
-    if(ce.bfcr){ f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||'', kw:ce.kw||[]}; log(`${orig} enters as a copy of ${cdata(x).n}, a ${ce.add}${(ce.kw||[]).length ? ' with '+ce.kw.join(' and ') : ''} as well.`); etbTrigs(f.c); changed(); return; }
-    if(ce.cr){ f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||'', name:ce.name, pt:ce.pt}; const xn=cdata(x).n, mine=!!find(x.id);
-      log(`${orig} enters as a copy of ${xn} from ${mine?G.me.name:(G.opp?G.opp.name:'the opponent')}'s graveyard (named ${ce.name}, a ${ce.pt} ${ce.add} as well).`);
-      if(ce.exile){ if(mine){ const g=find(x.id); if(g && g.z==='gy') move(x.id,'ex',{silent:true}); } else send({t:'gyexile', id:x.id, by:orig, who:G.me.name}); }
-      etbTrigs(f.c); changed(); return; }
-    const ce2 = !ce.cr && !ce.bfcr && (!ch || ch.depth<3) ? copyEntry(x) : null;
-    if(ce2 && !ce2.cr && !ce2.bfcr){ const sp0=untapLandsBy(); f.c.tap=!sp0; f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||''};   // v4.78: it copies Vesuva, so Vesuva's own "as a copy of any land" applies as it enters
-      log(`${orig} enters as a copy of ${cdata(x).n}${ce.gy?' (from a graveyard)':''}, so it may enter as a copy of a land ${ce2.gy?'card in a graveyard':'on the battlefield'} instead.`); changed();
-      setTimeout(()=>vesuvaPrompt(f.c, ce2, {orig, depth:((ch&&ch.depth)||0)+1}), 0); return; }
-    const sp=untapLandsBy(); f.c.tap=!sp; f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||''}; log(`${orig} enters ${sp?'untapped ('+sp+')':'tapped'} as a copy of ${cdata(x).n}${ce.gy?' (from a graveyard)':''}${ce.add?', and is a '+ce.add+' as well':''}.`); if(etbLines(f.c).length) etbTrigs(f.c); if(!sp) enteredTapped(f.c); changed(); };
-  const kind=ce.cr||ce.bfcr?'creature':'land';
-  if(!lands.length){ if(ch){ const f=find(c.id); log(`${orig} stays a copy of ${f?cdata(f.c).n:'it'}: there is no ${ce.cr||ce.bfcr?'creature':'land'} ${ce.gy?'card in a graveyard':'on the battlefield'} to copy.`); if(f){ if(etbLines(f.c).length) etbTrigs(f.c); if(f.c.tap) enteredTapped(f.c); changed(); } return; }
-    log(`${orig} enters as itself: there is no ${kind} ${ce.gy?'card in a graveyard':'on the battlefield'}${ce.bfcr && !ce.own?` with mana value ${ce.max} or less`:''} to copy.`); return; }
-  pickCard(`${orig}: choose a ${kind} ${ce.gy?'card in either graveyard':ce.own?'you control':'on the battlefield'}${ce.bfcr && !ce.own?` with mana value ${ce.max} or less (the mana spent)`:''} to copy${ce.cr||ce.bfcr?'':' (it enters tapped)'}`, lands, as, [ch ? `Stay a copy of ${cdata(c).n}` : `Enter as ${orig} (copy nothing)`,()=>{ closeModal(); if(ch){ log(`${orig} stays a copy of ${cdata(c).n}.`); const f=find(c.id); if(f){ if(etbLines(f.c).length) etbTrigs(f.c); if(f.c.tap) enteredTapped(f.c); changed(); } return; } log(`${orig} enters without copying a ${kind}.`); },'ghost']);
+/* v5.58: a permanent that may enter as a copy asks one at a time (CPQ: Primeval Titan finding Vesuva and Echoing Deeps opened two windows, and the second
+   closed the first), waiting for any other window. Until it has been asked it hasn't finished entering, so move() leaves its Amulet triggers to copyIn. */
+const CPQ=[]; let CPON=false, ENTB='';   // ENTB: set while one effect puts several cards onto the battlefield together (c.tgr); a copy can't copy a land entering with it
+const copyPending = c => !c.fd && isLand(c) && !!copyEntry(c);
+function copyAsk(c, ce){ CPQ.push([c, ce]); setTimeout(copyNext, 0); }
+function copyNext(){ if(CPON || !CPQ.length) return; if(!$('#modal').hidden){ setTimeout(copyNext, 150); return; } const [c,ce]=CPQ.shift(), f=find(c.id); if(!f || f.z!=='bf' || f.c.cp){ copyNext(); return; }
+  CPON=true; vesuvaPrompt(f.c, ce).catch(e=>console.warn('copy:', e)).finally(()=>{ CPON=false; copyNext(); }); }
+/* a land has finished entering as whatever it copied (or as itself, copied = false): its enter triggers, a Forest (or other basic type) it became, its counters or lore counter, then one trigger per Amulet of Vigor */
+function copyIn(c, wasForest, copied){ if(copied){ if(etbLines(c).length) etbTrigs(c); if(isLand(c)){ if(wasForest) basicEnters(c); else forestEnters(c); enteredRest(c); } } if(c.tap) enteredTapped(c); changed(); }
+async function vesuvaPrompt(c, ce, ch){   // ch (v4.78): {orig, depth} when this copy is itself the result of copying a land that copies (Echoing Deeps → Vesuva)
+  const sides=ce.own ? [...G.me.bf] : [...G.me[ce.gy?'gy':'bf'], ...((G.opp&&G.opp[ce.gy?'gy':'bf'])||[])], crea=ce.cr||ce.bfcr, kind=crea?'creature':'land', wasForest=ch ? ch.wf : isForestL(c, landEffects());
+  const lands=sides.filter(x=>x.id!==c.id && !x.fd && (x.k || x.cu) && !(!ce.gy && c.tgr && x.tgr===c.tgr) && (ce.bfcr ? isCreature(x) && manaValue(x)<=ce.max : ce.cr ? /\bCreature\b/.test(faceTypeOf(x,0)) : isLand(x)));
+  const orig=(ch && ch.orig) || faceName(c,0);
+  if(!lands.length){ if(ch) log(`${orig} stays a copy of ${cdata(c).n}: there is no ${kind} ${ce.gy?'card in a graveyard':'on the battlefield'} to copy.`);
+    else log(`${orig} enters as itself: there is no ${kind} ${ce.gy?'card in a graveyard':'on the battlefield'}${ce.bfcr && !ce.own?` with mana value ${ce.max} or less`:''} to copy.`); if(!crea) copyIn(c, wasForest, !!ch); return; }
+  const x=await pickP(`${orig}: choose a ${kind} ${ce.gy?'card in either graveyard':ce.own?'you control':'on the battlefield'}${ce.bfcr && !ce.own?` with mana value ${ce.max} or less (the mana spent)`:''} to copy${crea?'':' (it enters tapped)'}`, lands, ch ? `Stay a copy of ${cdata(c).n}` : `Enter as ${orig} (copy nothing)`);
+  const f=find(c.id); if(!f || f.z!=='bf') return;
+  if(!x){ log(ch ? `${orig} stays a copy of ${cdata(f.c).n}.` : `${orig} enters without copying a ${kind}.`); if(!crea) copyIn(f.c, wasForest, !!ch); return; }
+  if(ce.bfcr){ f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||'', kw:ce.kw||[]}; log(`${orig} enters as a copy of ${cdata(x).n}, a ${ce.add}${(ce.kw||[]).length ? ' with '+ce.kw.join(' and ') : ''} as well.`); etbTrigs(f.c); changed(); return; }
+  if(ce.cr){ f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||'', name:ce.name, pt:ce.pt}; const xn=cdata(x).n, mine=!!find(x.id);
+    log(`${orig} enters as a copy of ${xn} from ${mine?G.me.name:(G.opp?G.opp.name:'the opponent')}'s graveyard (named ${ce.name}, a ${ce.pt} ${ce.add} as well).`);
+    if(ce.exile){ if(mine){ const g=find(x.id); if(g && g.z==='gy') move(x.id,'ex',{silent:true}); } else send({t:'gyexile', id:x.id, by:orig, who:G.me.name}); }
+    etbTrigs(f.c); changed(); return; }
+  const ce2 = !ch || ch.depth<3 ? copyEntry(x) : null, sp=untapLandsBy(); f.c.tap=!sp;
+  if(x.cp){ f.c.cp=Object.assign({}, x.cp, {orig, until:null, add:[x.cp.add, ce.add].filter(Boolean).join(' ')}); } else f.c.cp={k:x.k, cu:x.cu||null, orig, until:null, add:ce.add||''};
+  if(ce2 && !ce2.cr && !ce2.bfcr){   // v4.78: it copies Vesuva, so Vesuva's own "as a copy of any land" applies as it enters
+    log(`${orig} enters as a copy of ${cdata(x).n}${ce.gy?' (from a graveyard)':''}, so it may enter as a copy of a land ${ce2.gy?'card in a graveyard':'on the battlefield'} instead.`); changed();
+    return vesuvaPrompt(f.c, ce2, {orig, wf:wasForest, depth:((ch&&ch.depth)||0)+1}); }
+  log(`${orig} enters ${sp?'untapped ('+sp+')':'tapped'} as a copy of ${cdata(x).n}${ce.gy?' (from a graveyard)':''}${ce.add?', and is a '+ce.add+' as well':''}.`); copyIn(f.c, wasForest, true);
 }
 /* graveyard targets: G.me.gtg = [{s: my stack card id, c: targeted card id, o: its owner, n: its name, sn: source name}], shared with the opponent.
    Spells that "exile target card from a graveyard" carry it out when they resolve; the owner's client does the moving (message gyexile). */
@@ -6053,7 +6070,7 @@ function gyTargetPick(c, gs){ return new Promise(res=>{ const m=G.me, nm=cdata(c
 /* "Target player exiles a card from their graveyard" (Relic of Progenitus): the targeted player picks one; no way out of the window, since one must go */
 function gyExilePick(by, who){ return new Promise(res=>{ const go=()=>{ if(!$('#modal').hidden){ setTimeout(go, 350); return; } const m=G.me, cs=m.gy.slice();
     if(!cs.length){ log(`${by}: ${m.name}'s graveyard is empty, so nothing is exiled.`); changed(); res(null); return; }
-    const el=modal(`${by}: exile a card from your graveyard`, `<div class="grid" id="gxGrid">${cs.map(c=>cardHTML(c,'gy',true)).join('')}</div><span class="hint">${esc(by)} makes you exile one card from your graveyard. Click the card to exile.</span>`, [], {wide:cs.length>5, noClose:true});
+    const el=modal(`${by}: exile a card from ${DSW ? m.name+"'s" : 'your'} graveyard`, `<div class="grid" id="gxGrid">${cs.map(c=>cardHTML(c,'gy',true)).join('')}</div><span class="hint">${esc(by)} ${DSW ? `makes ${esc(m.name)} exile one card from its graveyard; you choose for it` : 'makes you exile one card from your graveyard'}. Click the card to exile.</span>`, [], {wide:cs.length>5, noClose:true});
     $('#gxGrid',el).onclick=e=>{ const d=e.target.closest('.card[data-id]'); if(!d) return; const f=find(d.dataset.id); if(!f || f.z!=='gy') return; closeModal(); move(f.c.id,'ex',{silent:true}); log(`${by}: ${m.name} exiles ${cname(f.c)} from their graveyard.`); changed(); res(f.c.id); }; };
   go(); }); }
 function addGyTarget(srcId, cardId, owner){
@@ -6309,6 +6326,7 @@ function abilitiesOf(c){
     line=line.trim(); let m;
     if(!line.includes(':') && (m=line.replace(/^[A-Z][A-Za-z' ]{1,30} — (?=(?:Equip|Crew|Reconfigure|Fortify)\b)/,'').match(/^(Equip|Crew|Reconfigure|Fortify)\b\s*(?:—\s*)?(.+)$/))){ const eq=/^Equip$/i.test(m[1]) && m[2].trim().match(/^([a-z][a-z ]*?) ((?:\{[^}]+\})+)$/); if(eq){ out.push({cost:eq[2], eff:m[1], kw:true, eqD:eq[1]}); continue; } out.push({cost:m[2].trim(), eff:m[1], kw:true}); continue; }   /* v5.57: "Equip planeswalker {1}" (Luxior): the word is what it may equip, not part of the cost */
     if((m=line.match(/^Outlast ((?:\{[^}]+\})+)$/i))){ push(m[1]+', {T}', 'Put a +1/+1 counter on this creature. Activate only as a sorcery.'); continue; }   // v4.11 Khans
+    { const ro=isSaga(c) && G.me.bf.includes(c) && line.match(/^([IVX]+)(?:, ?[IVX]+)* — This Saga gains /), n=ro ? ROMAN.indexOf(ro[1]) : 0; if(n>0 && ((c.c||0)<n || G.me.st.some(x=>x.ch && x.ch.id===c.id && x.ch.n===n))) continue; }   /* v5.58: Urza's Saga has its Construct ability only once chapter II has resolved */
     const g=line.match(/(?:gains|has) "([^":]{1,120}): (.+)"\.?$/); if(g){ if(line.includes(nm) || /\bthis\b/i.test(line.slice(0,g.index))) push(g[1], g[2]); continue; }
     if((/^Delirium —/i.test(line) || /four or more card types among cards in your graveyard/i.test(line)) && /:/.test(line) && gyTypes(G.me.gy).length<4) continue;   // shown once you have delirium
     { const pu=line.match(/^Power-up\s*[—–-]\s*((?:\{[^}]+\})+): (.+)$/i); if(pu){ const cost=c.bfT===G.turn.n && G.turn.n ? puLess(pu[1], (cdata(c).mc||'').split(' // ')[0]) : pu[1]; if(!out.some(a=>a.pu)) out.push({cost, eff:pu[2].replace(/\s*\([^)]*\)\s*$/,'').trim(), pu:1}); continue; } }   /* v5.54: Captain Marvel (once per object; cheaper by her mana cost the turn she entered) */
@@ -6963,7 +6981,7 @@ function searchGate(go0, by){ const go=()=>{ if(G.opp) send({t:'srched'}); go0()
 }
 function landSearch(n, by){   // "search your library for up to N land cards, put them onto the battlefield tapped, then shuffle"
   const m=G.me, lands=searchLib(m).filter(c=>isLand(c)).sort((a,b)=>cname(a).localeCompare(cname(b))), sel=new Set();
-  let done=false; const fin=ids=>{ if(done) return; done=true; closeModal(); const names=[]; for(const id of ids){ const f=find(id); if(f && f.z==='lib'){ names.push(cname(f.c)); foundMove(id,'bf',{silent:true, tap:true}); } }
+  let done=false; const fin=ids=>{ if(done) return; done=true; closeModal(); const names=[]; ENTB=newEnt(); for(const id of ids){ const f=find(id); if(f && f.z==='lib'){ names.push(cname(f.c)); foundMove(id,'bf',{silent:true, tap:true}); } } ENTB='';
     shuffleLib(true); log(names.length ? `${by}: ${m.name} searches their library, puts ${names.length>1 ? names.slice(0,-1).join(', ')+' and '+names[names.length-1] : names[0]} onto the battlefield tapped, then shuffles.` : `${by}: ${m.name} searches their library, puts no lands onto the battlefield, then shuffles.`); changed(); };
   const el=modal(`${by}: up to ${n} land${n>1?'s':''}`, `<span class="hint">Click up to ${n} land card${n>1?'s':''} to put onto the battlefield tapped. Your library is shuffled afterwards.</span>${lands.length ? `<div class="grid" id="lsGrid">${lands.map(c=>cardHTML(c,'gy',true)).join('')}</div>` : '<span class="hint">There are no land cards in your library.</span>'}`,
     [['Find none (shuffle)',()=>fin([]),'ghost'], ['Put onto the battlefield',()=>fin([...sel]),'go']], {wide:true, onClose:()=>fin([])});
@@ -7542,7 +7560,7 @@ function takeCombat(msg){ const m=G.me, by=String(msg.by||'Opponent').slice(0,40
    a planeswalker with no loyalty goes to the graveyard */
 /* lethal damage outside combat: checked a moment after each change, so every effect of a spell (Chandra's exile-instead, Searing Blood's watch) is in place first */
 function sbaDeaths(){ if(G.sbaBusy || !G.me || !G.me.bf || !G.turn || !G.turn.n) return; G.sbaBusy=true; let n=0; try{ n=combatDeaths(); } finally { G.sbaBusy=false; } if(n) changed(); }
-function combatDeaths(){ const m=G.me, gone=[], gone0=[], busy0=!$('#modal').hidden || !!G.mode || ($('#payPanel') && !$('#payPanel').hidden) || (typeof DRUN!=='undefined' && DRUN); let late0=false;   // a choice still open (a clone choosing what to copy, X counters being asked) holds the 0-toughness check
+function combatDeaths(){ const m=G.me, gone=[], gone0=[], busy0=!$('#modal').hidden || CPON || CPQ.length>0 || !!G.mode || ($('#payPanel') && !$('#payPanel').hidden) || (typeof DRUN!=='undefined' && DRUN); let late0=false;   // a choice still open (a clone choosing what to copy, X counters being asked) holds the 0-toughness check
   for(const c of [...m.bf]){ if(c.fd) continue;
     if(isPW(c) && !isCreature(c)){ if((c.c||0)<=0 && c.lhit===G.turn.n){ gone.push(cname(c)); move(c.id,'gy',{silent:true}); } continue; }
     if(isCreature(c)){ const T0=toughNow(c, G.myId); if(T0!=null && T0<=0){ if(busy0){ late0=true; continue; } gone0.push(cname(c)); move(c.id,'gy',{silent:true}); continue; } }   // v4.56: a creature with 0 or less toughness dies (a copy of a 0/0 Army token)
@@ -8031,7 +8049,7 @@ const vsReal = () => !G.solo && !!G.opp && !G.opp.dummy;           // a real two
 const vsAny = () => !!G.opp && (!G.solo || !!G.opp.dummy);          // someone to fight: a friend or Practice
 /* messages Practice can't answer because it has no library or hand (v4.25, the maintainer: Ragavan seemed not to exile): the log says so instead of nothing happening */
 const DUMMY_NO={creative:"it has no library to reveal from", tasha:"there is no library to exile from", ragavan:"nothing is exiled from the top of its library", peek:"there is no top card to look at", peekhand:"there is no hand to look at", reveal:"there is no hand to reveal", youdraw:"it draws nothing", exlib:"there is no library to exile", oppsearch:"there is nothing to search", guide:"there is no top card to reveal", libtop:"there are no cards to look at", each:"it has no hand or library to do that with"};
-const DUMMY_OK=new Set(['mktxt','tibex','sacids','yield','extractdo','rmctr','ctrlock','losectr','adj','dmg','loy','hit','mod','pump','cdmg','tapstun','wipe','fatewipe','retgt','gyall','gyexile','exhold','left','edict','mill','monarch']);
+const DUMMY_OK=new Set(['gyexpick','mktxt','tibex','sacids','yield','extractdo','rmctr','ctrlock','losectr','adj','dmg','loy','hit','mod','pump','cdmg','tapstun','wipe','fatewipe','retgt','gyall','gyexile','exhold','left','edict','mill','monarch']);
 const newDummy = () => Object.assign(newPlayer(), {name:'Practice', lgs:'', dummy:true, deck:'Practice opponent', libN:0, handN:0, sideN:0, dealt:true, kept:true, compDone:true, deckReady:true, comp:[], lost:0});
 function makeDummy(){ if(G.opp && !G.opp.dummy) return; if(!G.opp) G.opp=newDummy(); }
 /* v4.39 (the maintainer): when Practice has to choose (discard a card, keep a creature, top or bottom), I choose for it in a window. The window's answer
@@ -8039,7 +8057,7 @@ function makeDummy(){ if(G.opp && !G.opp.dummy) return; if(!G.opp) G.opp=newDumm
    PQ until my own windows are closed, then run with the sides swapped until Practice's choice is done (DPROM: the handler's promise; a window
    left closed for 4 s also ends it, so the table can't stay swapped). Keys are held off meanwhile. */
 let DPROM=null, PQ=[], DRUN=0;
-const dummyAsks = m => (m.t==='each' && ['exh','bal','ccl','krx','cres','mdh7','sat','disc','loot','dh7','mjret'].includes(m.op)) || m.t==='topbottom' || (m.t==='tuckch' && !m.shuf);
+const dummyAsks = m => (m.t==='each' && ['exh','bal','ccl','krx','cres','mdh7','sat','disc','loot','dh7','mjret'].includes(m.op)) || m.t==='topbottom' || m.t==='gyexpick' || (m.t==='tuckch' && !m.shuf);
 function dqPump(){ if(DRUN || !PQ.length) return; if(!dummy()){ PQ.length=0; return; }
   if(DSW || !$('#modal').hidden || !$('#payPanel').hidden || G.mode){ setTimeout(dqPump, 300); return; }
   const m=PQ.shift(); DRUN=1; dummyRunA(m).finally(()=>{ DRUN=0; if(PQ.length) setTimeout(dqPump, 300); }); }
@@ -8062,7 +8080,12 @@ function dummyRoute(m){ if(!m || ['state','log','turn','hello','mt','gameover','
 function dummyLoss(){ if(!dummy()) return; const d=G.opp, why = d.life<=0 ? 'Practice has 0 or less life' : (d.ctr.poison||0)>=10 ? 'Practice has 10 poison counters' : d.emptyDraw ? 'Practice drew from an empty library' : null;
   if(!why){ d.lost=0; return; } if(d.lost) return; d.lost=1; setTimeout(()=>gameOver(oppId(), why, true), 300); }
 /* start of each of my turns: Practice's permanents untap, lose damage and until-end-of-turn changes */
-function dummyRefresh(){ if(!dummy()) return; for(const c of G.opp.bf){ if(!G.opp.turns) c.tap=false; c.atk=false; delete c.dmg; delete c.dtd; delete c.tp; delete c.tt; delete c.tkw; delete c.lhit; } G.opp.arrows=[]; G.opp.mana=noMana(); }
+/* v5.58: Practice's untap step: its Islands under Choke and a creature kept tapped by Skyline Cascade stay tapped, as they do for a friend */
+function dummyUntap(){ const ck=chokeBy(), fx=ck ? landEffects() : null, kept=[]; for(const c of G.opp.bf){ if(!c.tap){ delete c.frz; continue; }
+    if(ck && isLand(c) && !c.fd){ const lt=landTypes(c, oppId(), fx); if(lt && lt.main ? [...lt.main, ...lt.plus].includes('Island') : /\bIsland\b/.test(faceType(c)) || !!(lt && lt.plus.includes('Island'))){ kept.push(cname(c)); continue; } }
+    if(c.stun>0){ c.stun--; continue; } if(c.frz){ delete c.frz; kept.push(cname(c)); continue; } c.tap=false; }
+  if(kept.length) log(`Practice's ${kept.join(', ')} ${kept.length===1?"doesn't":"don't"} untap.`); }
+function dummyRefresh(){ if(!dummy()) return; if(!G.opp.turns) dummyUntap(); for(const c of G.opp.bf){ c.atk=false; delete c.dmg; delete c.dtd; delete c.tp; delete c.tt; delete c.tkw; delete c.lhit; } G.opp.arrows=[]; G.opp.mana=noMana(); }
 function dummyReset(full){ if(!dummy()) return; const d=G.opp; d.life=20; d.ctr={poison:0, energy:0}; d.lost=0; d.emptyDraw=0; d.arrows=[]; d.monarch=false; d.reveal=false; if(full){ d.bf=[]; d.gy=[]; d.ex=[]; d.st=[]; d.ph=[]; if(d.deckSpec) dummyBuild(); } }
 /* Practice's deck (v4.26, the maintainer): a tournament deck (random or chosen) or a saved one; a shuffled library and seven cards in hand, hidden like a
    real opponent's. Cards that reach into an opponent's library or hand (DUMMY_DECK messages) then work on Practice too. Its cards are made
@@ -8105,7 +8128,7 @@ async function asDummyA(fn){ if(!dummy()) return; const me=G.me, id=G.myId, d=G.
   try{ await fn(); }catch(e){ console.warn('Practice opponent:', e); } finally { DSW--; G.me=me; G.opp=d; G.myId=id; }
   for(const x of DUMQ.splice(0)) onMsg(x); dummySync(); dummyLoss(); changed(); }
 function dummyTurnStart(n){ const d=G.opp; G.patk=null; if(G.mode && G.mode.type==='patk') G.mode=null;
-  for(const c of d.bf){ c.atk=false; delete c.sick; delete c.dmg; delete c.dtd; delete c.tp; delete c.tt; delete c.tkw; delete c.lhit; if(c.tap && c.stun>0) c.stun--; else c.tap=false; } d.arrows=[]; d.mana=noMana();
+  dummyUntap(); for(const c of d.bf){ c.atk=false; delete c.sick; delete c.dmg; delete c.dtd; delete c.tp; delete c.tt; delete c.tkw; delete c.lhit; } d.arrows=[]; d.mana=noMana();
   log(`Turn ${n}: Practice untaps.`); setTurn({active:oppId(), phase:0, n}); changed(); }
 function dummyNext(){ if(!pturn() || stackStop()) return; const t=G.turn, d=G.opp;
   if(t.phase===3 && t.cs && t.cs!=='dmg') return;
@@ -9061,7 +9084,7 @@ function handMenu(x,y){
 function gyMenu(x,y){
   const m=G.me; menu(x,y,[
     ['Look through graveyard',()=>zoneModal('Your graveyard', ()=>G.me.gy, 'gy', true)],
-    ['Return all lands to the battlefield tapped',()=>{ const ls=m.gy.filter(c=>isLand(c)); if(!ls.length){ toast('There are no lands in your graveyard.'); return; } for(const c of ls) move(c.id,'bf',{silent:true,tap:true}); log(`${m.name} returns ${ls.length===1 ? cname(ls[0]) : ls.length+' lands'} from their graveyard to the battlefield tapped${ls.length>1 ? ': '+ls.map(cname).join(', ') : ''}.`); changed(); }],
+    ['Return all lands to the battlefield tapped',()=>{ const ls=m.gy.filter(c=>isLand(c)); if(!ls.length){ toast('There are no lands in your graveyard.'); return; } ENTB=newEnt(); for(const c of ls) move(c.id,'bf',{silent:true,tap:true}); ENTB=''; log(`${m.name} returns ${ls.length===1 ? cname(ls[0]) : ls.length+' lands'} from their graveyard to the battlefield tapped${ls.length>1 ? ': '+ls.map(cname).join(', ') : ''}.`); changed(); }],
     ['Exile entire graveyard',()=>{ const n=m.gy.length; if(!n) return; for(const c of [...m.gy]) move(c.id,'ex',{silent:true}); log(`${m.name} exiles their entire graveyard (${n} card${n>1?'s':''}).`); changed(); }],
     ['Shuffle graveyard and put it on the bottom of library',()=>{ const n=m.gy.length; if(!n) return; G.noUndo=true; for(const c of shuffle([...m.gy])) move(c.id,'lib',{silent:true,pos:'bottom'}); log(`${m.name} shuffles their graveyard (${n} card${n>1?'s':''}) and puts it on the bottom of their library.`); changed(); }],
     ['Shuffle graveyard into library',()=>{ const n=m.gy.length; if(!n) return; for(const c of [...m.gy]) move(c.id,'lib',{silent:true}); shuffleLib(true); log(`${m.name} shuffles their graveyard (${n}) into their library.`); changed(); }] ]);
