@@ -1271,7 +1271,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.58';
+const VERSION = 'v5.59';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1287,6 +1287,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.59','Dec 22',"The table now warns when you use the tap ability of a creature that is still summoning sick, mana creatures and Dryad Arbor included. As with the other timing rules, you can choose Activate anyway, and the log notes it. Haste is respected, and a summoning-sick creature can still be tapped for improvise, convoke, crewing, stationing or another card's ability with no warning."],
   ['v5.58','Dec 22',"Amulet Titan fixes. One Amulet of Vigor now untaps a Vesuva or Echoing Deeps once, not twice, when Primeval Titan, Scapeshift, Arboreal Grazer or Cultivator Colossus puts it onto the battlefield. Finding both with Primeval Titan asks for each one's copy in turn, and Vesuva can't copy a land that enters together with it. A copy of Urza's Saga gets its first lore counter and chapter, and a copy of a Forest triggers Roiling Canopy. Urza's Saga makes Constructs only once chapter II has resolved. Genesis Device can find Planet cards, and Boil is a known card. In practice games, Practice now obeys Choke and Skyline Cascade, and Relic of Progenitus exiles a card from its graveyard."],
   ['v5.57','Dec 21',"This week's new cards play by themselves: Breaker of Creation (hexproof from each color), Chandra's Incinerator (its cost and its trigger), End the Festivities, Generous Plunderer, Hexing Squelcher (your spells can't be countered, ward for your other creatures), Lantern of Insight (both top cards shown), Luxior (a planeswalker becomes a creature), Madcap Experiment, Platinum Emperion, Pyxis of Pandemonium, Q, Stacking the Deck, Temporal Anomaly, Void Mirror and Whitemane Lion. Spells that say they can't be countered now really can't be."],
   ['v5.56','Dec 19',"You can move the windows that ask you something. Drag a window by its title to see the cards behind it; the table brightens while the window is out of the way. The next window opens where you left the last one until the turn ends, and a double-click on the title puts it back. Works for the payment window and the trigger-ordering panel too."],
@@ -2377,8 +2378,8 @@ function manaAbilities0(c){
   if(lt && lt.main){ const base=[...lt.main, ...lt.plus].map(t=>({out:BASIC[t], cost:'', exert:false, rem:false}));
     if(isSaga(c)) for(const a of sagaGained(c)){ const o=a.eff.match(/^Add ((?:\{[WUBRGC]\})+)/i); if(o && /^\{T\}$/i.test(a.cost)){ const out=[...o[1].matchAll(/\{([WUBRGC])\}/g)].map(x=>x[1]).join(''); if(!base.some(b=>b.out===out)) base.push({out, cost:'', exert:false, rem:false}); } }
     return base; }
-  let TCR=false, TCRD='', NOTAP=false, SACO='', SACS=false, DMG=0, LIFE=0; const out=[], cond=[], d0=cdata(c), txt=(d0.back ? (d0.o||'').split('\n\n')[c.flip?1:0] : '') || d0.o || '', add=(list,o,cost,exert,rem,only,rider)=>{   /* v5.54: a double-faced card's mana comes from the face that is up (Blightstep Pathway tapped for both colors) */
-   if(!o) return; const same=list.findIndex(a=>a.out===o && a.cost===cost && !!a.tcr===!!TCR); if(same>=0){ if(only || rider || !(list[same].only || list[same].rider)) return; list.splice(same,1); }   /* v4.102: unrestricted mana replaces the same restricted mana (Plaza of Heroes); a tap-a-creature ability is kept apart from {T} (Relic of Legends) */ list.push(Object.assign({out:o, cost, exert, rem}, only ? (c.chosen ? {only, ch:c.chosen} : {only}) : {}, rider ? {rider} : {}, TCR ? {tcr:1} : {}, TCRD ? {tcrd:TCRD} : {}, NOTAP ? {notap:1} : {}, SACS ? {sacs:1} : {}, DMG ? {dmg:DMG} : {}, LIFE ? {life:LIFE} : {}, SACO && !/^(this|it)$/i.test(SACO) ? {saco:SACO} : {})); };
+  let TCR=false, TCRD='', NOTAP=false, NOT=false, SACO='', SACS=false, DMG=0, LIFE=0; const out=[], cond=[], d0=cdata(c), txt=(d0.back ? (d0.o||'').split('\n\n')[c.flip?1:0] : '') || d0.o || '', add=(list,o,cost,exert,rem,only,rider)=>{   /* v5.54: a double-faced card's mana comes from the face that is up (Blightstep Pathway tapped for both colors) */
+   if(!o) return; const same=list.findIndex(a=>a.out===o && a.cost===cost && !!a.tcr===!!TCR); if(same>=0){ if(only || rider || !(list[same].only || list[same].rider)) return; list.splice(same,1); }   /* v4.102: unrestricted mana replaces the same restricted mana (Plaza of Heroes); a tap-a-creature ability is kept apart from {T} (Relic of Legends) */ list.push(Object.assign({out:o, cost, exert, rem}, only ? (c.chosen ? {only, ch:c.chosen} : {only}) : {}, rider ? {rider} : {}, TCR ? {tcr:1} : {}, TCRD ? {tcrd:TCRD} : {}, NOTAP ? {notap:1} : {}, NOT ? {nt:1} : {}, SACS ? {sacs:1} : {}, DMG ? {dmg:DMG} : {}, LIFE ? {life:LIFE} : {}, SACO && !/^(this|it)$/i.test(SACO) ? {saco:SACO} : {})); };
   for(const m of txt.matchAll(/\badd ([^.\n]*)/gi)){ const cl=m[1];
     const pre=txt.slice(txt.lastIndexOf('\n', m.index)+1, m.index), ci=pre.lastIndexOf(':'), costPart=ci>=0 ? pre.slice(0,ci) : '';
     if(ci<0 && /^(?:When|Whenever|At)\b/i.test(pre)) continue;   // v4.77: a trigger that adds mana (Crumbling Vestige's "When this land enters, add …") is not something you tap for
@@ -2387,7 +2388,7 @@ function manaAbilities0(c){
     const iff=/counters? on (?:it|him|her), instead $/i.test(pre), list=iff ? cond : out; if(iff && !(c.c>0)) continue;
     if(/If you played a land this turn, $/i.test(pre)){ const lp=G.me.bf.some(x=>x.id===c.id) ? G.me.lp : null; if(!(lp && lp.n===G.turn.n && lp.k>0)) continue; const syms2=[...cl.matchAll(/\{([WUBRGC])\}/g)].map(x=>x[1]); out.length=0; add(out, syms2.join(''), cost, exert, rem); continue; }   // v4.104 River of Tears: "{T}: Add {U}. If you played a land this turn, add {B} instead."
     if(/If a card is exiled with [^,]+, $/i.test(pre)){ const e=c.impId && find(c.impId); if(!(e && e.z==='ex')) continue; const syms2=[...cl.matchAll(/\{([WUBRGC])\}/g)].map(x=>x[1]); out.length=0; add(out, syms2.join(''), cost, exert, rem); continue; }
-    { const tq=costPart.match(/Tap an untapped ((?:[a-z]+ )?(?:artifact or creature|creature or artifact|creature|artifact)) you control/i); TCR=!!tq; TCRD=tq && !/^creature$/i.test(tq[1]) ? tq[1].toLowerCase() : '';   /* v4.104: the whole phrase ("legendary creature", "artifact or creature": Moonsnare Prototype, "artifact": Urza), checked with matchesDesc */ NOTAP=TCR && !/\{T\}/.test(costPart); } LIFE=+((costPart.match(/\bPay (\d+) life\b/i)||[])[1]||0); SACS=new RegExp('\\bSacrifice (?:this (?:artifact|token|creature|permanent|land|enchantment)|it|'+escRe(faceName(c,0))+')(?![\\w])','i').test(costPart); SACO=(costPart.match(/\bSacrifice an? ([A-Za-z]+)\b/i)||[])[1]||'';
+    { const tq=costPart.match(/Tap an untapped ((?:[a-z]+ )?(?:artifact or creature|creature or artifact|creature|artifact)) you control/i); TCR=!!tq; TCRD=tq && !/^creature$/i.test(tq[1]) ? tq[1].toLowerCase() : '';   /* v4.104: the whole phrase ("legendary creature", "artifact or creature": Moonsnare Prototype, "artifact": Urza), checked with matchesDesc */ NOTAP=TCR && !/\{T\}/.test(costPart); NOT=ci>=0 && !/\{T\}/.test(costPart); /* v5.59: no {T} in its cost, so summoning sickness doesn't matter */ } LIFE=+((costPart.match(/\bPay (\d+) life\b/i)||[])[1]||0); SACS=new RegExp('\\bSacrifice (?:this (?:artifact|token|creature|permanent|land|enchantment)|it|'+escRe(faceName(c,0))+')(?![\\w])','i').test(costPart); SACO=(costPart.match(/\bSacrifice an? ([A-Za-z]+)\b/i)||[])[1]||'';
     const ln=txt.slice(txt.lastIndexOf('\n', m.index)+1, (txt.indexOf('\n', m.index)+1 || txt.length+1)-1); DMG=+((ln.match(/deals (\d+) damage to you/i)||[])[1]||0); const only=((ln.match(/Spend this mana only ([^.]+)/i)||[])[1]||''), rider=riderOf(ln);
     const nAny=cl.match(/^(one|two|three|four|five) mana of any (?:one )?colou?r/i), xAny=cl.match(/^X mana of any (?:one )?colou?r, where X is (?:its|this creature(?:'|’)s|[^.,]+?(?:'|’)s) power/i), k2=xAny ? Math.max(0, powerOf(c)) : nAny ? (NUMW2[nAny[1].toLowerCase()]||1) : 1; if(xAny && !k2) continue;   /* v5.54: Helga, Skittish Seer (X = her power) */
     { const ac=ln.match(/Activate only if you control an? (Plains|Island|Swamp|Mountain|Forest|Desert|Gate|Cave|Town|Sphere|Locus|Urza's) or an? (Plains|Island|Swamp|Mountain|Forest|Desert|Gate|Cave|Town|Sphere|Locus)\b/i);   // Bleachbone Verge and the other Verges
@@ -2402,7 +2403,7 @@ function manaAbilities0(c){
     { const gp=cl.split(/,?\s+or\s+|,\s*/).map(x=>x.trim()).filter(Boolean); if(gp.length>1 && gp.every(x=>/^(?:\{[WUBRGC]\})+$/.test(x)) && gp.some(x=>(x.match(/\{/g)||[]).length>1)){ gp.forEach(x=>add(list, [...x.matchAll(/\{([WUBRGC])\}/g)].map(y=>y[1]).join(''), cost, exert, rem, only, rider)); continue; } }   /* v4.82: filter lands ("Add {U}{U}, {U}{B}, or {B}{B}"): each group is one choice */
     const syms=[...cl.matchAll(/\{([WUBRGC])\}/g)].map(x=>x[1]); if(!syms.length) continue;
     if(/ or /i.test(cl)) syms.forEach(k=>add(list,k,cost,exert,rem,only,rider)); else add(list,syms.join(''),cost,exert,rem,only,rider); }
-  if(cond.length){ if(lt) for(const t of lt.plus) add(cond,BASIC[t],'',false,false); return cond; }
+  NOT=false; if(cond.length){ if(lt) for(const t of lt.plus) add(cond,BASIC[t],'',false,false); return cond; }
   const tl=faceType(c), sub={Plains:'W',Island:'U',Swamp:'B',Mountain:'R',Forest:'G'}; for(const k in sub) if(new RegExp('\\b'+k+'\\b').test(tl)) add(out,sub[k],'',false,false);
   if(lt) for(const t of lt.plus) add(out,BASIC[t],'',false,false);
   return out;
@@ -2422,6 +2423,7 @@ function extraMana(c, quiet){ const add=[];
   for(const x of G.me.bf){ if(x.fd || (!x.k && !x.cu)) continue; for(const m of (frontText(x)||'').matchAll(/Whenever you tap a creature for mana, add (?:an )?additional ((?:\{[WUBRGC]\})+)/gi)){ const o=costSyms(m[1]).join(''); addMana(o); add.push(`${cdata(x).n.split(',')[0]} adds ${m[1]}`); } }
   if(add.length && !quiet) log(`${G.me.name} taps ${cname(c)} for mana; ${add.join(', ')} (a mana ability: it doesn't use the stack).`); return add; }
 function useAbility(c, a, noExtra){
+  if(!a.sickOK && !a.notap && !a.nt && !sickGate(c, ()=>{ if(useAbility(c, Object.assign({}, a, {sickOK:1}), noExtra)) changed(); })) return false;   /* v5.59 */
   if(a.saco && !a.scDone){ const cs=G.me.bf.filter(x=>!x.fd && x.id!==c.id && matchesDesc(x, a.saco)); if(!cs.length){ toast(`You need a ${a.saco} to sacrifice for this.`); return false; } if(c.tap && /\{T\}/.test(a.cost||'') ){ toast('It is already tapped.'); return false; }
     const go=p=>{ const g=p && find(p.id); if(!g || g.z!=='bf') return; log(`${G.me.name} sacrifices ${cname(g.c)} for ${cdata(c).n}.`); move(p.id,'gy',{silent:true}); useAbility(c, Object.assign({}, a, {scDone:1}), noExtra); changed(); };
     if(cs.length===1){ go(cs[0]); return false; } pickP(`${cdata(c).n}: sacrifice a ${a.saco}`, cs, 'Cancel').then(go); return false; }
@@ -2441,6 +2443,7 @@ function colorPick(title){ return new Promise(res=>{ let done=false; const fin=v
   const el=modal(title, `<div class="cpick">${'WUBRG'.split('').map(k=>`<button class="cpk" data-cpk="${k}" title="${MNAME[k]}">${symHTML([k])}<span>${MNAME[k]}</span></button>`).join('')}</div><span class="hint">Choose the color of mana to add.</span>`, [['Cancel',()=>fin(null),'ghost']], {onClose:()=>{ if(!done){ done=true; res(null); } }});
   el.querySelector('.cpick').onclick=e=>{ const b=e.target.closest('[data-cpk]'); if(b) fin(b.dataset.cpk); }; }); }
 async function anyColorTap(c, grp, ch){ const f=find(c.id); if(!f || f.z!=='bf') return; const g0=grp[0]||{}, kd=(g0.tcrd||'creature')+' '; if(c.tap && !g0.notap){ toast('It is already tapped.'); return; }
+  if(!g0.sickOK && !g0.notap && !g0.nt && !sickGate(c, ()=>anyColorTap(c, grp.map(a=>Object.assign({}, a, {sickOK:1})), ch))) return;   /* v5.59 */
   const cs=G.me.bf.filter(x=>!x.tap && !x.fd && x.id!==c.id && (g0.tcrd ? matchesDesc(x, g0.tcrd) : isCreature(x))); if(!cs.length){ toast(`You need an untapped ${kd.trim()} to tap for this.`); return; }
   const nm=cdata(c).n.split(',')[0], p = cs.length===1 ? cs[0] : await pickP(`${nm}: tap an untapped ${kd}you control`, cs, 'Cancel'); const g=p && find(p.id); if(!g || g.z!=='bf' || g.c.tap) return;
   g.c.tap=true; render();
@@ -4049,6 +4052,13 @@ const trinisphere = () => { for(const bf of [G.me.bf, (G.opp&&G.opp.bf)||[]]) fo
 /* Cursed Totem: "Activated abilities of creatures can't be activated." The table warns; the player may go ahead. */
 const totemBy = () => { for(const bf of [G.me.bf, (G.opp&&G.opp.bf)||[]]) for(const x of bf) if(!x.fd && (x.k||x.cu) && /Activated abilities of creatures can(?:'|’)t be activated/i.test(frontText(x)||'')) return cdata(x).n.split(',')[0]; return null; };
 let totemOk=0;
+/* v5.59 (the maintainer): summoning sickness for a creature's own {T} / {Q} abilities, mana abilities included (rule 302.6), as a warning with "anyway". Only the
+   source's own cost is checked: a sick creature may still be tapped for improvise, convoke, crew, station or another card's "tap an untapped creature you control". */
+const hasteAbil = () => G.me.bf.some(x=>!x.fd && (x.k||x.cu) && /You may activate abilities of creatures you control as though those creatures had haste/i.test(frontText(x)||''));   // Thousand-Year Elixir, Tyvar
+const sickFor = c => !!c && !tmOff() && !!c.sick && isCreature(c) && !hasHaste(c) && !hasteAbil();
+function sickGate(c, go){ if(!sickFor(c)) return true; const nm=cdata(c).n.split(',')[0];
+  modal('Summoning sick', `<span class="hint">${esc(nm)} came under your control since your last turn began and doesn't have haste, so you can't use its own tap ability yet.<br><br>It can still be tapped to help pay for something else, like improvise, convoke, crewing a Vehicle or another card's ability.<br><br>Activate anyway only to fix a mistake, or if you have both agreed it's allowed. The log will note it.</span>`,
+    [["Don't activate",()=>closeModal(),'ghost'], ['Activate anyway',()=>{ closeModal(); log(`${G.me.name} activates ${cname(c)}'s ability anyway, though it is summoning sick.`); go(); },'go']]); return false; }
 function totemGate(c, go){ if(totemOk || !c || !isCreature(c)) return true; const t=totemBy(); if(!t) return true;
   modal(`${t} is on the battlefield`, `<p style="margin:0">Activated abilities of creatures can't be activated, so ${esc(cdata(c).n)}'s ability can't be used.</p>`, [['Cancel',()=>closeModal(),'ghost'],['Activate anyway',()=>{ closeModal(); log(`${G.me.name} activates ${cname(c)}'s ability even though ${t} is on the battlefield.`); totemOk=1; try{ go(); } finally { totemOk=0; } },'go']]); return false; }
 /* Retrace: cast a card from the graveyard by discarding a land card as an extra cost (printed, or Six: "During your turn, nonland permanent cards in your graveyard have retrace.") */
@@ -6294,7 +6304,7 @@ function minusOneCounters(n, target){ if(!isCreature(target)) return n; const k=
 /* the Devoted Druid loop: tap for mana, then untap by putting a -1/-1 counter on it, N times in one go (only offered when the counter is fully prevented) */
 function druidLoop(c){ const abs=abilitiesOf(c), un=abs.find(a=>/put an? -1\/-1 counter on/i.test(a.cost) && /^untap this creature/i.test(a.eff)), ma=manaAbilities(c)[0];
   return un && ma && minusOneCounters(1, c)===0 ? {un, ma} : null; }
-async function runDruidLoop(id){ const f=find(id); if(!f) return; const c=f.c, L=druidLoop(c); if(!L) return; const n=await askN(`${faceName(c,0)}: repeat the loop how many times?`, 10); if(!(n>0)) return;
+async function runDruidLoop(id, ok){ const f=find(id); if(!f) return; const c=f.c, L=druidLoop(c); if(!L) return; if(!ok && !sickGate(c, ()=>runDruidLoop(id, 1))) return; L.ma=Object.assign({}, L.ma, {sickOK:1}); const n=await askN(`${faceName(c,0)}: repeat the loop how many times?`, 10); if(!(n>0)) return;
   const before=Object.assign({}, G.me.mana||noMana()); let extra=[];
   for(let i=0;i<n;i++){ c.tap=false; useAbility(c, L.ma, true); extra=extraMana(c, true); c.tap=false; }
   c.tap=false; const got=MANA.map(k=>[k, (G.me.mana[k]||0)-(before[k]||0)]).filter(x=>x[1]>0).map(x=>x[1]+' '+x[0]).join(', ');
@@ -6794,6 +6804,7 @@ function activate(id, a, evDone, extra){ if(waitMull()) return;
   { const f0=find(id); if(f0 && f0.z==='bf'){ const c0=f0.c, ex=extra||{};
       if(!a.kw && isPW(c0) && /^(?:[+−-]?\d+|[−-]X)$/.test(a.cost||'') && !ex.loyOK){ const lw=loyWhy(c0); if(lw){ timeAsk(lw, 'Activate', `${cname(c0)}'s loyalty ability`, ()=>activate(id, a, evDone, Object.assign({}, ex, {loyOK:1}))); return; } }   // v5.14: loyalty timing, once per turn
       else if(!ex.ssOK && !ex.loyOK && !/^Add\b/i.test(a.eff||'') && !tmOff()){ const ss=splitSecondOn(null); if(ss){ timeAsk({title:'Split second', why:`${ss} has split second: abilities that aren't mana abilities can't be activated while it is on the stack.`, short:`${ss} (split second) is on the stack`}, 'Activate', `${cname(c0)}'s ability`, ()=>activate(id, a, evDone, Object.assign({}, ex, {ssOK:1}))); return; } }
+      if(/\{[TQ]\}/.test(a.cost||'') && !ex.sickOK && !(/\{T\}/.test(a.cost) && c0.tap) && !sickGate(c0, ()=>activate(id, a, evDone, Object.assign({}, ex, {sickOK:1})))) return;   /* v5.59: only this creature's own {T} / {Q} cost */
       if(!a.kw && /^[−-]X$/.test(a.cost) && ex.x==null){ askN(`${faceName(c0,0)}: remove how many loyalty counters (X)?`, Math.min(1, c0.c||0)).then(n=>{ if(n==null || n<0) return; if(n>(c0.c||0)){ toast('It does not have that much loyalty.'); return; } activate(id, a, evDone, Object.assign({}, ex, {x:n})); }); return; }
       if(/Activate only as a sorcery/i.test(a.eff||'') && !ex.sorcOK){ const t=G.turn, ok=t.active===G.myId && (t.phase===2 || t.phase===4) && !G.me.st.length && !((G.opp&&G.opp.st)||[]).length;
         if(!ok){ modal('Activate only as a sorcery', `<span class="hint">${esc(faceName(c0,0))}: this ability can only be activated during your main phase while the stack is empty.<br><br>Activate anyway only if you have both agreed it's allowed.</span>`, [["Don't activate",()=>closeModal(),'ghost'], ['Activate anyway',()=>{ closeModal(); log(`${G.me.name} activates ${cname(c0)} anyway, outside sorcery timing.`); activate(id, a, evDone, Object.assign({}, ex, {sorcOK:1})); },'go']]); return; } }
@@ -7699,7 +7710,7 @@ function empowerJace(n, src){
   if(made && JACE_IMG==null){ JACE_IMG=''; scrySearch('t:token t:planeswalker t:jace', true).then(ks=>{ const k=ks.find(k=>DB[k] && DB[k].n==='Jace' && DB[k].img); if(k){ JACE_IMG=DB[k].img; for(const x of G.me.bf) if(x.cu && x.cu.n==='Jace' && !x.cu.img) x.cu.img=JACE_IMG; changed(); } }).catch(()=>{}); }
 }
 async function askEmpower(c, def){ const n=await askN(`${cname(c).replace(/\[\[([^|\]]*)\|[^\]]*\]\]/,'$1')}: empower Jace how many? (0 to skip)`, def); if(n>0){ empowerJace(n, c); changed(); } }
-const empowerItems = c => empowers(c).map(e=>[`Empower Jace ${e.n==null?'X…':e.n}${e.tap?' (taps it)':''}`, ()=>{ if(e.tap) c.tap=true; if(e.n==null) askEmpower(c, 1); else { empowerJace(e.n, c); changed(); } }]);
+const empowerItems = c => empowers(c).map(e=>[`Empower Jace ${e.n==null?'X…':e.n}${e.tap?' (taps it)':''}`, ()=>{ const go=()=>{ if(e.tap) c.tap=true; if(e.n==null) askEmpower(c, 1); else { empowerJace(e.n, c); changed(); } }; if(!e.tap || sickGate(c, go)) go(); }]);
 function toggleTap(id, x, y){
   const f=find(id); if(!f||f.z!=='bf') return; const c=f.c;
   if(convokeTap(c)) return;
@@ -7719,7 +7730,7 @@ function toggleTap(id, x, y){
     const abs=manaAbilities(c);
     if(abs.length>1 || (abs.length===1 && (abs[0].cost || abs[0].rem))){ if(x==null){ const el=$(`#table .card[data-id="${id}"]`), r=el?el.getBoundingClientRect():{left:200,top:200,width:0}; x=r.left+r.width/2; y=r.top+20; }
       menu(x, y, [...manaItems(c), '-', ['Tap without adding mana', ()=>{ c.tap=true; changed(); }]]); return; }
-    if(abs.length===1){ if(abs[0].only || abs[0].rider || abs[0].sacs){ useAbility(c, abs[0]); changed(); return; } addMana(abs[0].out); c.mt={o:abs[0].out, t:G.turn.n, ph:G.turn.phase}; if(isCreature(c)) extraMana(c); }
+    if(abs.length===1){ if(abs[0].only || abs[0].rider || abs[0].sacs){ useAbility(c, abs[0]); changed(); return; } if(!sickGate(c, ()=>{ if(useAbility(c, Object.assign({}, abs[0], {sickOK:1}))) changed(); })) return; addMana(abs[0].out); c.mt={o:abs[0].out, t:G.turn.n, ph:G.turn.phase}; if(isCreature(c)) extraMana(c); }
   }
   c.tap=true; changed();
 }
