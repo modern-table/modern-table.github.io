@@ -503,7 +503,7 @@ body.nomo .vcb.on,body.nomo .vci.on{animation:none}
 .smana{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;margin-top:3px;padding-top:3px;border-top:1px dashed var(--line)}.srow{display:flex;gap:4px;align-items:center;min-width:0}.srow .mp{opacity:1;filter:none;box-shadow:0 0 0 1px var(--brass)}.slab{font-size:11px;line-height:1.2;color:var(--brass);min-width:0;margin-left:3px}
 #payPanel{border-color:var(--brass);box-shadow:0 10px 30px #000a}
 #payPanel .popt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 0 5px;border-top:1px solid var(--line)}#payPanel .popt .pcost{gap:3px}#payPanel .popt .pcost .ms{width:22px;height:22px;font-size:11.5px}#payPanel .popt button{margin-left:auto;padding:5px 10px;font-size:13.5px}#payPanel .popt .pnote{order:3;flex-basis:100%;font-size:11.5px;line-height:1.3;color:var(--dim)}#payPanel .popt .pnote.ok{color:var(--good)}#payPanel .popt .pnote.why{color:#f0b7a8}#payPanel .popt.off{opacity:.6}#payPanel .pxs{display:flex;flex-direction:column;gap:4px}#payPanel .pxr{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;cursor:pointer}#payPanel .pxr button{padding:1px 9px}#payPanel .pxr .hint{font-size:11.5px}#payPanel .pch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}#payPanel .pch button{display:inline-flex;align-items:center;gap:4px;padding:3px 9px}#payPanel #payPanel .psp small{font-size:10.5px;color:var(--dim)}.mp.psel{box-shadow:0 0 0 2px var(--good)}
-.pch button.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good);color:var(--ink)}#payPanel .pch .ms{width:18px;height:18px;font-size:10px}
+.pch button.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good);color:var(--ink)}#payPanel .pch .ms{width:18px;height:18px;font-size:10px}#payPanel .psc{display:inline-flex;align-items:center;gap:3px;opacity:.65}#payPanel .psc.ok{opacity:1;color:var(--good)}
 .ms.lifec{background:#e2574c;color:#fff;font-size:12px}
 .axpile{display:flex;flex-wrap:wrap;gap:8px;--cw:104px;min-height:60px}.axpile .card,.axslot .card{width:var(--cw)}.axc{cursor:grab;border-radius:8px}.axc.sel{box-shadow:0 0 0 3px var(--brass)}.axc .card{pointer-events:none}
 .axslots{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);--cw:104px}.axslot{width:calc(var(--cw) + 16px);min-height:calc(var(--cw) * 1.4 + 34px);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;align-items:center}.axslot h6{margin:0;font:800 10px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}.axslot>span{color:var(--dim);font-size:11px;text-align:center;margin-top:30px}.axslot.ok{border-color:var(--good);background:#5fc98d14}.axslot.full{border-style:solid;border-color:var(--brass)}
@@ -1271,7 +1271,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.59';
+const VERSION = 'v5.60';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1287,6 +1287,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.60','Dec 23',"Firespout no longer looks like it asks you to choose an effect. The payment window shows which colors you're spending, and what the spell does follows from that: red and green spent, both halves happen. With extra mana in your pool, it spends both colors unless you pick otherwise. The same goes for elementals like Wistfulness that check for two mana of a color."],
   ['v5.59','Dec 22',"The table now warns when you use the tap ability of a creature that is still summoning sick, mana creatures and Dryad Arbor included. As with the other timing rules, you can choose Activate anyway, and the log notes it. Haste is respected, and a summoning-sick creature can still be tapped for improvise, convoke, crewing, stationing or another card's ability with no warning."],
   ['v5.58','Dec 22',"Amulet Titan fixes. One Amulet of Vigor now untaps a Vesuva or Echoing Deeps once, not twice, when Primeval Titan, Scapeshift, Arboreal Grazer or Cultivator Colossus puts it onto the battlefield. Finding both with Primeval Titan asks for each one's copy in turn, and Vesuva can't copy a land that enters together with it. A copy of Urza's Saga gets its first lore counter and chapter, and a copy of a Forest triggers Roiling Canopy. Urza's Saga makes Constructs only once chapter II has resolved. Genesis Device can find Planet cards, and Boil is a known card. In practice games, Practice now obeys Choke and Skyline Cascade, and Relic of Progenitus exiles a card from its graveyard."],
   ['v5.57','Dec 21',"This week's new cards play by themselves: Breaker of Creation (hexproof from each color), Chandra's Incinerator (its cost and its trigger), End the Festivities, Generous Plunderer, Hexing Squelcher (your spells can't be countered, ward for your other creatures), Lantern of Insight (both top cards shown), Luxior (a planeswalker becomes a creature), Madcap Experiment, Platinum Emperion, Pyxis of Pandemonium, Q, Stacking the Deck, Temporal Anomaly, Void Mirror and Whitemane Lion. Spells that say they can't be countered now really can't be."],
@@ -2949,7 +2950,7 @@ const surgeOf = c => { if(c.fd || (!c.k && !c.cu)) return ''; const m=(frontText
 const surgeOk = () => !!(G.me.cast && G.me.cast.n>0);   // v4.133: another spell cast this turn (by me; no teammates at a two-player table)
 /* v5.29 Firespout: "if {R} was spent to cast this spell" (one symbol). c.sp1 lists the colours of those conditions that were spent: from the payment, or asked */
 const spent1Conds = c => [...new Set([...(frontText(c)||'').matchAll(/if \{([WUBRG])\} was spent to cast this spell/gi)].map(m=>m[1].toUpperCase()))];
-function pickSpent1(c, cb){ const cs=spent1Conds(c), sym=k=>`{${k}}`; const opts=[...cs.map(k=>[`${sym(k)} only`,[k]]), ...(cs.length>1 ? [[cs.map(sym).join(' and '), cs]] : []), ['Neither',[]]];
+function pickSpent1(c, cb){ const cs=spent1Conds(c), sym=k=>`{${k}}`; const opts=[...(cs.length>1 ? [[cs.map(sym).join(' and ')+' (both effects)', cs]] : []), ...cs.map(k=>[`${sym(k)} only`,[k]]), ['Neither',[]]];
   modal(`${cdata(c).n}: which mana did you spend?`, `<span class="hint">What it does depends on the colors of mana spent to cast it.</span>`, opts.map(([l,v],i)=>[l,()=>{ closeModal(); cb(v); }, i===opts.length-1?'ghost':'go'])); }
 function pickSpent(c, cb){ const cs=spentConds(c), sym=k=>`{${k}}{${k}}`; const opts=[...cs.map(k=>[`Paid ${sym(k)}`,[k]]), ...(cs.length>1 ? [[`Paid ${cs.map(sym).join(' and ')}`, cs]] : []), ['Neither',[]]];
   modal(`${cdata(c).n}: which mana did you spend?`, `<span class="hint">Its enter triggers check what was spent to cast it.</span>`, opts.map(([l,v],i)=>[l,()=>{ closeModal(); cb(v); }, i===opts.length-1?'ghost':'go'])); }
@@ -7138,21 +7139,32 @@ const EQIF_RE=/equip ability costs \{(\d+)\} less to activate if it targets (an?
 function abilLess0(c, a, ex){ { const q=String(frontText(c)||'').match(/costs \{(\d+)\} less to activate for each \+1\/\+1 counter on the creature it targets/i), t=ex && ex.eqT && find(ex.eqT); if(q && a && a.kw && /^Equip$/i.test(a.eff)) return t ? (+q[1])*Math.max(0, t.c.c||0) : 0; } const r=String((a&&a.eff)||'').match(/This ability costs \{(\d+)\} less to activate for each (other )?([^.]+?)\./i); if(!r) return 0; const k=+r[1], d=r[3].toLowerCase(), m=G.me; let n=0;
   if(/^town you control$/.test(d)) n=m.bf.filter(x=>!x.fd && (!r[2] || x.id!==c.id) && /\bTown\b/.test(faceType(x))).length; else if(/^\+1\/\+1 counter on creatures you control$/.test(d)) n=m.bf.filter(x=>!x.fd && isCreature(x)).reduce((s,x)=>s+Math.max(0,x.c||0),0); return k*n; }
 const symStr = ks => ks.map(k=>`{${k}}`).join('');
-function payPlan(syms, ctx, ch){
+/* v5.60 (the maintainer: Firespout's window looked like a choice of effect): spells that read the colors spent on them ("if {R} was spent to cast this spell",
+   "if {G}{G} was spent to cast it"). spentNeeds = the colors read and how many of each. payOuts = every set of those conditions the pool can meet, most first, each with
+   its plan; payPlan takes the player's pick (ch.want) or the first, so extra mana in the pool never leaves out half the spell. The window asks only when there are two or more. */
+function spentNeeds(ctx){ const c=ctx && ctx.spell && ctx.card; if(!c || c.fd || (!c.k && !c.cu)) return null; const out={}; for(const k of spent1Conds(c)) out[k]=1; for(const k of spentConds(c)) out[k]=2; return Object.keys(out).length ? out : null; }
+function payOuts(syms, ctx, ch){ const nd=spentNeeds(ctx); if(!nd) return []; const ks=Object.keys(nd), sets=[]; for(let b=0;b<(1<<ks.length);b++) sets.push(ks.filter((k,i)=>b&(1<<i)));
+  return sets.sort((a,b)=>b.length-a.length || ks.indexOf(a[0])-ks.indexOf(b[0])).map(S=>({w:S.join(''), S, pl:payPlan0(syms, ctx, ch, {nd, S})})).filter(x=>x.pl.ok && ks.every(k=>(x.pl.cols[k]>=nd[k])===x.S.includes(k))); }
+function payPlan(syms, ctx, ch){ const nd=spentNeeds(ctx); if(!nd) return payPlan0(syms, ctx, ch); const L=payOuts(syms, ctx, ch), x=L.find(y=>ch && y.w===ch.want) || L[0]; return x ? x.pl : payPlan0(syms, ctx, ch, {nd, S:Object.keys(nd)}); }
+function spentRowHTML(syms, ctx, ch, pl){ const nd=spentNeeds(ctx); if(!nd) return ''; const L=payOuts(syms, ctx, ch), sy=k=>symHTML(Array(nd[k]).fill(k)), on=Object.keys(nd).filter(k=>pl.cols[k]>=nd[k]).join('');
+  if(L.length>1) return `<div class="pch pspent"><span>You have more mana than it costs. Spend:</span>${L.map(x=>`<button class="${x.w===on?'on':''}" data-pay="want:${x.w}">${x.S.length ? x.S.map(sy).join(' and ')+(x.S.length<2 && Object.keys(nd).length>1 ? ' only' : '') : 'neither'}</button>`).join('')}</div>`;
+  return `<div class="pch pspent"><span>The mana you spend decides what it does${Object.keys(nd).length>1 ? ' (both colors, both effects)' : ''}:</span>${Object.keys(nd).map(k=>`<span class="psc${on.includes(k)?' ok':''}">${sy(k)} ${on.includes(k)?'✓':'not yet'}</span>`).join('')}</div>`; }
+function payPlan0(syms, ctx, ch, q){
   ch=ch||{}; const m=G.me, pool=Object.assign(noMana(), m.mana||{}), pk=ch.sp||[], sp=(m.smana||[]).map((e,i)=>({e, i, ok:specAllows(e, ctx)===true && pk.includes(i), used:false}));   /* v4.99 (the maintainer): special mana is spent only when the player clicks it into the payment, so hasty mana can be split between creatures */
   sp.forEach(x=>{ x.good = x.ok; });
   const spent=[], from={}, riders=[], cols=noMana(); let life=0, short=0;
   const use=(x,k)=>{ x.used=true; cols[k]++; (from[x.e.src]=from[x.e.src]||[]).push(k); if(x.e.rider && riderApplies(x.e, ctx) && !riders.some(r=>r.r===x.e.rider)) riders.push({r:x.e.rider, src:x.e.src}); };
-  const take=k=>{ let x=sp.find(y=>!y.used && y.good && y.e.k===k); if(x){ use(x,k); return true; } if(pool[k]>0){ pool[k]--; cols[k]++; spent.push(k); return true; } x=sp.find(y=>!y.used && y.ok && y.e.k===k); if(x){ use(x,k); return true; } return false; };
-  const avail=k=>pool[k]+sp.filter(y=>!y.used && y.ok && y.e.k===k).length;
+  const full=k=>!!(q && q.nd[k] && !q.S.includes(k) && cols[k]>=q.nd[k]-1), wants=k=>!!(q && q.S.includes(k) && cols[k]<q.nd[k]);   /* v5.60 */
+  const take=k=>{ if(full(k)) return false; let x=sp.find(y=>!y.used && y.good && y.e.k===k); if(x){ use(x,k); return true; } if(pool[k]>0){ pool[k]--; cols[k]++; spent.push(k); return true; } x=sp.find(y=>!y.used && y.ok && y.e.k===k); if(x){ use(x,k); return true; } return false; };
+  const avail=k=>full(k) ? 0 : pool[k]+sp.filter(y=>!y.used && y.ok && y.e.k===k).length;
   const marks=syms.map(()=>false), pick={}, gen=[];
   syms.forEach((s,i)=>{ if(MANA.includes(s)){ if(take(s)) marks[i]=true; else short++; } });
   syms.forEach((s,i)=>{ let mm;
     if((mm=s.match(/^([WUBRG])\/P$/))){ const k=mm[1], v=ch[i] || (avail(k)>0 ? 'mana' : 'life'); pick[i]=v; if(v==='life'){ life+=2; marks[i]=true; } else if(take(k)) marks[i]=true; else short++; }
-    else if((mm=s.match(/^([WUBRG])\/([WUBRG])$/))){ const v=ch[i] || (avail(mm[1])>0 ? mm[1] : avail(mm[2])>0 ? mm[2] : mm[1]); pick[i]=v; if(take(v)) marks[i]=true; else short++; }
+    else if((mm=s.match(/^([WUBRG])\/([WUBRG])$/))){ const v=(!q && ch[i]) || (wants(mm[2]) && !wants(mm[1]) && avail(mm[2])>0 ? mm[2] : avail(mm[1])>0 ? mm[1] : avail(mm[2])>0 ? mm[2] : mm[1]); pick[i]=v; if(take(v)) marks[i]=true; else short++; }
     else if((mm=s.match(/^2\/([WUBRG])$/))){ const k=mm[1], v=ch[i] || (avail(k)>0 ? k : '2'); pick[i]=v; if(v==='2') gen.push([i,2]); else if(take(k)) marks[i]=true; else short++; }
     else if(/^\d+$/.test(s)) gen.push([i,+s]); });
-  const takeAny=()=>{ let x=sp.find(y=>!y.used && y.good); if(x){ use(x,x.e.k); return true; } const k=pool.C>0 ? 'C' : MANA.slice().sort((a,b)=>pool[b]-pool[a])[0]; if(pool[k]>0){ pool[k]--; cols[k]++; spent.push(k); return true; } x=sp.find(y=>!y.used && y.ok); if(x){ use(x,x.e.k); return true; } return false; };
+  const takeAny=()=>{ if(q) for(const k of q.S) if(wants(k) && take(k)) return true; let x=sp.find(y=>!y.used && y.good && !full(y.e.k)); if(x){ use(x,x.e.k); return true; } const k=pool.C>0 ? 'C' : MANA.filter(z=>!full(z)).sort((a,b)=>pool[b]-pool[a])[0]; if(pool[k]>0){ pool[k]--; cols[k]++; spent.push(k); return true; } x=sp.find(y=>!y.used && y.ok && !full(y.e.k)); if(x){ use(x,x.e.k); return true; } return false; };
   for(const [i,n] of gen){ let got=0; while(got<n && takeAny()) got++; if(got===n) marks[i]=true; else short+=n-got; }
   const mana=spent.length+Object.values(from).reduce((a,v)=>a+v.length,0);
   return {ok:short===0, short, marks, pick, life, pool, used:sp.filter(x=>x.used).map(x=>x.i), riders, cols, spent, from, mana};
@@ -7169,7 +7181,7 @@ let PAY=null;
 function payFor(syms, ctx, o){
   if(!syms || !syms.length){ o.done({text:'', cols:noMana(), mana:0, riders:[], life:0}); return; }
   const pre=G.paySel; G.paySel=null; const ch0=pre ? {sp:pre.slice()} : {}, pl=payPlan(syms, ctx, ch0);
-  if(pl.ok && !o.ask && !syms.some(k=>/\/P$/.test(k)) && (pre || !specFor(ctx).length)){ o.done(payApply(pl)); return; }
+  if(pl.ok && !o.ask && !syms.some(k=>/\/P$/.test(k)) && (pre || !specFor(ctx).length) && payOuts(syms, ctx, ch0).length<2){ o.done(payApply(pl)); return; }
   if(PAY){ const P=PAY; closePay(); P.o.cancel&&P.o.cancel(); }
   PAY={syms, ctx, o, ch:ch0}; paintPay(); render(); }
 const specFor = ctx => (G.me.smana||[]).map((e,i)=>({e,i})).filter(x=>specAllows(x.e, ctx)===true);   // special mana this payment could use
@@ -7182,7 +7194,7 @@ function paintPay(){
   if(ctx.id){ const f=find(ctx.id); if(!f || f.z!==ctx.from){ closePay(); return; } }
   const pl=payPlan(syms, ctx, ch), cost=symStr(syms); el.hidden=false;
   const chips=syms.map((k,i)=>/\/P$/.test(k) && pl.pick[i]==='life' ? '<i class="ms lifec ok" title="2 life">2♥</i>' : symHTML([k]).replace('class="ms ', `class="ms ${pl.marks[i]?'ok ':''}`)).join('');
-  const rows=syms.map((k,i)=>{ let mm; const opts = (mm=k.match(/^([WUBRG])\/P$/)) ? [['mana',symHTML([mm[1]])],['life','2 life']] : (mm=k.match(/^([WUBRG])\/([WUBRG])$/)) ? [[mm[1],symHTML([mm[1]])],[mm[2],symHTML([mm[2]])]] : (mm=k.match(/^2\/([WUBRG])$/)) ? [[mm[1],symHTML([mm[1]])],['2',symHTML(['2'])]] : null;
+  const sr=spentRowHTML(syms, ctx, ch, pl), rows=sr+syms.map((k,i)=>{ let mm; if(sr && /^[WUBRG]\/[WUBRG]$/.test(k)) return ''; const opts = (mm=k.match(/^([WUBRG])\/P$/)) ? [['mana',symHTML([mm[1]])],['life','2 life']] : (mm=k.match(/^([WUBRG])\/([WUBRG])$/)) ? [[mm[1],symHTML([mm[1]])],[mm[2],symHTML([mm[2]])]] : (mm=k.match(/^2\/([WUBRG])$/)) ? [[mm[1],symHTML([mm[1]])],['2',symHTML(['2'])]] : null;
     return opts ? `<div class="pch">${symHTML([k])}<span>pay with</span>${opts.map(([v,h])=>`<button class="${pl.pick[i]===v?'on':''}" data-pay="ch:${i}:${v}">${h}</button>`).join('')}</div>` : ''; }).join('');
   const cancel = o.cancelLabel ? o.cancelLabel : ctx.spell ? (ctx.from==='hand' ? 'Cancel (back to hand)' : `Cancel (stays in ${ctx.from==='gy' ? 'the graveyard' : ZN[ctx.from]||'place'})`) : 'Cancel';
   const what = ctx.spell ? 'It goes on the stack once it\'s paid.' : 'The ability goes on the stack once it\'s paid.';
@@ -7207,6 +7219,7 @@ function paintPay(){
 }
 function payAction(k){ if(!PAY) return; const P=PAY;
   if(k.startsWith('ch:')){ const [i,v]=k.slice(3).split(':'); P.ch[i]=v; paintPay(); return; }
+  if(k.startsWith('want:')){ P.ch.want=k.slice(5); paintPay(); return; }
   if(k.startsWith('sp:')){ spToggle(+k.slice(3)); return; }
   if(k==='cancel'){ closePay(); P.o.cancel&&P.o.cancel(); return; }
   if(k.startsWith('ex:')){ const e=k.slice(3), ex=P.o.ex||(P.o.ex={}); if(e==='rep+' || e==='rep-') ex.rep=Math.max(0, Math.min(9, (+ex.rep||0)+(e==='rep+'?1:-1))); else ex[e]=!ex[e]; if(P.o.recalc){ const sy=P.o.recalc(ex); if(sy) P.syms=sy; } P.ch={}; paintPay(); return; }
