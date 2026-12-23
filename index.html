@@ -503,7 +503,7 @@ body.nomo .vcb.on,body.nomo .vci.on{animation:none}
 .smana{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;margin-top:3px;padding-top:3px;border-top:1px dashed var(--line)}.srow{display:flex;gap:4px;align-items:center;min-width:0}.srow .mp{opacity:1;filter:none;box-shadow:0 0 0 1px var(--brass)}.slab{font-size:11px;line-height:1.2;color:var(--brass);min-width:0;margin-left:3px}
 #payPanel{border-color:var(--brass);box-shadow:0 10px 30px #000a}
 #payPanel .popt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 0 5px;border-top:1px solid var(--line)}#payPanel .popt .pcost{gap:3px}#payPanel .popt .pcost .ms{width:22px;height:22px;font-size:11.5px}#payPanel .popt button{margin-left:auto;padding:5px 10px;font-size:13.5px}#payPanel .popt .pnote{order:3;flex-basis:100%;font-size:11.5px;line-height:1.3;color:var(--dim)}#payPanel .popt .pnote.ok{color:var(--good)}#payPanel .popt .pnote.why{color:#f0b7a8}#payPanel .popt.off{opacity:.6}#payPanel .pxs{display:flex;flex-direction:column;gap:4px}#payPanel .pxr{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;cursor:pointer}#payPanel .pxr button{padding:1px 9px}#payPanel .pxr .hint{font-size:11.5px}#payPanel .pch{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}#payPanel .pch button{display:inline-flex;align-items:center;gap:4px;padding:3px 9px}#payPanel #payPanel .psp small{font-size:10.5px;color:var(--dim)}.mp.psel{box-shadow:0 0 0 2px var(--good)}
-.pch button.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good);color:var(--ink)}#payPanel .pch .ms{width:18px;height:18px;font-size:10px}#payPanel .psc{display:inline-flex;align-items:center;gap:3px;opacity:.65}#payPanel .psc.ok{opacity:1;color:var(--good)}
+.pch button.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good);color:var(--ink)}#payPanel .pch .ms{width:18px;height:18px;font-size:10px}#payPanel .pkeep button{padding:3px 5px;opacity:.55}#payPanel .pkeep button.on{opacity:1}#payPanel .pkeep button:disabled{opacity:.3}#payPanel .psc{display:inline-flex;align-items:center;gap:3px;opacity:.65}#payPanel .psc.ok{opacity:1;color:var(--good)}
 .ms.lifec{background:#e2574c;color:#fff;font-size:12px}
 .axpile{display:flex;flex-wrap:wrap;gap:8px;--cw:104px;min-height:60px}.axpile .card,.axslot .card{width:var(--cw)}.axc{cursor:grab;border-radius:8px}.axc.sel{box-shadow:0 0 0 3px var(--brass)}.axc .card{pointer-events:none}
 .axslots{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);--cw:104px}.axslot{width:calc(var(--cw) + 16px);min-height:calc(var(--cw) * 1.4 + 34px);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;align-items:center}.axslot h6{margin:0;font:800 10px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}.axslot>span{color:var(--dim);font-size:11px;text-align:center;margin-top:30px}.axslot.ok{border-color:var(--good);background:#5fc98d14}.axslot.full{border-style:solid;border-color:var(--brass)}
@@ -829,7 +829,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.61';
+const VERSION = 'v5.62';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -845,6 +845,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.62','Dec 23',"You decide which mana stays in your pool. When you have more mana floating than a spell or ability costs, and it matters what's left over, the payment window now asks what to keep: click the red, and it stays for Hanweir Battlements. With exact mana, or nothing to choose, auto-pay still pays at once. To turn the question off: Settings, Mana left over."],
   ['v5.61','Dec 23',"Two more Amulet Titan fixes. With Spelunking and Amulet of Vigor both out, a land whose own text says it enters tapped now lets you choose: untapped, or tapped with your Amulet triggers. Lands that enter together now see each other: finding Roiling Canopy and Yavimaya with one Primeval Titan triggers the Canopy for both, and Valakut counts Mountains that arrive with it."],
   ['v5.60','Dec 23',"Firespout no longer looks like it asks you to choose an effect. The payment window shows which colors you're spending, and what the spell does follows from that: red and green spent, both halves happen. With extra mana in your pool, it spends both colors unless you pick otherwise. The same goes for elementals like Wistfulness that check for two mana of a color."],
   ['v5.59','Dec 22',"The table now warns when you use the tap ability of a creature that is still summoning sick, mana creatures and Dryad Arbor included. As with the other timing rules, you can choose Activate anyway, and the log notes it. Haste is respected, and a summoning-sick creature can still be tapped for improvise, convoke, crewing, stationing or another card's ability with no warning."],
@@ -6719,13 +6720,25 @@ const symStr = ks => ks.map(k=>`{${k}}`).join('');
 function spentNeeds(ctx){ const c=ctx && ctx.spell && ctx.card; if(!c || c.fd || (!c.k && !c.cu)) return null; const out={}; for(const k of spent1Conds(c)) out[k]=1; for(const k of spentConds(c)) out[k]=2; return Object.keys(out).length ? out : null; }
 function payOuts(syms, ctx, ch){ const nd=spentNeeds(ctx); if(!nd) return []; const ks=Object.keys(nd), sets=[]; for(let b=0;b<(1<<ks.length);b++) sets.push(ks.filter((k,i)=>b&(1<<i)));
   return sets.sort((a,b)=>b.length-a.length || ks.indexOf(a[0])-ks.indexOf(b[0])).map(S=>({w:S.join(''), S, pl:payPlan0(syms, ctx, ch, {nd, S})})).filter(x=>x.pl.ok && ks.every(k=>(x.pl.cols[k]>=nd[k])===x.S.includes(k))); }
-function payPlan(syms, ctx, ch){ const nd=spentNeeds(ctx); if(!nd) return payPlan0(syms, ctx, ch); const L=payOuts(syms, ctx, ch), x=L.find(y=>ch && y.w===ch.want) || L[0]; return x ? x.pl : payPlan0(syms, ctx, ch, {nd, S:Object.keys(nd)}); }
+function payPlan1(syms, ctx, ch){ const nd=spentNeeds(ctx); if(!nd) return payPlan0(syms, ctx, ch); const L=payOuts(syms, ctx, ch), x=L.find(y=>ch && y.w===ch.want) || L[0]; return x ? Object.assign(x.pl, {w:x.w}) : payPlan0(syms, ctx, ch, {nd, S:Object.keys(nd)}); }
+/* v5.62 (the maintainer: a Titan player keeps {R} floating for Hanweir Battlements' haste): when the pool holds more than the cost, the player says which mana stays.
+   ch.kp = the colors clicked to keep, latest first. payPlan keeps each of them (ch.res: at least that many of a color stay in the pool) as long as the cost can still be
+   paid the same way (paySame: as much mana, the same life, the same colors a Firespout reads). payKeep = the colors of which one more could stay, so there is a choice at all. */
+const paySame = (a, b) => a.ok && b.ok && a.life===b.life && a.mana===b.mana && (a.w||'')===(b.w||'');
+function payPlan(syms, ctx, ch){ const base=payPlan1(syms, ctx, ch), kp=(ch && ch.kp)||[]; if(!base.ok || !kp.length) return base; let pl=base, res={};
+  for(const k of kp){ const r=Object.assign({}, res, {[k]:(res[k]||0)+1}), q=payPlan1(syms, ctx, Object.assign({}, ch, {res:r})); if(paySame(base, q)){ res=r; pl=q; } } return pl; }
+function payKeep(syms, ctx, ch, pl){ if(!pl || !pl.ok) return []; return [...new Set(pl.spent)].filter(k=>paySame(pl, payPlan1(syms, ctx, Object.assign({}, ch, {res:{[k]:pl.pool[k]+1}})))); }
+const payAsks = (syms, ctx, ch, pl) => S.payKeep!==false && payKeep(syms, ctx, ch, pl).length>0;
+function keepRowHTML(syms, ctx, ch, pl){ const ks=payKeep(syms, ctx, ch, pl); if(!ks.length) return ''; const n=MANA.reduce((a,k)=>a+pl.pool[k],0), all=G.me.mana||noMana();
+  return `<div class="pch pkeep"><span>${n} mana stays in your pool. Click what to keep:</span>${MANA.filter(k=>all[k]>0).map(k=>Array.from({length:all[k]},(z,i)=>{ const st=i<pl.pool[k]; return `<button class="${st?'on':''}" data-pay="kp:${k}:${st?1:0}" ${st || ks.includes(k) ? '' : 'disabled'} aria-pressed="${st}" title="${st ? 'Stays in your pool' : ks.includes(k) ? 'Will be spent: click to keep it' : 'Needed for the cost'}">${symHTML([k])}</button>`; }).join('')).join('')}</div>`; }
+function keepClick(P, k, st){ const kp=(P.ch.kp||[]).slice(); if(st){ const i=kp.indexOf(k); if(i>=0) kp.splice(i,1); } else kp.unshift(k); P.ch.kp=kp;
+  const pl=payPlan(P.syms, P.ctx, P.ch), left=Object.assign({}, pl.pool); P.ch.kp=kp.filter(z=>left[z]-->0); }   // clicks that no longer hold are forgotten
 function spentRowHTML(syms, ctx, ch, pl){ const nd=spentNeeds(ctx); if(!nd) return ''; const L=payOuts(syms, ctx, ch), sy=k=>symHTML(Array(nd[k]).fill(k)), on=Object.keys(nd).filter(k=>pl.cols[k]>=nd[k]).join('');
   if(L.length>1) return `<div class="pch pspent"><span>You have more mana than it costs. Spend:</span>${L.map(x=>`<button class="${x.w===on?'on':''}" data-pay="want:${x.w}">${x.S.length ? x.S.map(sy).join(' and ')+(x.S.length<2 && Object.keys(nd).length>1 ? ' only' : '') : 'neither'}</button>`).join('')}</div>`;
   return `<div class="pch pspent"><span>The mana you spend decides what it does${Object.keys(nd).length>1 ? ' (both colors, both effects)' : ''}:</span>${Object.keys(nd).map(k=>`<span class="psc${on.includes(k)?' ok':''}">${sy(k)} ${on.includes(k)?'✓':'not yet'}</span>`).join('')}</div>`; }
 function payPlan0(syms, ctx, ch, q){
   ch=ch||{}; const m=G.me, pool=Object.assign(noMana(), m.mana||{}), pk=ch.sp||[], sp=(m.smana||[]).map((e,i)=>({e, i, ok:specAllows(e, ctx)===true && pk.includes(i), used:false}));   /* v4.99 (the maintainer): special mana is spent only when the player clicks it into the payment, so hasty mana can be split between creatures */
-  sp.forEach(x=>{ x.good = x.ok; });
+  sp.forEach(x=>{ x.good = x.ok; }); const res=ch.res||{}; for(const k in res){ if(pool[k]<res[k]) return {ok:false, short:1, marks:[], pick:{}, life:0, pool, used:[], riders:[], cols:noMana(), spent:[], from:{}, mana:0}; pool[k]-=res[k]; }   /* v5.62: mana that stays */
   const spent=[], from={}, riders=[], cols=noMana(); let life=0, short=0;
   const use=(x,k)=>{ x.used=true; cols[k]++; (from[x.e.src]=from[x.e.src]||[]).push(k); if(x.e.rider && riderApplies(x.e, ctx) && !riders.some(r=>r.r===x.e.rider)) riders.push({r:x.e.rider, src:x.e.src}); };
   const full=k=>!!(q && q.nd[k] && !q.S.includes(k) && cols[k]>=q.nd[k]-1), wants=k=>!!(q && q.S.includes(k) && cols[k]<q.nd[k]);   /* v5.60 */
@@ -6740,7 +6753,7 @@ function payPlan0(syms, ctx, ch, q){
     else if(/^\d+$/.test(s)) gen.push([i,+s]); });
   const takeAny=()=>{ if(q) for(const k of q.S) if(wants(k) && take(k)) return true; let x=sp.find(y=>!y.used && y.good && !full(y.e.k)); if(x){ use(x,x.e.k); return true; } const k=pool.C>0 ? 'C' : MANA.filter(z=>!full(z)).sort((a,b)=>pool[b]-pool[a])[0]; if(pool[k]>0){ pool[k]--; cols[k]++; spent.push(k); return true; } x=sp.find(y=>!y.used && y.ok && !full(y.e.k)); if(x){ use(x,x.e.k); return true; } return false; };
   for(const [i,n] of gen){ let got=0; while(got<n && takeAny()) got++; if(got===n) marks[i]=true; else short+=n-got; }
-  const mana=spent.length+Object.values(from).reduce((a,v)=>a+v.length,0);
+  const mana=spent.length+Object.values(from).reduce((a,v)=>a+v.length,0); for(const k in res) pool[k]+=res[k];
   return {ok:short===0, short, marks, pick, life, pool, used:sp.filter(x=>x.used).map(x=>x.i), riders, cols, spent, from, mana};
 }
 function payText(pl, lifeNote){ const ord=k=>MANA.indexOf(k), parts=[];
@@ -6754,8 +6767,8 @@ function applyRiders(c, pd){ for(const r of (pd && pd.riders)||[]){ if(r.r==='ha
 let PAY=null;
 function payFor(syms, ctx, o){
   if(!syms || !syms.length){ o.done({text:'', cols:noMana(), mana:0, riders:[], life:0}); return; }
-  const pre=G.paySel; G.paySel=null; const ch0=pre ? {sp:pre.slice()} : {}, pl=payPlan(syms, ctx, ch0);
-  if(pl.ok && !o.ask && !syms.some(k=>/\/P$/.test(k)) && (pre || !specFor(ctx).length) && payOuts(syms, ctx, ch0).length<2){ o.done(payApply(pl)); return; }
+  const pre=G.paySel; G.paySel=null; const ch0=pre ? {sp:(pre.sp||[]).slice(), kp:(pre.kp||[]).slice()} : {}, pl=payPlan(syms, ctx, ch0);
+  if(pl.ok && !o.ask && !syms.some(k=>/\/P$/.test(k)) && ((pre && pre.sp && pre.sp.length) || !specFor(ctx).length) && payOuts(syms, ctx, ch0).length<2 && ((pre && pre.kp && pre.kp.length) || !payAsks(syms, ctx, ch0, pl))){ o.done(payApply(pl)); return; }
   if(PAY){ const P=PAY; closePay(); P.o.cancel&&P.o.cancel(); }
   PAY={syms, ctx, o, ch:ch0}; paintPay(); render(); }
 const specFor = ctx => (G.me.smana||[]).map((e,i)=>({e,i})).filter(x=>specAllows(x.e, ctx)===true);   // special mana this payment could use
@@ -6781,23 +6794,24 @@ function paintPay(){
       return `<div class="popt${off?' off':''}"><div class="pcost">${ch}</div><button data-pay="alt:${i}" ${off || !ap.ok ? 'disabled' : ''}>${esc(unlink(label))}</button><span class="pnote ${off?'why':''}">${esc(off ? a.why : a.note || '')}</span></div>`; }).join('');
     el.innerHTML=`<button class="px" data-pay="cancel" title="${esc(cancel)}">✕</button><h3>${esc(o.title)}</h3>
       <span class="hint">Tap lands; each symbol lights up as your pool covers it. ${ctx.spell ? 'Pick the way you want to cast it.' : 'Pick what you want to do.'}</span>${exHTML ? `<div class="pxs">${exHTML}</div>` : ''}
-      <div class="popt main"><div class="pcost">${chips}</div><button class="go" data-pay="pay" ${pl.ok?'':'disabled'}>Pay ${esc(cost)} and ${o.verb}</button><span class="pnote ${pl.ok?'ok':''}">${pl.ok ? (pl.life || Object.keys(pl.from).length ? esc(payText(pl, `${G.me.life} → ${G.me.life-pl.life}`)) : 'Covered.') : `Not covered yet: ${pl.short} more mana to go.`}</span></div>${rows}${spRowHTML(ctx, ch)}${altHTML}
+      <div class="popt main"><div class="pcost">${chips}</div><button class="go" data-pay="pay" ${pl.ok?'':'disabled'}>Pay ${esc(cost)} and ${o.verb}</button><span class="pnote ${pl.ok?'ok':''}">${pl.ok ? (pl.life || Object.keys(pl.from).length ? esc(payText(pl, `${G.me.life} → ${G.me.life-pl.life}`)) : 'Covered.') : `Not covered yet: ${pl.short} more mana to go.`}</span></div>${rows}${spRowHTML(ctx, ch)}${keepRowHTML(syms, ctx, ch, pl)}${altHTML}
       <div class="pbtns"><button data-pay="other">Paid another way</button><button class="ghost" data-pay="cancel">${esc(cancel)}</button></div>`;
     placePay(el); return; }
   el.innerHTML=`<button class="px" data-pay="cancel" title="${esc(cancel)}">✕</button><h3>${esc(o.title)}</h3>
     <span class="hint">${what} Tap lands; each symbol lights up as your pool covers it.${ctx.card && /(?:^|\n)Convoke\b/i.test(frontText(ctx.card)||'') ? ' Convoke: click your untapped creatures to tap them for mana of their color.' : ''}</span>
-    <div class="pcost">${chips}</div>${rows}${spRowHTML(ctx, ch)}
+    <div class="pcost">${chips}</div>${rows}${spRowHTML(ctx, ch)}${keepRowHTML(syms, ctx, ch, pl)}
     <span class="pst ${pl.ok?'ok':''}">${pl.ok ? (pl.mana || pl.life ? `Covered: ${esc(payText(pl, `${G.me.life} → ${G.me.life-pl.life}`))}.` : 'Covered.') : `Not covered yet: ${pl.short} more mana to go.`}</span>
     <div class="pbtns"><button class="go" data-pay="pay" ${pl.ok?'':'disabled'}>Pay ${esc(cost)} and ${o.verb}</button><button data-pay="other">Paid another way</button><button class="ghost" data-pay="cancel">${esc(cancel)}</button></div>`;
   placePay(el);
 }
 function payAction(k){ if(!PAY) return; const P=PAY;
   if(k.startsWith('ch:')){ const [i,v]=k.slice(3).split(':'); P.ch[i]=v; paintPay(); return; }
+  if(k.startsWith('kp:')){ const [,c,st]=k.split(':'); keepClick(P, c, st==='1'); paintPay(); return; }
   if(k.startsWith('want:')){ P.ch.want=k.slice(5); paintPay(); return; }
   if(k.startsWith('sp:')){ spToggle(+k.slice(3)); return; }
   if(k==='cancel'){ closePay(); P.o.cancel&&P.o.cancel(); return; }
   if(k.startsWith('ex:')){ const e=k.slice(3), ex=P.o.ex||(P.o.ex={}); if(e==='rep+' || e==='rep-') ex.rep=Math.max(0, Math.min(9, (+ex.rep||0)+(e==='rep+'?1:-1))); else ex[e]=!ex[e]; if(P.o.recalc){ const sy=P.o.recalc(ex); if(sy) P.syms=sy; } P.ch={}; paintPay(); return; }
-  if(k.startsWith('alt:')){ const a=(P.o.alts||[])[+k.slice(4)]; if(!a || altOff(a)) return; closePay(); G.altEx=exOpts(P.o.extras, P.o.ex); G.paySel=(P.ch.sp||[]).length ? P.ch.sp.slice() : null; try{ a.run(); } finally { G.altEx=null; G.paySel=null; } return; }
+  if(k.startsWith('alt:')){ const a=(P.o.alts||[])[+k.slice(4)]; if(!a || altOff(a)) return; closePay(); G.altEx=exOpts(P.o.extras, P.o.ex); G.paySel=(P.ch.sp||[]).length || (P.ch.kp||[]).length ? {sp:(P.ch.sp||[]).slice(), kp:(P.ch.kp||[]).slice()} : null; try{ a.run(); } finally { G.altEx=null; G.paySel=null; } return; }
   if(k==='other'){ closePay(); P.o.done({other:true, text:'', cols:null, mana:null, riders:[], life:0}, P.o.ex); return; }
   if(k==='pay'){ const pl=payPlan(P.syms, P.ctx, P.ch); if(!pl.ok) return; closePay(); P.o.done(payApply(pl), P.o.ex); } }
 /* clicking a special mana symbol by hand: spend it, and give its rider to the spell on top of my stack */
@@ -9157,6 +9171,7 @@ const SETROWS = [
   {g:'This table', k:'pri', l:'Priority', h:()=>priRowHint(), o:{on:'On', off:'Off'}, get:()=>priSet()?'on':'off', set:v=>{ priToggle(v==='on'); }, dis:()=>!!G.solo || !isHostSide()},
   {g:'Playing', k:'draw', l:'Auto-draw', h:'Draw for the turn without stopping in your upkeep.', o:{on:'On', off:'Off'}, get:()=>S.autoDraw?'on':'off', set:v=>{ S.autoDraw = v==='on'; }},
   {g:'Playing', k:'pay', l:'Auto-pay', h:'Spells and abilities take their cost from your mana pool.', o:{on:'On', off:'Off'}, get:()=>S.autoPay!==false?'on':'off', set:v=>{ S.autoPay = v==='on'; }},
+  {g:'Playing', k:'keep', l:'Mana left over', h:'When you have more mana than a cost needs and it matters what stays in your pool (like red for Hanweir Battlements), auto-pay asks what to keep. Off: it spends colorless first, then the color you have most of.', o:{on:'Ask me', off:"Don't ask"}, get:()=>S.payKeep!==false?'on':'off', set:v=>{ S.payKeep = v==='on'; }, dis:()=>S.autoPay===false},
   {g:'Playing', k:'prires', l:'My spells, after an OK', h:'At a table with a friend, once they OK your spell. I press Resolve keeps it on the stack until you press the big button.', o:{auto:'Resolve by themselves', click:'I press Resolve'}, get:()=>(S.priRes||'auto')==='auto'?'auto':'click', set:v=>{ S.priRes=v; }},
   {g:'Playing', k:'cm', l:'Card menus', h:'Short shows what a known card does, with Manual handling for the rest.', o:{fly:'Short, side', swap:'Short, same', full:'Full'}, get:()=>cmStyle(), set:v=>{ S.cmenu=v; }},
   {g:'Look', k:'tap', l:'Tapped cards', h:'Only on your screen; your opponent picks their own.', o:{'18':'18°', '90':'90°', '90r':'90° with room'}, get:()=>S.tap||TAP_DEF, set:v=>{ S.tap=v; applyTapStyle(); setTimeout(()=>{ render(); drawArrows(); }, 200); }},
