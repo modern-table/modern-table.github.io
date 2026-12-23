@@ -79,8 +79,8 @@ try:
         check('Arboreal Grazer: one untap', r == ['Untap Gruul Turf.'], str(r))
         r = J("PM('amulet of vigor'); PM('gruul turf'); await PLAY('vesuva'); PICK('Turf'); await W(400); return UNT();")
         check('played from the hand: one untap, as before', r == ['Untap Gruul Turf.'], str(r))
-        r = J("PM('amulet of vigor'); PM('spelunking'); PM('gruul turf'); LIB('vesuva'); " + TITAN + "await SEL('Vesuva'); PICK('Turf'); await W(400); return [UNT(), G.me.bf.some(x=>x.tap)];")
-        check('with Spelunking it enters untapped: no untap', r == [[], False], str(r))
+        r = J("PM('amulet of vigor'); PM('spelunking'); PM('gruul turf'); LIB('vesuva'); " + TITAN + "await SEL('Vesuva'); PICK('Turf'); await W(400); BTN('Enter untapped'); await W(300); return [UNT(), G.me.bf.some(x=>x.tap)];")
+        check('with Spelunking, choosing untapped (v5.61): no untap', r == [[], False], str(r))
         r = J("""PM('amulet of vigor'); PM('gruul turf'); HD('vesuva'); G.me.lib=[mk(keyOf('lightning bolt')), mk(keyOf('forest'))]; await CAST('cultivator colossus'); TOP(); await W(500); [...document.querySelectorAll('#coPanel .coland, #coLands .card')].find(e=>/vesuva/i.test(e.outerHTML)).click(); await W(500); PICK('Turf'); await W(900);
             const held=heldTrigs().map(x=>x.cu.o); const cl=rx=>{ const b=[...document.querySelectorAll('#coPanel button')].find(b=>rx.test(b.textContent)); if(b) b.click(); }; cl(/Done|Don't/); await W(500); cl(/Add triggers/); await W(500); return [held, STK().length];""")
         check('Cultivator Colossus: its panel holds the bounce trigger and one untap', sorted(r[0]) == ['Untap Gruul Turf.', "When this land enters, return a land you control to its owner's hand."] and r[1] == 2, str(r))
