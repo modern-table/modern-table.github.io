@@ -1271,7 +1271,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.62';
+const VERSION = 'v5.63';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1287,6 +1287,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.63','Dec 26',"Hidden Herbalists plays itself. If a permanent of yours left the battlefield this turn (a cracked fetch land counts), its revolt trigger adds {G}{G} to your mana pool. If none did, it just enters."],
   ['v5.62','Dec 23',"You decide which mana stays in your pool. When you have more mana floating than a spell or ability costs, and it matters what's left over, the payment window now asks what to keep: click the red, and it stays for Hanweir Battlements. With exact mana, or nothing to choose, auto-pay still pays at once. To turn the question off: Settings, Mana left over."],
   ['v5.61','Dec 23',"Two more Amulet Titan fixes. With Spelunking and Amulet of Vigor both out, a land whose own text says it enters tapped now lets you choose: untapped, or tapped with your Amulet triggers. Lands that enter together now see each other: finding Roiling Canopy and Yavimaya with one Primeval Titan triggers the Canopy for both, and Valakut counts Mountains that arrive with it."],
   ['v5.60','Dec 23',"Firespout no longer looks like it asks you to choose an effect. The payment window shows which colors you're spending, and what the spell does follows from that: red and green spent, both halves happen. With extra mana in your pool, it spends both colors unless you pick otherwise. The same goes for elementals like Wistfulness that check for two mana of a color."],
@@ -3775,7 +3776,7 @@ const nickOf = nm => { const w=String(nm||'').split(',')[0].trim().split(/\s+/);
 function etbLines(c){ const nm=faceName(c,0), short=nm.split(',')[0], w1=nm.split(/[ ,]/)[0], nk=nickOf(nm); const re=new RegExp('^(?:[A-Z][A-Za-z\' ]{2,30} — )?When(?:ever)? (?:this [A-Za-z]+|'+escRe(nm)+'|'+escRe(short)+(nk ? '|'+escRe(nk) : '')+(w1!==nm && !/^the$/i.test(w1) ? '|'+escRe(w1) : '')+') enters(?: the battlefield)?(?: (?:or|and) [^,]+)?, (.+)$','i');
   return (frontText(c)||'').split('\n').map(l=>l.trim()).filter(l=>re.test(l) && !/\bearthbend\b/i.test(l) && !blinkOf(l) && !/exile all graveyards/i.test(l) && spentOk(c, l)); }
 function etbTrigs(c){ const L0=(frontText(c)||'').split('\n').map(x=>x.trim()); for(const l of etbLines(c)){ const d=cdata(c), nm=d.n.split(',')[0];
-    { const ci=l.match(/^When(?:ever)? [^,]+ enters, if (an opponent lost life this turn), /i); if(ci && condTrue(ci[1], c)===false){ log(`${nm} enters, but no opponent has lost life this turn, so its trigger doesn't happen.`); continue; } }   /* v5.55: Flamecache Gecko, checked as it would trigger */
+    { const ci=l.match(/^(?:Revolt — )?When(?:ever)? [^,]+ enters, if (an opponent lost life this turn|a permanent left the battlefield under your control this turn), /i); if(ci && condTrue(ci[1], c)===false){ log(`${nm} enters, but ${/^an opp/i.test(ci[1]) ? 'no opponent has lost life' : `no permanent of ${G.me.name}'s has left the battlefield`} this turn, so its trigger doesn't happen.`); continue; } }   /* v5.55: Flamecache Gecko, checked as it would trigger; v5.63: revolt */
     const put=(o, note)=>{ const mkr=mk(null,{tok:true, ts:Date.now(), ab:Object.assign({id:c.id, etb:true}, c.xc!=null ? {x:c.xc} : {}), cu:{n:`${nm}: trigger`, t:'Triggered ability', o, img:d.img||''}}); G.me.st.push(mkr); log(`${nm} enters: its trigger goes on the stack${note||''}.`);
       if(HANDRE.test(o)){ G.mode={type:'arrow', from:mkr.id}; toast(`${nm}: click the player whose hand is revealed.`); }
       else if(needsTarget(o)){ G.mode={type:'arrow', from:mkr.id}; toast(`${nm}: click its target (Esc for none).`); } };
@@ -3823,6 +3824,7 @@ const powerOf = c => { const dp=dynPT(c, G.myId); if(dp && !dp.printed) return d
 function condTrue(x, c){ x=String(x||'').toLowerCase().trim().replace(/\.$/,''); const m=G.me; let q;
   if((q=x.match(/^there are (\w+) or more card types among cards in your graveyard$/))) return gyTypes(m.gy).length >= (NUMW2[q[1]]||+q[1]||4);   // v4.60: delirium (Fear of Missing Out)
   if(/^an opponent (?:has )?lost life this turn$/.test(x)) return !!G.turn.n && G.oppLost===G.turn.n;   // v5.55: Flamecache Gecko, Hired Claw
+  if(/^a permanent (?:left the battlefield under your control|you controlled left the battlefield) this turn$/.test(x)) return !!G.turn.n && m.leftT===G.turn.n;   // v5.63: revolt (Hidden Herbalists)
   if(/^you attacked (?:with a creature )?this turn$/.test(x)) return m.atkC===G.turn.n;
   if(/^you(?:'|’)?ve activated a loyalty ability this turn$|^you have activated a loyalty ability this turn$/.test(x)) return m.loyT===G.turn.n;   // v4.123: Kiora of Salt and Sand
   if(/^there is an? land card in your graveyard$/.test(x)) return m.gy.some(g=>isLand(g));   // v4.94: Igneous Elemental
