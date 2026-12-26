@@ -408,3 +408,6 @@ Sideboard
 1 Steam Vents
 1 Lightning Bolt
 1 Fatal Push
+
+# Requested (2026-12-26)
+4 Hidden Herbalists
