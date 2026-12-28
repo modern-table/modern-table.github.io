@@ -184,6 +184,7 @@ Elesh Norn, Grand Cenobite
 Elesh Norn, Mother of Machines
 Elixir of Immortality
 Elven Chorus
+Emergency Eject
 Emperor of Bones
 Empty the Warrens
 Emrakul, the Aeons Torn
@@ -192,6 +193,7 @@ Emrakul, the Promised End
 Emry, Lurker of the Loch
 End of the Hunt
 End the Festivities
+Endbringer
 Endurance
 Engineered Explosives
 Enlightened Confidant
@@ -272,6 +274,7 @@ Goryo's Vengeance
 Grafdigger's Cage
 Gran-Gran
 Grapeshot
+Graveyard Trespasser
 Great Hall of the Biblioplex
 Green Sun's Zenith
 Griselbrand
@@ -307,6 +310,7 @@ Hollow One
 Hooting Mandrills
 Horizon Canopy
 Hurkyl's Recall
+Huskburster Swarm
 Hydroelectric Specimen
 Ice-Fang Coatl
 Icetill Explorer
@@ -344,6 +348,7 @@ Kor Firewalker
 Kozilek's Command
 Kozilek's Return
 Kraul Harpooner
+Kroxa, Titan of Death's Hunger
 Lantern of Insight
 Lava Dart
 Lava Spike
@@ -369,6 +374,7 @@ Luxior, Giada's Gift
 Madcap Experiment
 Magebane Lizard
 Magus of the Moon
+Mai, Scornful Striker
 Malevolent Rumble
 Mana Tithe
 Manamorphose
@@ -378,6 +384,7 @@ March of Reckless Joy
 March of Wretched Sorrow
 Marrow Shards
 Marsh Flats
+Marwyn, the Preserver
 Masked Vandal
 Meltdown
 Metallic Rebuke
@@ -408,6 +415,7 @@ Mutagenic Growth
 Mwonvuli Acid-Moss
 Mystic Gate
 Mystical Dispute
+Namor the Sub-Mariner
 Narset, Parter of Veils
 Natural State
 Nature's Claim
@@ -533,6 +541,7 @@ Searing Blood
 Seasoned Cryomancer
 Seasoned Pyromancer
 Secret Identity
+Sephiroth, Fabled SOLDIER
 Serum Powder
 Settle the Wreckage
 Shadowspear
@@ -649,6 +658,7 @@ The Echoverse Fulcrum
 The Endstone
 The Filigree Sylex
 The Legend of Roku
+The Meathook Massacre
 The Mind Stone
 The Mycosynth Gardens
 The Naked Time
@@ -657,6 +667,7 @@ The Stone Brain
 The Theorist, Jace Beleren
 The Underworld Cookbook
 The Wandering Emperor
+The Wandering Minstrel
 Theorist's Sanctum
 Theorix Charm
 Thief of Existence
@@ -745,6 +756,7 @@ White Orchid Phantom
 Whitemane Lion
 Wild Nacatl
 Windswept Heath
+Winternight Stories
 Wish
 Wistfulness
 Witch Enchanter
