@@ -185,6 +185,8 @@ textarea#paste{width:100%;min-height:300px;font-family:ui-monospace,Menlo,Consol
 #mid{flex:none;height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;border-block:1px solid var(--line);background:#0b1417cc}
 #turnlbl{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 auto;background:transparent;border:1px solid transparent;padding:3px 8px;font-family:var(--display);font-size:17px;white-space:nowrap}
 #turnlbl .tlt{min-width:0;overflow:hidden;text-overflow:ellipsis}#turnlbl.mine .tlt{color:var(--brass)}#turnlbl:hover,#turnlbl.open{border-color:var(--brass)}
+#turnlbl .tld{flex:none;font:700 11px var(--ui);color:#1c1a12;background:#e8c65a;border-radius:3px;padding:2px 5px}#turnlbl .tld.nt{color:#dfe6ff;background:#2b3566}
+@media (min-width:861px) and (max-width:1350px){#turnlbl .tld span{display:none}}
 #turnlbl .tlc{font:11px var(--ui);color:var(--dim)}#turnlbl .tlp{flex:none;font:700 11px var(--ui);color:var(--brass);border:1px solid var(--brass);border-radius:4px;padding:1px 5px}
 .phases{display:flex;gap:3px;margin-inline:auto}
 .phases button{padding:4px 9px;font-size:12px;border-radius:99px;background:transparent}
@@ -778,7 +780,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
     <div id="oppBack" class="row opp"></div>
     <div id="oppFront" class="row front opp"></div>
     <div id="mid">
-      <button id="turnlbl" title="Turn menu: stops, pauses, give control, take the turn"><span class="tlt"></span><span class="tlp" hidden></span><span class="tlc" aria-hidden="true">▾</span></button><span id="stormTag" hidden></span>
+      <button id="turnlbl" title="Turn menu: stops, pauses, give control, take the turn"><span class="tlt"></span><span class="tlp" hidden></span><span class="tld" hidden></span><span class="tlc" aria-hidden="true">▾</span></button><span id="stormTag" hidden></span>
       <div class="phases" id="phases"></div>
       <div class="tools">
         <button id="undoBtn" title="Undo your last action (Ctrl+Z)">↶ <span>Undo</span></button>
@@ -829,7 +831,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.64';
+const VERSION = 'v5.65';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -845,6 +847,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.65','Dec 28',"This week's new cards play by themselves: Emergency Eject (with its Lander token), Endbringer (it untaps in your opponent's untap step too), Graveyard Trespasser, Huskburster Swarm, Marwyn (your opponent can't target your lands), both sides of Sephiroth and his emblem, The Meathook Massacre, The Wandering Minstrel and Winternight Stories. Day and night are new: once a daybound card is out, the turn label shows which it is, the table changes it by the spells cast each turn, and daybound cards turn over with it. To fix it by hand, use the turn menu."],
   ['v5.64','Dec 26',"Fixed: Chancellor of the Tangle, revealed from your opening hand, now adds its {G} in your first main phase of turn 1 when you go first (it came on turn 2). Providence, revealed the same way, now sets your life to 26 as the game begins; before, it did nothing."],
   ['v5.63','Dec 26',"Hidden Herbalists plays itself. If a permanent of yours left the battlefield this turn (a cracked fetch land counts), its revolt trigger adds {G}{G} to your mana pool. If none did, it just enters."],
   ['v5.62','Dec 23',"You decide which mana stays in your pool. When you have more mana floating than a spell or ability costs, and it matters what's left over, the payment window now asks what to keep: click the red, and it stays for Hanweir Battlements. With exact mana, or nothing to choose, auto-pay still pays at once. To turn the question off: Settings, Mana left over."],
@@ -1253,7 +1256,7 @@ function toDB(c){
   return { n:c.name, mc:c.mana_cost || (f ? f.map(x=>x.mana_cost).filter(Boolean).join(' // ') : ''), t:c.type_line || '',
     o:c.oracle_text || (f ? f.map(x=>x.name+'\n'+(x.oracle_text||'')).join('\n\n') : ''),
     pt:c.power!=null ? c.power+'/'+c.toughness : (f && f[0].power!=null ? f[0].power+'/'+f[0].toughness : ''),
-    loy:c.loyalty || (f && f[0].loyalty) || '', lay:c.layout||'', loy2:(f && f[1] && f[1].loyalty) || '', cl:c.colors || (f && f[0].colors) || null, img:im.normal || '', back:(!c.image_uris && f && f[1] && f[1].image_uris) ? f[1].image_uris.normal : '', id:c.id, set:c.set||'', lg:(c.legalities&&c.legalities.modern)||'', parts:(c.all_parts||[]).filter(p=>p.component==='token').map(p=>({id:p.id, n:p.name})) };
+    loy:c.loyalty || (f && f[0].loyalty) || '', lay:c.layout||'', loy2:(f && f[1] && f[1].loyalty) || '', pt2:(f && f[1] && f[1].power!=null) ? f[1].power+'/'+f[1].toughness : '', cl:c.colors || (f && f[0].colors) || null, img:im.normal || '', back:(!c.image_uris && f && f[1] && f[1].image_uris) ? f[1].image_uris.normal : '', id:c.id, set:c.set||'', lg:(c.legalities&&c.legalities.modern)||'', parts:(c.all_parts||[]).filter(p=>p.component==='token').map(p=>({id:p.id, n:p.name})) };
 }
 function saveDB(){ const o={}; let n=0; for(const k in DB){ if(!DB[k].tmp && !DB[k].bk && n++<5000) o[k]=DB[k]; } store.set('mt_cards_v1', o); }
 /* Cards of the built-in decks come with the page (src/cards.json, refreshed weekly from Scryfall's bulk file by .github/workflows/cards.yml),
@@ -1327,7 +1330,7 @@ async function scrySearch(q, extras){
   const j = await r.json();
   return (j.data||[]).slice(0,72).map(c => { const d=toDB(c), k = extras ? 'id:'+c.id : c.name.toLowerCase(); DB[k]=d; return k; });
 }
-const cdata = c => { let b=(c.cp && (c.cp.cu || DB[c.cp.k])) || c.cu || DB[c.k] || {n:c.k||'', t:'', o:'', img:''}; const BC=c.bc || AURABC[c.id]; if(BC && BC.nab) b=Object.assign({}, b, {o:''}); if(BC){ const f=String(b.t||'').split(' // '), mt=f[0].split(' — '); for(const w of String(BC.rm||'').split(' ').filter(Boolean)) mt[0]=mt[0].replace(new RegExp('\\s*\\b'+w+'\\b'),''); for(const w of String(BC.add||'').split(' ').filter(Boolean)) if(!new RegExp('\\b'+w+'\\b').test(mt[0])) mt[0] = w==='Artifact' && /\bCreature\b/.test(mt[0]) ? mt[0].replace(/\bCreature\b/, 'Artifact Creature') : mt[0]+' '+w; if(BC.sub && !new RegExp('\\b'+BC.sub+'\\b').test(mt[1]||'')) mt[1]=(mt[1] ? mt[1]+' ' : '')+BC.sub; f[0]=mt.join(' — '); b=Object.assign({}, b, {t:f.join(' // ')}, BC.pt ? {pt:BC.pt} : {}); if(BC.ox) b=Object.assign({}, b, {o:(b.o ? b.o+'\n' : '')+BC.ox}); } if(c.cp && (c.cp.name || c.cp.pt)) b=Object.assign({}, b, c.cp.name ? {n:c.cp.name} : {}, c.cp.pt ? {pt:c.cp.pt} : {}); return (c.cp && c.cp.add && b.t && !new RegExp('\\b'+c.cp.add+'\\b').test(b.t)) ? Object.assign({}, b, {t: b.t + (b.t.includes('—') ? ' ' : ' — ') + c.cp.add}) : b; };   // c.cp: this permanent is a copy of another card (Vesuva, Shifting Woodland)
+const cdata = c => { let b=(c.cp && (c.cp.cu || DB[c.cp.k])) || c.cu || DB[c.k] || {n:c.k||'', t:'', o:'', img:''}; if(c.flip && b.back && b.pt2) b=Object.assign({}, b, {pt:b.pt2});   /* v5.65: a transformed creature has its back face's power and toughness (Graveyard Glutton, Sephiroth) */ const BC=c.bc || AURABC[c.id]; if(BC && BC.nab) b=Object.assign({}, b, {o:''}); if(BC){ const f=String(b.t||'').split(' // '), mt=f[0].split(' — '); for(const w of String(BC.rm||'').split(' ').filter(Boolean)) mt[0]=mt[0].replace(new RegExp('\\s*\\b'+w+'\\b'),''); for(const w of String(BC.add||'').split(' ').filter(Boolean)) if(!new RegExp('\\b'+w+'\\b').test(mt[0])) mt[0] = w==='Artifact' && /\bCreature\b/.test(mt[0]) ? mt[0].replace(/\bCreature\b/, 'Artifact Creature') : mt[0]+' '+w; if(BC.sub && !new RegExp('\\b'+BC.sub+'\\b').test(mt[1]||'')) mt[1]=(mt[1] ? mt[1]+' ' : '')+BC.sub; f[0]=mt.join(' — '); b=Object.assign({}, b, {t:f.join(' // ')}, BC.pt ? {pt:BC.pt} : {}); if(BC.ox) b=Object.assign({}, b, {o:(b.o ? b.o+'\n' : '')+BC.ox}); } if(c.cp && (c.cp.name || c.cp.pt)) b=Object.assign({}, b, c.cp.name ? {n:c.cp.name} : {}, c.cp.pt ? {pt:c.cp.pt} : {}); return (c.cp && c.cp.add && b.t && !new RegExp('\\b'+c.cp.add+'\\b').test(b.t)) ? Object.assign({}, b, {t: b.t + (b.t.includes('—') ? ' ' : ' — ') + c.cp.add}) : b; };   // c.cp: this permanent is a copy of another card (Vesuva, Shifting Woodland)
 /* v5.47: a Spacecraft's counters are charge counters (station), not +1/+1 counters, like a Saga's lore counters: Extinguisher Battleship with 6 counters read 16/16 before */
 const hasStation = c => !!(c && !c.fd && (c.k||c.cu) && /(?:^|\n)Station\b/i.test(cdata(c).o||''));
 const ctrNotPT = c => isSaga(c) || hasStation(c) || !!(AURABC[c.id] && AURABC[c.id].lux);   /* v5.57: a planeswalker Luxior equips keeps loyalty counters, not +1/+1 counters */
@@ -1403,7 +1406,7 @@ const cname = c => c.fd ? 'a face-down card' : '[['+(cdata(c).n||'a card')+'|'+(
 function pub(){
   const m=G.me, p = c => c.fd ? Object.assign({}, c, {k:null, cu:null, note:''}) : c;
   return { name:m.name, lgs:m.lgs||'', deck:m.deck, life:m.life, ctr:m.ctr, libN:m.lib.length, libTop:(m.lib[0] && lanternOn()) ? m.lib[0] : null, handN:m.hand.length, sideN:m.side.length,
-    hand:(m.reveal || m.ctl) ? m.hand : null, noMax:!!m.noMax, ptest:m.ptest||'', comp:m.side.filter(c=>c.comp), compDone:!!m.compDone, deckReady:m.deckReady!==false, skipRoll:!!m.skipRoll, wonGame:m.wonGame||0, btm:m.btm||0, ctl:!!m.ctl, ctlNext:!!m.ctlNext, city:!!m.city, sbing:!!m.sbing, bf:m.bf.map(p), ph:(m.ph||[]).map(p), gy:m.gy, ex:m.ex.map(p), st:m.st.filter(x=>!isHeldTrig(x)).map(p), arrows:m.arrows, mull:m.mull, drn:m.drn||null, wins:m.wins||0, roll:m.roll||null, dealt:!!m.dealt, kept:!!m.kept, mana:m.mana||noMana(), smana:m.smana||[], energySeen:!!m.energySeen, monarch:!!m.monarch, mill:m.mill||null, nt:m.nt||null, hasteNext:m.hasteNext||0, lp:m.lp||null, lpx:m.lpx||null, poisonSeen:!!m.poisonSeen, poisonSrc:!!m.poisonSrc, energySrc:!!m.energySrc, cast:m.cast||{n:0,is:0}, cares:m.cares||null, emb:m.emb||[], gtg:m.gtg||[], baub:m.baub||[], trk:pubTrk(m.trk), mistT:m.mistT||0, mistBy:m.mistBy||'', xcomb:m.xcomb||0, xcby:m.xcby||'', aim:priAim(), ord:!!G.ordHold };
+    hand:(m.reveal || m.ctl) ? m.hand : null, noMax:!!m.noMax, ptest:m.ptest||'', comp:m.side.filter(c=>c.comp), compDone:!!m.compDone, deckReady:m.deckReady!==false, skipRoll:!!m.skipRoll, wonGame:m.wonGame||0, btm:m.btm||0, ctl:!!m.ctl, ctlNext:!!m.ctlNext, city:!!m.city, sbing:!!m.sbing, bf:m.bf.map(p), ph:(m.ph||[]).map(p), gy:m.gy, ex:m.ex.map(p), st:m.st.filter(x=>!isHeldTrig(x)).map(p), arrows:m.arrows, mull:m.mull, drn:m.drn||null, wins:m.wins||0, roll:m.roll||null, dealt:!!m.dealt, kept:!!m.kept, mana:m.mana||noMana(), smana:m.smana||[], energySeen:!!m.energySeen, monarch:!!m.monarch, mill:m.mill||null, nt:m.nt||null, hasteNext:m.hasteNext||0, lp:m.lp||null, lpx:m.lpx||null, poisonSeen:!!m.poisonSeen, poisonSrc:!!m.poisonSrc, energySrc:!!m.energySrc, cast:m.cast||{n:0,is:0}, cares:m.cares||null, emb:m.emb||[], gtg:m.gtg||[], baub:m.baub||[], trk:pubTrk(m.trk), mistT:m.mistT||0, mistBy:m.mistBy||'', dayn:m.dayn||null, xcomb:m.xcomb||0, xcby:m.xcby||'', aim:priAim(), ord:!!G.ordHold };
 }
 /* undo: a snapshot of my own side is kept before each change. Shuffles and anything that crosses to the other player close the history. */
 const UNDO=[]; let lastSnap=null, lastLogi=0;
@@ -1432,7 +1435,7 @@ function lifeGuard(){ const m=G.me; if(!m || !G.turn) return; const n=G.turn.n;
   if(m.lifeLock && m.lifeLock.n===n && m.life!==m.lifeLock.v){ const d=m.life-m.lifeLock.v; m.life=m.lifeLock.v; fix(d); addLog(`${m.name}'s life total can't change this turn (${d>0?'+':''}${d} undone).`,'s'); send({t:'log', text:`${m.name}'s life total can't change this turn.`}); }
   else if(m.noGain===n && m.lastL!=null && m.life>m.lastL){ const d=m.life-m.lastL; m.life=m.lastL; fix(d); addLog(`${m.name} can't gain life this turn (+${d} undone).`,'s'); send({t:'log', text:`${m.name} can't gain life this turn.`}); }
   m.lastL=m.life; }
-function changed(){ if(DSW) return; dedupeIds(); lossCheck(); clearTimeout(G.sbaT); G.sbaT=setTimeout(sbaDeaths, 150); legendCheck(); lifeGuard(); try{ scalesWatch(); }catch(e){} try{ tapWatch(); }catch(e){} try{ ctrWatch(); }catch(e){} try{ kaitoWatch(); }catch(e){} if(G.me.ctr.energy>0) G.me.energySeen=true; if((G.me.ctr.poison||0)>0) G.me.poisonSeen=true; checkHeld(); if(dummy()) asDummy(()=>checkHeld()); pruneGtg(); pruneArrows(); warpPrune(); for(const x of G.me.bf) if(x.tok && x.tokT==null) x.tokT=G.turn.n||0;   /* every token knows the turn it entered (Ocelot Pride's copies) */ try{ pgStart(); }catch(e){ console.warn(e); } try{ ordWatch(); }catch(e){ console.warn(e); } try{ priWatch(); }catch(e){} checkpoint(); render(); clearTimeout(syncT); syncT=setTimeout(()=>{ send({t:'state', s:pub()}); save(); }, 40); }
+function changed(){ if(DSW) return; dedupeIds(); lossCheck(); clearTimeout(G.sbaT); G.sbaT=setTimeout(sbaDeaths, 150); legendCheck(); lifeGuard(); try{ scalesWatch(); }catch(e){} try{ tapWatch(); }catch(e){} try{ ctrWatch(); }catch(e){} try{ kaitoWatch(); }catch(e){} try{ dayWatch(); }catch(e){} if(G.me.ctr.energy>0) G.me.energySeen=true; if((G.me.ctr.poison||0)>0) G.me.poisonSeen=true; checkHeld(); if(dummy()) asDummy(()=>checkHeld()); pruneGtg(); pruneArrows(); warpPrune(); for(const x of G.me.bf) if(x.tok && x.tokT==null) x.tokT=G.turn.n||0;   /* every token knows the turn it entered (Ocelot Pride's copies) */ try{ pgStart(); }catch(e){ console.warn(e); } try{ ordWatch(); }catch(e){ console.warn(e); } try{ priWatch(); }catch(e){} checkpoint(); render(); clearTimeout(syncT); syncT=setTimeout(()=>{ send({t:'state', s:pub()}); save(); }, 40); }
 function save(){ if(DSW) return; if(G.code || G.solo) store.set('mt_session', {code:G.code, solo:G.solo, myId:G.myId, gid:G.gid, me:G.me, dum:(G.opp&&G.opp.dummy)?G.opp:null, turn:G.turn, idc:G.idc, mt:mtWire(), mtEnd:(G.mt&&G.mt.end)||null, pri:priWire(), at:Date.now()}); }
 function log(text, cls){ addLog(text, cls||'m'); send({t:'log', text}); if(G.me && G.turn && G.turn.n && /\bsacrific(?:es|ed)\b/i.test(text) && String(text).includes(G.me.name) && !/sacrifices nothing|nothing is sacrificed/i.test(text)) G.me.sacT=G.turn.n; }
 /* Vehicles: crewed this turn (c.crew = turn), or "As long as you control eight or more permanents named X, this Vehicle is an artifact creature" (Phoenix Fleet Airship) */
@@ -1655,7 +1658,7 @@ document.addEventListener('click', e=>{ const b=e.target.closest && e.target.clo
 for(const ev of ['pointerdown','pointerup','click','keydown']) addEventListener(ev, ()=>vcUnlock(), true);   /* v5.33: phones count a finished tap (pointerup) as permission to play */
 function onMsg(m){
   if(!m || typeof m!=='object') return;
-  if(m.t==='state'){ const first=!G.opp, pl=G.opp ? G.opp.life : null; G.opp=m.s; if(pl!=null && m.s && m.s.life<pl) G.oppLost=G.turn.n; if(checkHeld() | pruneArrows() | bestowCheck() | oppTgtWatch() | pgStart() | priWatch()){ changed(); } const need=[]; for(const z of ['bf','gy','ex','st','hand']) for(const c of (G.opp[z]||[])){ if(c.k) need.push(c.k); if(c.cp && c.cp.k) need.push(c.cp.k); } ensureCards(need).then(render); if(first) addLog((G.opp.name||'Opponent')+' sat down at the table.','s'); render(); }
+  if(m.t==='state'){ const first=!G.opp, pl=G.opp ? G.opp.life : null; G.opp=m.s; if(pl!=null && m.s && m.s.life<pl) G.oppLost=G.turn.n; if(checkHeld() | pruneArrows() | bestowCheck() | oppTgtWatch() | pgStart() | dayWatch() | priWatch()){ changed(); } const need=[]; for(const z of ['bf','gy','ex','st','hand']) for(const c of (G.opp[z]||[])){ if(c.k) need.push(c.k); if(c.cp && c.cp.k) need.push(c.cp.k); } ensureCards(need).then(render); if(first) addLog((G.opp.name||'Opponent')+' sat down at the table.','s'); render(); }
   else if(m.t==='turn'){
     if(m.hello && G.turn.n > m.turn.n) return;
     const prev=G.turn; G.turn = m.turn; if(m.turn && m.turn.hold && m.turn.hold.pid===G.myId && !m.turn.hold.ok) delete G.me.pauseAsk;
@@ -2016,6 +2019,7 @@ function addMana(o){ const m=G.me; if(!m.mana) m.mana=noMana(); for(const ch of 
 function turnCleanup(prev, next){
   let ch=false; const m=G.me;
   if(next.n!==prev.n) for(const c of m.bf) if(c.mt && !c.tap) delete c.mt;
+  if(next.n!==prev.n && next.n && next.active!==G.myId) for(const c of m.bf){ if(!c.tap || c.fd || (!c.k && !c.cu) || !/(?:^|\n)Untap this (?:creature|permanent|artifact) during each other player(?:'|’)s untap step\./i.test(frontText(c)||'')) continue; ch=true; if(c.stun>0){ c.stun--; log(`A stun counter comes off ${cname(c)} instead of it untapping (${c.stun} left).`); } else { c.tap=false; delete c.mt; log(`${cname(c)} untaps during ${G.opp?G.opp.name:'the opponent'}'s untap step.`); } }   /* v5.65: Endbringer */
   if(!prev.n && next.n===1 && gameStartTrigs()) ch=true;   /* v5.54: the other player chose who goes first (opening-hand reveals) */   // v4.61: mana taps from an earlier turn are forgotten once the permanent untaps
   if(next.phase!==prev.phase || next.n!==prev.n){ ch=emptyPool(); if(next.phase!==3) for(const c of m.bf) if(c.atk){ c.atk=false; ch=true; } }
   if((next.phase!==3 || next.n!==prev.n) && m.arrows.some(a=>a.blk || a.atk)){ m.arrows=m.arrows.filter(a=>!a.blk && !a.atk); ch=true; }
@@ -2269,7 +2273,7 @@ const GEV_RE=/(?:^|\n)Other creatures you control enter with an additional \+1\/
 function gevCounters(c){ if(!isCreature(c) || ctrNotPT(c) || !G.turn.n || G.oppLost!==G.turn.n || !G.me.bf.includes(c)) return; const gs=G.me.bf.filter(x=>x.id!==c.id && !x.fd && (x.k||x.cu) && GEV_RE.test(frontText(x)||'')); if(!gs.length) return;
   c.c=(c.c||0)+gs.length; log(`${cname(c)} enters with ${gs.length===1?'an additional +1/+1 counter':gs.length+' additional +1/+1 counters'} (${gs.map(x=>cdata(x).n.split(',')[0]).join(', ')}: an opponent lost life this turn).`); }
 function entered(c){
-  if(c.fd || (!c.k && !c.cu)) return; G.lastEnt5=c.id; gevCounters(c);
+  if(c.fd || (!c.k && !c.cu)) return; G.lastEnt5=c.id; if(dayBound(c) && dayNow()==='night' && !c.flip){ c.flip=true; log(`It's night, so ${faceName(c,0)} enters as ${faceName(c,1)}.`); } gevCounters(c);
   if(c.esc){ const em=(frontText(c)||'').match(/escapes with (a|an|one|two|three|\d+) \+1\/\+1 counters? on it/i); if(em){ const k=NUMW2[em[1].toLowerCase()]||+em[1]||1; c.c=(c.c||0)+k; log(`${cname(c)} escapes with ${k===1?'a +1/+1 counter':k+' +1/+1 counters'} on it.`); } delete c.esc; }
   if(/(?:^|\n)This creature enters prepared\./i.test(frontText(c)||'')){ c.prep=true; }
   if(/enters with a \+1\/\+1 counter on it for each instant and sorcery card exiled with it/i.test(frontText(c)||'') && c.dlvIS){ c.c=(c.c||0)+c.dlvIS; log(`${cname(c)} enters with ${c.dlvIS} +1/+1 counter${c.dlvIS>1?'s':''} (instants and sorceries exiled with it).`); }
@@ -2481,7 +2485,7 @@ async function topBottom(id, by, who){ const f=find(id); if(!f || f.z!=='st'){ l
   const top=await yesNo(`${who?who+"'s ":''}${by}`, `${cdata(f.c).n} leaves the stack. Put it on the top or the bottom of your library?`, 'Top', 'Bottom');
   const g=find(id); if(!g || g.z!=='st') return; move(id,'lib',{silent:true, pos:top?'top':'bottom'}); G.noUndo=true; log(`${by}: ${G.me.name} puts ${nm} on the ${top?'top':'bottom'} of their library.`); changed(); }
 /* tokens with fixed text */
-const TOKTXT={Powerstone:['Token Artifact — Powerstone',"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."], Food:['Token Artifact — Food','{2}, {T}, Sacrifice this artifact: You gain 3 life.'], Treasure:['Token Artifact — Treasure','{T}, Sacrifice this artifact: Add one mana of any color.'], Clue:['Token Artifact — Clue','{2}, Sacrifice this artifact: Draw a card.'], Blood:['Token Artifact — Blood','{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card.'], Heartwood:['Token Artifact — Heartwood','{T}: Add {R} or {G}.',['R','G']]};
+const TOKTXT={Powerstone:['Token Artifact — Powerstone',"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."], Food:['Token Artifact — Food','{2}, {T}, Sacrifice this artifact: You gain 3 life.'], Treasure:['Token Artifact — Treasure','{T}, Sacrifice this artifact: Add one mana of any color.'], Clue:['Token Artifact — Clue','{2}, Sacrifice this artifact: Draw a card.'], Blood:['Token Artifact — Blood','{1}, {T}, Discard a card, Sacrifice this artifact: Draw a card.'], Heartwood:['Token Artifact — Heartwood','{T}: Add {R} or {G}.',['R','G']], Lander:['Token Artifact — Lander','{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.']};   /* v5.65: Lander (Emergency Eject) */
 /* token art: the token Scryfall links to the source card (all_parts), else a Scryfall search for a token with that name, colour and P/T,
    the source card's token set first ("t" + its set code). What is found is remembered per set in mt_tokart; nothing found keeps the plain token. */
 const TOKART = store.get('mt_tokart2', {}); try{ localStorage.removeItem('mt_tokart'); }catch(e){}   // v3.65: the old list held the white Warrior picture for mobilize's red tokens
@@ -3197,11 +3201,11 @@ function cleanupDiscard(then){ const m=G.me, mx=handMax(m.bf), over=m.hand.lengt
   if(!$('#modal').hidden && $('#dcGrid')) return;   // already choosing
   toast(`You have ${m.hand.length} cards: discard down to ${HANDW[mx]||mx}.`);
   discardPicker(over, ids=>{ log(`${m.name} discards down to seven cards at the end of the turn.`); then(); }, `End of turn: discard ${over} card${over>1?'s':''} (down to seven)`); }
-function discardPicker(n, done, why){   // n: a spell says "discard two cards", so exactly that many (or the whole hand if smaller); done: called after the discard
-  const m=G.me; if(!m.hand.length){ toast('Your hand is empty.'); if(done) done(); return; } const sel=new Set(), need = n ? Math.min(n, m.hand.length) : 0;
+function discardPicker(n, done, why, alt){   /* v5.65 alt {ok, what}: one card that fits ok is enough (Winternight Stories) */   // n: a spell says "discard two cards", so exactly that many (or the whole hand if smaller); done: called after the discard
+  const m=G.me; if(!m.hand.length){ toast('Your hand is empty.'); if(done) done(); return; } const sel=new Set(), need = n ? Math.min(n, m.hand.length) : 0, one=()=>!!alt && sel.size===1 && m.hand.some(c=>sel.has(c.id) && alt.ok(c));
   const el=modal(why ? why : need ? `Discard ${['','a','two','three','four','five','six','seven'][need]||need} card${need>1?'s':''}` : 'Discard cards', `<span class="hint">Click each card you are discarding, then confirm. They are discarded together.</span><div class="grid" id="dcGrid">${m.hand.map(c=>cardHTML(c,'hand',true)).join('')}</div>`,
-    [...(need ? [] : [['Cancel',()=>closeModal(),'ghost']]),['Discard',()=>{ const ids=m.hand.filter(c=>sel.has(c.id)).map(c=>c.id); if(!ids.length || (need && ids.length!==need)) return; closeModal(); Promise.resolve(discard(ids)).then(()=>{ if(done) done(ids); }); },'go']], Object.assign({wide:true}, done ? {noClose:true} : {}));
-  const goB=$('footer button.go', el), upd=()=>{ goB.disabled = need ? sel.size!==need : !sel.size; goB.textContent = sel.size ? `Discard ${sel.size} card${sel.size>1?'s':''}` : 'Discard'; }; upd();
+    [...(need ? [] : [['Cancel',()=>closeModal(),'ghost']]),['Discard',()=>{ const ids=m.hand.filter(c=>sel.has(c.id)).map(c=>c.id); if(!ids.length || (need && ids.length!==need && !one())) return; closeModal(); Promise.resolve(discard(ids)).then(()=>{ if(done) done(ids); }); },'go']], Object.assign({wide:true}, done ? {noClose:true} : {}));
+  const goB=$('footer button.go', el), upd=()=>{ goB.disabled = need ? sel.size!==need && !one() : !sel.size; goB.textContent = sel.size ? `Discard ${sel.size} card${sel.size>1?'s':''}` : 'Discard'; }; upd();
   $('#dcGrid').onclick=e=>{ const cd=e.target.closest('.card[data-id]'); if(!cd) return; const id=cd.dataset.id; if(sel.has(id)) sel.delete(id); else sel.add(id); cd.classList.toggle('sel', sel.has(id)); upd(); };
 }
 /* Collect evidence N: exile any cards from my graveyard with total mana value N or more. The window keeps a running total and lets the player
@@ -3361,13 +3365,14 @@ function katakiTick(){ const m=G.me, ks=[...m.bf, ...((G.opp&&G.opp.bf)||[])].fi
   log(`${ks.map(x=>cdata(x).n.split(',')[0]).join(' and ')}: ${arts.length} artifact${arts.length>1?'s':''} of ${m.name}'s ${ks.length>1?'each get':'get'} an upkeep trigger (pay or sacrifice).`); return true; }
 function phaseTrigs(kind, mineTurn){ const re = kind==='end' && !mineTurn ? PHASE_RE.endEach : PHASE_RE[kind], out=[], rem=[];
   for(const c of G.me.bf){ if(c.fd || (!c.k && !c.cu)) continue; const d=cdata(c), nm=faceName(c, c.flip?1:0).split(',')[0];
-    for(const l0 of (frontText(c)||'').split('\n').map(x=>x.trim())){ const sv=l0.match(/^Solved\s*[—–-]\s*(.+)$/i); if(sv && !c.solved) continue; const l=(sv ? sv[1] : l0).replace(/^When(?:ever)? [^,]+? enters(?: the battlefield)? and (at the beginning of [^,]+, )/i, (z,a)=>a[0].toUpperCase()+a.slice(1));   /* v5.47: Deep Space 9's "When … enters and at the beginning of your upkeep, …" */   // v4.135 Case: "Solved — At the beginning of your upkeep, …"
+    for(const l0 of (frontText(c)||'').split('\n').map(x=>x.trim())){ const sv=l0.match(/^Solved\s*[—–-]\s*(.+)$/i); if(sv && !c.solved) continue; const l=(sv ? sv[1] : l0).replace(/^When(?:ever)? [^,]+? enters(?: the battlefield)? and (at the beginning of [^,]+, )/i, (z,a)=>a[0].toUpperCase()+a.slice(1)).replace(/^[A-Z][A-Za-z' ]{2,40} — (?=At the beginning of )/,'');   /* v5.65: an ability word in front (The Minstrel's Ballad) */ /* v5.47: Deep Space 9's "When … enters and at the beginning of your upkeep, …" */   // v4.135 Case: "Solved — At the beginning of your upkeep, …"
       const m=l.match(re); if(!m || /time counter|lore counter|return this card from your graveyard/i.test(l)) continue;
       { const g1=m[1].match(/^if you gained life this turn, (.+)$/i), g2=m[1].match(/^(.+?) if you've gained (\d+) or more life this turn\.?$/i), g3=m[1].match(/^if you(?:'ve)? gained (\d+) or more life this turn, (.+)$/i);   // g3 v4.79: Sorin of House Markov
         if(g1 || g2 || g3){ const ok = g1 ? gainedThisTurn()>0 : gainedThisTurn()>=+(g2||g3)[g2?2:1]; if(!ok){ continue; } G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:(g1?g1[1]:g2?g2[1]+'.':g3[2]).replace(/^([a-z])/, x=>x.toUpperCase()), img:d.img||''}})); out.push(nm); continue; } }
       { const sq=m[1].match(/^if you sacrificed a permanent this turn, (.+)$/i); if(sq){ if(G.me.sacT!==G.turn.n) continue; G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:sq[1].replace(/^([a-z])/, x=>x.toUpperCase()), img:d.img||''}})); out.push(nm); continue; } }
       { const oz=m[1].match(new RegExp('^if (?:'+escRe(faceName(c,0))+'|'+escRe(nm)+'|this artifact|it) has counters on it, (.+)$','i')); if(oz){ if(!(c.c>0)) continue; const tr2=mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:oz[1].replace(/^([a-z])/, x=>x.toUpperCase()), img:d.img||''}}); G.me.st.push(tr2); out.push(nm); if(needsTarget(oz[1]) && !G.mode){ G.mode={type:'arrow', from:tr2.id}; setTimeout(()=>toast(`${nm}: click its target (Esc for none).`), 0); } continue; } }   // v4.104 The Ozolith
       { const cy=m[1].match(/^if you control an? (creature|artifact|enchantment|planeswalker|land), (.+)$/i); if(cy){ if(!G.me.bf.some(x=>!x.fd && matchesDesc(x, cy[1]))) continue; G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:cy[2].replace(/^([a-z])/, x=>x.toUpperCase()), img:d.img||''}})); out.push(nm); continue; } }
+      { const cn=m[1].match(/^if (you control \w+ or more [^,]+), /i), v=cn ? condTrue(cn[1], c) : null; if(v===false) continue; if(v===true){ const t3=mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:l, img:d.img||''}}); G.me.st.push(t3); out.push(nm); if(needsTarget(m[1]) && !G.mode){ G.mode={type:'arrow', from:t3.id}; setTimeout(()=>toast(`${nm}: click its target (Esc for none).`), 0); } continue; } }   /* v5.65: The Wandering Minstrel (judged again as it resolves) */
       if(/^if\b/i.test(m[1]) || /, if /i.test(l.slice(0, l.indexOf(m[1])+3))){ rem.push(nm); continue; }
       const tr=mk(null,{tok:true, ts:Date.now(), ab:{id:c.id, ph:kind}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:l, img:d.img||''}}); G.me.st.push(tr); out.push(nm);
       if(needsTarget(m[1]) && !G.mode){ G.mode={type:'arrow', from:tr.id}; setTimeout(()=>toast(`${nm}: click its target (a graveyard pile for a card in a graveyard; Esc for none).`), 0); } } }
@@ -3471,7 +3476,7 @@ function grantedKw(c, pid){ if(c.fd || !pid) return []; if(c.ntkw && G.turn && G
 const printedKw = c => { const out=[]; for(const l of (frontText(c)||'').split('\n')){ const ws=l.trim().toLowerCase().split(/,\s*/); if(ws.length && ws.every(w=>KW.includes(w) || /^annihilator \d+$/.test(w) || /^protection from spells that are one or more colors$/.test(w))) out.push(...ws.filter(w=>KW.includes(w))); } return out; };   /* v5.29: Emrakul's "Flying, protection from spells that are one or more colors, annihilator 6" line */
 const hasKw = (c, pid, k) => printedKw(c).includes(k) || (c.kw||[]).includes(k) || grantedKw(c, pid).some(o=>o.k===k);
 const giftsLine = (c, pid) => { const parts=[]; const ac=!c.fd && !isLand(c) && allColorsBy(pid); if(ac) parts.push(`All colors (${ac})`); const g=grantedKw(c, pid); if(g.length){ const by={}; for(const o of g) (by[o.src]=by[o.src]||[]).push(o.k); parts.push(Object.entries(by).map(([s,ks])=>`Has ${ks.join(', ')} (${s})`).join('\n')); } return parts.join('\n'); };
-const NOTCT=new Set('artifact creature enchantment land planeswalker instant sorcery battle legendary snow basic token tribal kindred equipment aura vehicle saga class food treasure clue blood forest island swamp mountain plains gate desert cave lesson trap adventure world spell ability planet'.split(' '));   // v4.11: words that are not creature types (changeling)
+const NOTCT=new Set('artifact creature enchantment land planeswalker instant sorcery battle legendary snow basic token tribal kindred equipment aura vehicle saga class food treasure clue blood forest island swamp mountain plains gate desert cave lesson trap adventure world spell ability planet town sphere locus lander'.split(' '));   // v4.11: words that are not creature types (changeling)
 function matchesDesc(c, desc){ if(!desc) return true; desc=String(desc).replace(/\b(non-?\w+),\s*(?=non-?\w+)/gi, '$1 '); const tl=faceTypeOf(c,0), cols=cardColors(c);
   const one = w => { w=w.toLowerCase(); let m; if((m=w.match(/^non-?(.+)$/))) return !one(m[1]); if(w==='basic') return /\bBasic\b/.test(tl); if(w==='historic') return /\b(Artifact|Legendary|Saga)\b/.test(tl); if(w==='tapped') return !!c.tap; if(w==='untapped') return !c.tap; if(w==='attacking') return !!c.atk;
     if(COLW[w]) return cols.includes(COLW[w]); if(w==='colorless') return !cols.length; if(w==='colored') return cols.length>0 && !isLand(c); if(w==='permanent') return !/\b(Instant|Sorcery)\b/.test(tl); if(w==='card') return true; if(new RegExp('\\b'+w.replace(/s$/,'')+'s?\\b','i').test(tl)) return true; return !NOTCT.has(w.replace(/s$/,'')) && /\b(?:Creature|Kindred|Tribal)\b/.test(tl) && /(?:^|\n)Changeling\b/i.test(frontText(c)||''); };
@@ -3504,6 +3509,8 @@ function othersDie(c){ const cr=!c.fd && isCreature(c) || !!c.fd, art=!c.fd && /
     if(m[1] && c.tok) continue; if(!((/creature/i.test(m[2]) && cr) || (/artifact/i.test(m[2]) && art))) continue; out.push(trigPush(x, m[3])); }
   if(out.length) log(`${cname(c)} went to the graveyard: ${out.join(', ')} trigger${out.length>1?'s go':' goes'} on the stack.`); }
 function creatureDied(name, dead, did){ const wid=did || (dead && dead.id); for(const e of (G.me.dieW||[]).filter(e=>e.id===wid && e.n===G.turn.n)){ G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:null, tr:true}, cu:{n:`${e.src}: delayed trigger`, t:'Triggered ability', o:e.txt, img:''}})); log(`${e.src}: ${name} died this turn, so its delayed trigger goes on the stack.`); } G.me.dieW=(G.me.dieW||[]).filter(e=>e.id!==wid && e.n===G.turn.n);
+  for(const e of (G.me.emb||[])){ const q=String(e.o).match(/^Whenever a creature dies, (.+)$/i); if(q){ trigPush(embSrc(e), q[1]); log(`${e.src} emblem: ${name} died, so its trigger goes on the stack.`); } }   /* v5.65: Sephiroth's Super Nova */
+  if(!dead) for(const x of G.me.bf){ if(x.fd || (!x.k && !x.cu)) continue; const q=(frontText(x)||'').match(/(?:^|\n)Whenever a creature an opponent controls dies, (you gain \d+ life\.?)(?=\n|$)/i); if(q){ const sn=trigPush(x, q[1]); log(`${sn}: ${name} died, so its trigger goes on the stack.`); } }   /* v5.65: The Meathook Massacre (no `dead`: the other player's page said so) */
   if(!G.died || G.died.n!==G.turn.n) G.died={n:G.turn.n, k:0}; G.died.k++; if(dead && G.me.bf.length) catsDied(dead); for(const e of (G.me.dieT||[]).filter(e=>e.n===G.turn.n)){ G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:null, tr:true}, cu:{n:`${e.src}: delayed trigger`, t:'Triggered ability', o:e.txt, img:''}})); log(`${e.src}: ${name} died, so its delayed trigger goes on the stack.`); } for(const x of G.me.bf){ if(x.fd || (!x.k && !x.cu)) continue; const m=(frontText(x)||'').match(/(?:^|\n)Whenever (?:a|another) creature dies, ([^\n]+)/i); if(!m) continue; const d=cdata(x), nm=d.n.split(',')[0];
     G.me.st.push(mk(null,{tok:true, ts:Date.now(), ab:{id:x.id, tr:true}, cu:{n:`${nm}: trigger`, t:'Triggered ability', o:m[1].replace(/^p/,'P'), img:d.img||''}})); log(`${nm}: ${name} died, so its trigger goes on the stack.`); } }
 /* "Whenever one or more +1/+1 counters are put on <this creature>, …" (Basking Broodscale): a watcher compares each creature's counters with the last look */
@@ -4095,6 +4102,17 @@ async function simpleEffects(c, text, srcId){
       if((q=sen.match(/^choose up to (two|three|four) creatures, then destroy the rest\.?$/i))){ const k=NUMW2[q[1].toLowerCase()], all=[...m.bf, ...((G.opp&&G.opp.bf)||[])].filter(x=>!x.fd && isCreature(x)); waited=true; if(!all.length){ log(`${by}: there are no creatures.`); continue; }
         let keep=[]; for(;;){ keep=await pickManyP(`${by}: choose up to ${q[1]} creatures to keep; the rest are destroyed`, all, 'Keep these, destroy the rest') || []; if(keep.length<=k) break; toast(`Choose at most ${q[1]} creatures.`); }
         const ids=all.filter(x=>!keep.includes(x.id)).map(x=>x.id); log(`${by}: ${m.name} keeps ${all.filter(x=>keep.includes(x.id)).map(cname).join(' and ')||'no creature'}.`); if(ids.length) hit=hitTargets(ids, by, 'destroy'); changed(); continue; }
+    }
+    // ---- v5.65: the weekly new cards of 2026-12-28 (Graveyard Trespasser, Sephiroth, The Meathook Massacre, The Wandering Minstrel, Winternight Stories)
+    { let q;
+      if(G.gyEx && G.gyEx.s===c.id && (q=sen.match(/^(if a|for each) creature card (?:was )?exiled this way, (.+)$/i))){ const k=G.gyEx.cre, all=/^for/i.test(q[1]); if(!k){ log(`${by}: no creature card was exiled, so that doesn't happen.`); continue; }
+        sen=q[2][0].toUpperCase()+q[2].slice(1); if(all && k>1) sen=sen.replace(/\b(loses?|gain) (\d+) life/gi, (z,a,b)=>`${a} ${+b*k} life`); }   /* Graveyard Trespasser */
+      if(/^you may sacrifice any number of other creatures\.?$/i.test(sen)){ const cs=m.bf.filter(x=>isCreature(x) && x.id!==srcId); waited=true; const ids=cs.length ? await pickManyP(`${by}: sacrifice any number of other creatures (None for none)`, cs, 'Sacrifice them') || [] : [], gone=[];
+        for(const i of ids){ const f=find(i); if(f && f.z==='bf'){ gone.push(cname(f.c)); move(i,'gy',{silent:true}); } } G.lastN=gone.length; didIt=gone.length>0; if(gone.length) m.sacT=G.turn.n; log(`${by}: ${m.name} sacrifices ${gone.join(', ')||'nothing'}.`); changed(); continue; }   /* Sephiroth, One-Winged Angel */
+      if((q=sen.match(/^each creature gets ([+\-−])X\/([+\-−])X until end of turn\.?$/i))){ const x=c.ab && c.ab.x!=null ? +c.ab.x : c.x!=null ? +c.x : 0; if(!(x>0)){ log(`${by}: X is 0, so nothing changes.`); continue; } sen=`All creatures get ${q[1]}${x}/${q[2]}${x} until end of turn.`; }   /* The Meathook Massacre */
+      if((q=sen.match(/^[Cc]reate an? (\d+)\/(\d+) ([A-Z][a-z]+(?: [A-Z][a-z]+)*) creature token that(?:'|’)s all colors\.?$/))){ made=makeCreatureTokens(1, q[1], q[2], `white blue black red and green ${q[3]}`, {src:srcC}, by); changed(); continue; }   /* The Wandering Minstrel */
+      if((q=sen.match(/^(?:then )?discard (two|three) cards unless you discard an? ([a-z ]+?) card\.?$/i))){ const n=NUMW2[q[1].toLowerCase()], w=q[2].toLowerCase(), aw=`${/^[aeiou]/.test(w)?'an':'a'} ${w} card`; if(!m.hand.length){ log(`${by}: ${m.name} has no cards to discard.`); continue; }
+        waited=true; await new Promise(res=>discardPicker(n, res, `${by}: discard ${aw}, or ${q[1].toLowerCase()} cards`, {ok:x=>!x.fd && matchesDesc(x, w)})); continue; }   /* Winternight Stories */
     }
     // ---- v5.57: the weekly new cards of 2026-12-21 (Generous Plunderer, Lantern of Insight, Madcap Experiment, Pyxis of Pandemonium, Q, Temporal Anomaly, Void Mirror)
     { let q;
@@ -5460,7 +5478,7 @@ async function simpleEffects(c, text, srcId){
       if(!t){ log(`${by}: no creature was chosen.`); continue; } if(find(t)){ find(t).c.c=(find(t).c.c||0)+k; log(`${by}: ${k} +1/+1 counter${k===1?'':'s'} on ${cname(find(t).c)}.`); changed(); } else log(`${by}: put ${k} +1/+1 counters on ${G.opp?G.opp.name:'the opponent'}'s ${cname(findAny(t).c)} (they add them).`); continue; }
     if((r=sen.match(/^your opponents can't cast (noncreature )?spells this turn\.?$/i))){ if(G.opp) send({t:'lock', nc:!!r[1], by}); log(`${by}: ${G.opp?G.opp.name:'the opponent'} can't cast ${r[1]?'noncreature ':''}spells this turn.`); continue; }
     if(LIVINGEND.test(sen)){ livingEnd(by); if(G.opp) send({t:'livingend', by, who:m.name}); continue; }
-    if((r=sen.match(/^create (a|an|one|two|three|four|\d+) (tapped )?(Food|Treasure|Clue|Blood|Powerstone|Heartwood) tokens?\.?$/i))){ const mk2=makeTokens(r[3][0].toUpperCase()+r[3].slice(1).toLowerCase(), NUMW2[r[1].toLowerCase()]||+r[1]||1, by, srcCard(srcId)||srcCard(c.id)); if(r[2]){ for(const x of mk2) x.tap=true; changed(); } continue; }
+    if((r=sen.match(/^create (a|an|one|two|three|four|\d+) (tapped )?(Food|Treasure|Clue|Blood|Powerstone|Heartwood|Lander) tokens?\.?$/i))){ const mk2=makeTokens(r[3][0].toUpperCase()+r[3].slice(1).toLowerCase(), NUMW2[r[1].toLowerCase()]||+r[1]||1, by, srcCard(srcId)||srcCard(c.id)); if(r[2]){ for(const x of mk2) x.tap=true; changed(); } continue; }
     if(/^up to one target player puts all the cards from their graveyard on the bottom of their library in a random order\.?$/i.test(sen)){ const p=tg.find(x=>x==='p1'||x==='p2'); if(!p){ log(`${by}: no player was chosen.`); continue; } if(p===G.myId) gyBottom(by); else send({t:'gybottom', by, who:m.name}); continue; }
     if(/^choose up to one target creature spell or planeswalker spell\.?$/i.test(sen)) continue;
     if(/^its owner puts it on the top or bottom of their library\.?$/i.test(sen)){ const t=tg.find(x=>{ const a=findAny(x); return a && a.z==='st'; }); if(!t){ log(`${by}: no spell was chosen.`); continue; } if(find(t)){ waited=true; await topBottom(t, by); } else send({t:'topbottom', id:t, by, who:m.name}); continue; }
@@ -5477,10 +5495,10 @@ async function simpleEffects(c, text, srcId){
       if(!cs.length){ log(`${by}: ${m.name} has nothing else to sacrifice.`); continue; }
       waited=true; const pk=await pickP(`${by}: sacrifice another ${r[1].toLowerCase()}?`, cs, "Don't sacrifice");
       if(pk && find(pk.id) && find(pk.id).z==='bf'){ if(isCreature(pk)) sacPow=powerOf(pk); const pn=cname(pk); move(pk.id,'gy',{silent:true}); didIt=true; log(`${by}: ${m.name} sacrifices ${pn}.`); } else log(`${by}: ${m.name} doesn't sacrifice anything.`); continue; }
-    if(/^you may sacrifice another creature\.?$/i.test(sen)){ const cs=m.bf.filter(x=>isCreature(x) && !x.fd && x.id!==srcId); sacPow=null;
+    if(/^you may sacrifice another creature\.?$/i.test(sen)){ const cs=m.bf.filter(x=>isCreature(x) && !x.fd && x.id!==srcId), sd=!/where X is that creature(?:'|’)s power/i.test(text||''); sacPow=null; if(sd) didIt=false;   /* v5.65: "If you do, draw a card" also after a creature with power 0 (Sephiroth) */
       if(!cs.length){ log(`${by}: ${m.name} has no other creature to sacrifice.`); continue; }
       waited=true; const pk=await pickP(`${by}: sacrifice another creature?`, cs, "Don't sacrifice");
-      if(pk && find(pk.id) && find(pk.id).z==='bf'){ sacPow=powerOf(pk); const pn=cname(pk); move(pk.id,'gy',{silent:true}); log(`${by}: ${m.name} sacrifices ${pn} (power ${sacPow}).`); } else log(`${by}: ${m.name} doesn't sacrifice a creature.`); continue; }
+      if(pk && find(pk.id) && find(pk.id).z==='bf'){ sacPow=powerOf(pk); const pn=cname(pk); move(pk.id,'gy',{silent:true}); m.sacT=G.turn.n; if(sd) didIt=true; log(`${by}: ${m.name} sacrifices ${pn} (power ${sacPow}).`); } else log(`${by}: ${m.name} doesn't sacrifice a creature.`); continue; }
     if((r=sen.match(/^if you do, (.+?), where X is that creature's power\.?$/i))){ if(sacPow==null) continue; const k=Math.max(0, sacPow), e=r[1];
       if(/gain X life/i.test(e) && gainOK(k, by)){ m.life+=k; log(`${by}: ${m.name} gains ${k} life (now ${m.life}).`); } if(/draw X cards/i.test(e) && k) draw(k); changed(); continue; }
     if((r=sen.match(new RegExp('^'+self+' gets \\+(X|\\d+)\\/\\+(X|\\d+) until end of turn(?:, where X is (.+?))?(?:, then you may have '+self+' fight (?:that|the chosen|target) creature[^.]*)?\\.?$','i'))) && srcC){
@@ -6123,7 +6141,9 @@ function gyTargetMenu(cardId, owner, x, y){
   const srcs=myStackSources(); if(!srcs.length) return false;
   menu(x, y, srcs.map(sc=>[`Target this card with ${cdata(sc).n.replace(/: (ability|chapter [IVX]+)$/,'')}`, ()=>{ addGyTarget(sc.id, cardId, owner); modalRefresh&&modalRefresh(); }])); return true;
 }
-const exilesGyTarget = txt => /\bexile (?:up to (?:one|two|three|four|\w+) )?(?:another )?target [^.]*?cards? from (?:a|any|an opponent(?:'|’)s|your|target player(?:'|’)s|their) graveyards?/i.test(txt||'');
+const exilesGyTarget = txt => /\bexile (?:up to (?:one|two|three|four|\w+) )?(?:another )?target [^.]*?cards? from (?:a|any|an opponent(?:'|’)s|your|target player(?:'|’)s|their) graveyards?|\bexile up to (?:two|three|four) target cards from graveyards\b/i.test(txt||'');   /* v5.65: Graveyard Glutton */
+/* v5.65: "up to two target cards from graveyards": how many a stack card may still take, so the arrow comes back after each one */
+const gyMore = id => { const f=find(id), r=f && f.z==='st' && String(cdata(f.c).o||'').match(/\bexile up to (two|three|four) target cards from graveyards\b/i); return r ? NUMW2[r[1].toLowerCase()]-(G.me.gtg||[]).filter(e=>e.s===id).length : 0; };
 /* Blink and flicker. blinkOf(text) finds "exile [up to one] [another] target X, then return it to the battlefield" (now: Ephemerate,
    Restoration Angel) or "exile ... target X. Return that card ... at the beginning of the next end step" (Flickerwisp, Phelia, Otherworldly Journey).
    A stack object remembers its targets in c.bt [{id, ent, n}]; c.ent changes whenever a permanent enters, so a target that left and came back is a new object.
@@ -6297,11 +6317,13 @@ function gyResolve(c){
         else send({t:'gytuck', id:e.c, pos:dest, by:e.sn, who:m.name}); }
       changed(); return; } }
   if(!exilesGyTarget(cdata(c).o)){ log(`${cdata(c).n} resolves with its target in a graveyard (${es.map(e=>e.n).join(', ')}); move it by hand if needed.`); return; }
+  G.gyEx={s:c.id, cre:0};   /* v5.65: "creature card exiled this way" (Graveyard Trespasser), judged before the card moves */
   const cling=/If it was a creature card, you gain (\d+) life\. Otherwise, you draw a card/i.exec(cdata(c).o||'');
   for(const e of es){ const a=findAny(e.c), cre=a && /\bCreature\b/.test(faceTypeOf(a.c,0)); let done=false;
     if(e.o===G.myId){ const f=find(e.c); if(f && f.z==='gy'){ move(e.c,'ex',{silent:true}); log(`${e.sn} exiles ${e.n} from ${m.name}'s graveyard.`); done=true; } else log(`${e.n} is no longer in the graveyard; ${e.sn} does not exile it.`); }
     else if(a && a.z==='gy'){ send({t:'gyexile', id:e.c, by:e.sn, who:m.name, keep:(c.ab && c.ab.id && find(c.ab.id) && /exiled with this creature/i.test(frontText(find(c.ab.id).c)||'')) ? 1 : 0}); done=true; }
     if(done && c.ab && c.ab.id){ const s0=find(c.ab.id); if(s0 && /exiled with this creature/i.test(frontText(s0.c)||'')) (s0.c.exw=s0.c.exw||[]).push({id:e.c, o:e.o, n:e.n, cr:!!cre}); }
+    if(done && cre) G.gyEx.cre++;
     if(done) G.gyLast={s:c.id, mv:a ? manaValue(a.c) : 0, n:e.n, id:e.c, cre:!!cre, perm:!!(a && /\b(Artifact|Creature|Enchantment|Land|Planeswalker|Battle)\b/.test(faceTypeOf(a.c,0)))};
     if(cling && done){ if(cre){ if(gainOK(+cling[1], e.sn)){ m.life+=+cling[1]; log(`${e.sn}: it was a creature card, so ${m.name} gains ${cling[1]} life (now ${m.life}).`); } } else { log(`${e.sn}: it wasn't a creature card, so ${m.name} draws a card.`); draw(1); } }
   }
@@ -6988,6 +7010,7 @@ function countPhrase(ph, pid, self){
   if(/^basic land types? among lands you control$/.test(ph)) return domainCount(pid);
   if(/^card types among cards in all graveyards/.test(ph)) return gyTypes([...me.gy, ...op.gy]).length;
   if(/^card types among cards in your graveyard/.test(ph)) return gyTypes(me.gy).length;
+  if((m=ph.match(/^(?:([a-z ]+?) )?cards? you own in exile and in your graveyard/))){ const w=m[1] ? m[1].split(/ (?:and|or|and\/or) /).map(x=>x.replace(/s$/,'').trim()) : null; return me.gy.filter(c=>!w || hasTypes(c, w)).length + me.ex.filter(c=>!w || (!c.fd && hasTypes(c, w))).length; }   /* v5.65: Huskburster Swarm */
   if(/^cards? you own in exile/.test(ph)) return me.ex.length;
   if(/^cards? in your hand/.test(ph)) return me.hand;
   if(/^creatures that died this turn/.test(ph)) return (G.died && G.died.n===G.turn.n) ? G.died.k : 0;
@@ -7105,7 +7128,18 @@ function transform(c){
     if(L && !isNaN(+L)){ const add=/additional loyalty counter on (?:him|her|it|them) for each instant and sorcery spell you(?:'|’)ve cast this turn/i.test(d.o||'') ? ((G.me.cast&&G.me.cast.is)||0) : 0;
       c.c=+L+add; extra=` It enters with ${c.c} loyalty${add ? ` (${L} + ${add} instant${add>1?'s':''} and sorceries cast this turn)` : ''}.`; } }
   log(`${G.me.name} transforms ${cname(c)}.${extra}`);
+  if(c.flip && G.me.bf.includes(c)){ const em=(frontText(c)||'').match(/(?:^|\n)(?:[A-Z][A-Za-z' ]{2,30} — )?As [^\n]+? transforms into [^\n]+?, you get an emblem with ["“](.+?)["”]/i); if(em){ const src=faceName(c,1); G.me.emb=[...(G.me.emb||[]), {src, o:em[1]}]; log(`${G.me.name} gets an emblem from ${src}: "${em[1]}"`); } }   /* v5.65: Sephiroth, One-Winged Angel */
 }
+/* v5.65 day and night (daybound / nightbound, Graveyard Trespasser). Each player publishes dayn = {v:'day'|'night', s}: the higher s is the newest, so both
+   pages agree without a message of its own and a reload keeps it. The page whose turn begins judges the turn before it (dayTurn); every changed() turns
+   my daybound permanents (and Practice's) to the right face (dayWatch). A release valve: the turn menu's Make it day / night, and F on such a card. */
+const dayBound = c => !!c && !c.fd && (c.k || c.cu) && !!cdata(c).back && /(?:^|\n)(?:Day|Night)bound\b/.test(cdata(c).o||'');
+function dayNow(){ const a=G.me && G.me.dayn, b=G.opp && G.opp.dayn; return !a ? (b ? b.v : null) : !b ? a.v : (b.s>a.s ? b.v : a.v); }
+function setDay(v, why){ const s=Math.max((G.me.dayn&&G.me.dayn.s)||0, (G.opp&&G.opp.dayn&&G.opp.dayn.s)||0)+1; G.me.dayn={v, s}; const t=`It becomes ${v}${why?` (${why})`:''}.`; addLog(t,'s'); send({t:'log', text:t}); }
+function dayTurn(who, n){ const v=dayNow(); if(!v) return; if(v==='day' && !(n>0)) setDay('night', `${who} cast no spells on their own turn`); else if(v==='night' && n>=2) setDay('day', `${who} cast ${n} spells on their own turn`); }
+function dayWatch(){ if(!G.turn || !G.turn.n || DSW) return false; const xs=[...G.me.bf, ...(dummy() ? G.opp.bf : [])].filter(dayBound); if(!xs.length) return false; let ch=false; if(!dayNow()){ setDay('day'); ch=true; }
+  const nt=dayNow()==='night'; for(const c of xs) if(!!c.flip!==nt){ const was=faceName(c, c.flip?1:0); c.flip=nt; ch=true; const t=`${was} transforms into ${faceName(c, nt?1:0)} (${nt?'night':'day'}).`; addLog(t,'s'); send({t:'log', text:t}); } return ch; }
+function handFlip(c){ if(dayBound(c)) setDay(dayNow()==='night' ? 'day' : 'night', `set by ${G.me.name}`); else transform(c); }
 const ctrLine = c => { const n=ctrLabel(c); return (c.c ? `${n ? n[0].toUpperCase()+n.slice(1)+' counters' : 'Counters'}: ${n==='lore' ? roman(c.c) : c.c}` : '') + (c.kw&&c.kw.length ? `${c.c?'\n':''}Keyword counters: ${c.kw.join(', ')}` : ''); };
 const canAnimate = c => isLand(c) && !isCreature(c) && /becomes? an? [^.]*creature/i.test(cdata(c).o||'');
 function animateLand(id){ const f=find(id); if(!f||f.z!=='bf') return; const c=f.c; c.anim=!c.anim; c.row=c.anim?'f':null; if(!c.anim) c.atk=false; log(c.anim ? `${G.me.name}'s ${cname(c)} becomes a creature until end of turn.` : `${G.me.name}'s ${cname(c)} is a land again.`); changed(); }
@@ -7192,6 +7226,9 @@ async function wardAsk(msg){ const id=msg.id, by=String(msg.by||'Ward').slice(0,
   if((r=cost.match(/^sacrifices (a|an|one|two|three|four|five|\d+) (.+)$/i))){ const n=NUMW2[r[1].toLowerCase()]||+r[1]||1, d=r[2].toLowerCase().replace(/ies$/,'y').replace(/s$/,''), have=m.bf.filter(x=>!x.fd && matchesDesc(x, d)).length;
     if(have<n){ log(`${m.name} can't sacrifice ${n} ${r[2]} (has ${have}), so ${who}'s ${by} counters ${nm}.`); no(); return; }
     if(await yesNo(ttl, `${by} counters your ${pn} unless you sacrifice ${r[1]} ${r[2]}. You have ${have}.`, 'Sacrifice them', "Don't")){ await edictPick({desc:d, n, by, who}); log(`${m.name} paid the ward cost, so ${nm} isn't countered.`); changed(); } else no(); return; }
+  if((r=cost.match(/^discards (a|an|one|two|three|\d+) cards?$/i))){ const n=NUMW2[r[1].toLowerCase()]||+r[1]||1, w=n===1 ? 'a card' : `${n} cards`;   /* v5.65: Graveyard Trespasser */
+    if(m.hand.length<n){ log(`${m.name} can't discard ${w}, so ${who}'s ${by} counters ${nm}.`); no(); return; }
+    if(await yesNo(ttl, `${by} counters your ${pn} unless you discard ${w}. You have ${m.hand.length} in hand.`, `Discard ${w}`, "Don't")){ await new Promise(res=>discardPicker(n, res, `${ttl}: discard ${w}`)); log(`${m.name} paid the ward cost, so ${nm} isn't countered.`); changed(); } else no(); return; }
   if(await yesNo(ttl, `${by} counters your ${pn} unless you ${wardBase(cost)}. Pay it by hand first, then click Paid.`, 'Paid', "Don't pay")){ log(`${m.name} pays the ward cost (${cost}) for ${nm}.`); changed(); } else no(); }
 function selfTgtWatch(){ const m=G.me, st=new Set(m.st.filter(x=>!x.pact).map(x=>x.id)); G.stSeen=G.stSeen||new Set(); let ch=false;   /* v5.31: abilities and triggers too (ward); Bonecrusher stays spells only */
   for(const k of [...G.stSeen]) if(!st.has(k.split('>')[0])) G.stSeen.delete(k);
@@ -7397,11 +7434,13 @@ function turnMenu(){ const b=$('#turnlbl'), r=b.getBoundingClientRect(), t=G.tur
   const ctl = !G.opp ? null : (m.ctl||m.ctlNext) ? ['Take back control of my turn', ()=>giveControl()] : [t.n&&t.active===G.myId&&!t.passed ? 'Give opponent control of this turn' : 'Give opponent control of my next turn', ()=>giveControl()];
   const al=[...PRI.aok], pri = priTable() ? [{html:stopsHTML(), cls:'stops', wire:stopsWire}, '-', [`Always OK: ${al.length ? al.join(', ') : 'nothing yet'}`, ()=>{ if(al.length){ PRI.aok.clear(); toast('Always OK list cleared.'); save(); render(); } else toast('Right-click a spell or trigger of theirs on the stack to always OK it.'); }, al.length ? 'click to clear' : 'right-click a stack item'], ...((PRI.tord||[]).length ? [[`Trigger orders: ${PRI.tord.map(o=>o.n.slice().reverse().join(' first, then ')).join('; ')}`, ()=>{ PRI.tord=[]; toast('Remembered trigger orders forgotten.'); save(); render(); }, 'click to forget']] : []), '-'] : [];   /* v5.02: remembered orders, resolving order (top first) */
   menu(r.left, r.bottom+4, [ ...pri, ...pauseItems(), '-', ctl,
+    ...(dayNow() ? [[`Make it ${dayNow()==='night' ? 'day' : 'night'}`, ()=>{ setDay(dayNow()==='night' ? 'day' : 'night', `set by ${m.name}`); changed(); }, 'fix day and night']] : []),
     ['Take the turn', ()=>{ setTurn({active:G.myId, phase:2, n:Math.max(1,G.turn.n)}); }, 'fix a mix-up'] ]);
   b.classList.add('open'); const el=$('#ctx'), off=()=>{ if(el.hidden){ b.classList.remove('open'); clearInterval(iv); } }, iv=setInterval(off, 150); }
 /* v4.36 Choke: "Islands don't untap during their controllers' untap steps" on either battlefield */
 function chokeBy(){ for(const x of [...G.me.bf, ...((G.opp&&G.opp.bf)||[])]){ if(x.fd || (!x.k && !x.cu)) continue; if(/Islands don(?:'|’)t untap during their controllers(?:'|’)? untap steps/i.test(frontText(x)||'')) return cdata(x).n; } return null; }
 function startMyTurn(){
+  { const m=G.me, own=m.myT===G.turn.n-1 || (!vsReal() && !(G.opp && G.opp.turns)), p=own ? m : G.opp; m.myT=G.turn.n; if(p) dayTurn(p.name||'Opponent', (p.cast && p.cast.n)||0); dayWatch(); }   /* v5.65: day and night, judged from the turn that just ended */
   dummyRefresh(); const m=G.me; if(m.tmpRed && m.tmpRed.length){ delete m.tmpRed; } const choke=chokeBy(), chFx=choke ? landEffects() : null, chIsl=c=>{ if(!isLand(c) || c.fd) return false; const lt=landTypes(c, G.myId, chFx); return lt && lt.main ? [...lt.main, ...lt.plus].includes('Island') : (/\bIsland\b/.test(faceType(c)) || !!(lt && lt.plus.includes('Island'))); }, choked=[];
   m.bf.forEach(c=>{ if(choke && c.tap && chIsl(c)){ choked.push(cname(c)); c.atk=false; delete c.sick; return; } c.atk=false; delete c.sick; delete c.lft; if(c.exert){ c.exert=false; if(c.tap){ const t=`${cname(c)} was exerted and stays tapped.`; addLog(t,'s'); send({t:'log', text:t}); } } else if(c.tap && c.stun>0){ c.stun--; const t=`A stun counter comes off ${cname(c)} instead of it untapping (${c.stun} left).`; addLog(t,'s'); send({t:'log', text:t}); } else if(c.tap && c.frz){ delete c.frz; const t=`${cname(c)} doesn't untap during this untap step.`; addLog(t,'s'); send({t:'log', text:t}); } else { delete c.frz; c.tap=false; } }); m.arrows=[];
   if(choked.length){ const t=`${choke}: ${choked.join(', ')} ${choked.length===1?"doesn't":"don't"} untap (Islands don't untap).`; addLog(t,'s'); send({t:'log', text:t}); }
@@ -8082,7 +8121,7 @@ function gather(){
 }
 /* v5.18: state keyed only by turn number survived into the next game of a match (G.me is kept across games), so a turn-4 entry from game 1 fired on turn 4 of game 2 (The Naked Time II's wce, seen in Practice). Cleared at each new game. */
 const gameId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);   /* v5.18: one id per game; turn-keyed entries are tagged with it */
-const PER_GAME_KEYS=['myDied','ncdT','pgRv','wce','nt','gain','lossT','palm','lp','lpx','flashT','loyInst','wya','endT',   /* v5.22: and every other player field set from the turn number (test_turnkeys.py checks this list against the source) */
+const PER_GAME_KEYS=['dayn','myT','myDied','ncdT','pgRv','wce','nt','gain','lossT','palm','lp','lpx','flashT','loyInst','wya','endT',   /* v5.22: and every other player field set from the turn number (test_turnkeys.py checks this list against the source) */
   'atkC','atkNT','desc','dn','drn','dsc','gwT','gyCre','hasteNext','howl','jaceAny','landT','leftT','lifeLock','lock','loyT','mill','mistT','mtnR','noFlyBlk','noGain','noLegT','oneMore','paraT','sacT','xcomb'];
 function resetPerGame(){ for(const m of [G.me, G.opp]){ if(!m) continue; for(const k of PER_GAME_KEYS) delete m[k]; } G.oppLost=null; G.oppSrch=null; }
 function newGame(remote){
@@ -8189,7 +8228,7 @@ async function asDummyA(fn){ if(!dummy()) return; const me=G.me, id=G.myId, d=G.
   for(const x of DUMQ.splice(0)) onMsg(x); dummySync(); dummyLoss(); changed(); }
 function dummyTurnStart(n){ const d=G.opp; G.patk=null; if(G.mode && G.mode.type==='patk') G.mode=null;
   dummyUntap(); for(const c of d.bf){ c.atk=false; delete c.sick; delete c.dmg; delete c.dtd; delete c.tp; delete c.tt; delete c.tkw; delete c.lhit; } d.arrows=[]; d.mana=noMana();
-  log(`Turn ${n}: Practice untaps.`); setTurn({active:oppId(), phase:0, n}); changed(); }
+  dayTurn(G.me.name, (G.me.cast && G.me.cast.n)||0); log(`Turn ${n}: Practice untaps.`); setTurn({active:oppId(), phase:0, n}); changed(); }
 function dummyNext(){ if(!pturn() || stackStop()) return; const t=G.turn, d=G.opp;
   if(t.phase===3 && t.cs && t.cs!=='dmg') return;
   if(t.phase===3) d.bf.forEach(c=>c.atk=false);
@@ -8739,6 +8778,7 @@ function render(){
   const t=G.turn, mine=t.active===G.myId, tl=$('#turnlbl');
   tl.querySelector('.tlt').textContent = t.n ? `Turn ${t.n} · ${mine ? (t.passed ? 'you passed the turn' : 'your turn') : (o&&o.name||'Opponent')+(t.passed ? ' passed the turn' : "'s turn")}` : 'Before the game'; tl.classList.toggle('mine', !!(mine&&t.n));
   { const tp=tl.querySelector('.tlp'), pa=m.pauseAsk&&m.pauseAsk.at, txt = pa ? `⏸ ${o&&o.name||'Opponent'}: ${PAUSE_SHORT[pa]}` : (m.pauseSelf ? '⏸ my upkeep' : ''); tp.hidden=!txt; tp.textContent=txt; }
+  { const td=tl.querySelector('.tld'), v=dayNow(); td.hidden=!v; { const h=v ? (v==='night' ? '☾<span> Night</span>' : '☀<span> Day</span>') : ''; if(td._h!==h){ td._h=h; td.innerHTML=h; td.title = v ? `It's ${v} (daybound cards)` : ''; } } td.classList.toggle('nt', v==='night'); }   /* v5.65 */
   const stg=$('#stormTag'), showStorm=!!(t.n && ((m.cares&&m.cares.storm) || (o&&o.cares&&o.cares.storm)));
   stg.hidden=!showStorm; if(showStorm){ const mine_n=(m.cast&&m.cast.n)||0, opp_n=(o&&o.cast&&o.cast.n)||0; stg.innerHTML=`<small>STORM</small><b>${mine_n+opp_n}</b>`; stg.title=`Spells cast this turn: ${mine_n} by you${o?`, ${opp_n} by ${o.name}`:''}. Click to add one of yours, right-click to take one off.`; }
   $('#phases').innerHTML = phaseChips(t);
@@ -9041,7 +9081,7 @@ function cardMenu(id, x, y){
     ['Boost until end of turn…',async()=>{ const v=await ask('Boost until end of turn', '+1/+1', 'Power/toughness change, e.g. +2/+0 or -1/-1'); const g=v&&v.replace(/−/g,'-').match(/([+-]?\d+)\s*\/\s*([+-]?\d+)/); if(g){ boost(c,parseInt(g[1],10),parseInt(g[2],10)); log(`${cname(c)} gets ${sgn(parseInt(g[1],10))}/${sgn(parseInt(g[2],10))} until end of turn.`); ch(); } }], (c.tp||c.tt)&&['Clear boost',()=>{ delete c.tp; delete c.tt; ch(); }],
     ['Set counters…',async()=>{ const n=await askN('Set counters', c.c||0); if(n!=null){ c.c=Math.max(minCounters(c),n); ch(); } }],
     ['Note…',async()=>{ const v=await ask('Note on this card', c.note||'', 'Short note, e.g. +2/+2 until end of turn'); if(v!=null){ c.note=v.slice(0,40); ch(); } }], '-',
-    d.back&&OWN([c.flip?'Turn to front face':'Transform',()=>{ transform(c); ch(); },'F']),
+    d.back&&OWN([c.flip?'Turn to front face':'Transform',()=>{ handFlip(c); ch(); },'F']),
     c.fd&&morphOf(c)&&[`Turn face up for ${morphOf(c).cost} (${morphOf(c).kind.toLowerCase()})`,()=>morphUp(id)],
     [c.fd?(c.fdk?`Turn face up (reveal the ${c.fdk.toLowerCase()})`:'Turn face up'):'Turn face down',()=>faceToggle(id), c.fd&&c.fdk?'F':''],
     ['Attach to…',()=>startMode('attach',id)], c.att&&['Detach',()=>{ c.att=null; ch(); }],
@@ -9577,6 +9617,8 @@ function tgtSpec(c, slot){ if(!c) return null; let txt = c.ab || c.ch ? ((c.cu &
   return spec; }
 /* is that a legal target? → {ok, why}; cond → {cok, cwhy} */
 /* v5.54: "You have hexproof." on a permanent a player controls (Leyline of Sanctity): the source's name, or '' */
+/* v5.65 Marwyn, the Preserver: "Lands you control have hexproof." → the card that says so on that player's side */
+function landHexBy(pid){ const x=(sideOf(pid).bf||[]).find(y=>!y.fd && (y.k||y.cu) && /(?:^|\n)Lands you control have hexproof\./i.test(frontText(y)||'')); return x ? cdata(x).n.split(',')[0] : ''; }
 function playerHexproof(pid){ const bf=pid===G.myId ? G.me.bf : ((G.opp&&G.opp.bf)||[]); const x=bf.find(y=>!y.fd && (y.k||y.cu) && /(?:^|\n)You have hexproof\./i.test(frontText(y)||'')); return x ? cdata(x).n.split(',')[0] : ''; }
 function tgtCheck(sp, target){ if(sp.distinct && G.me.arrows.some(x=>x.a===sp.src.id && x.b===target && typeof x.s==='number' && x.s<sp.slot)) return {ok:false, why:'already targets that (this target must be a different one)'};   // v4.05: Incremental Growth's "another" / "a third" target
   const isP=target==='p1' || target==='p2', a=isP ? null : findAny(target), mineT = isP ? target===G.myId : !!(a && a.mine), srcId = sp.src.ab ? sp.src.ab.id : sp.src.ch ? sp.src.ch.id : sp.src.id;
@@ -9588,6 +9630,7 @@ function tgtCheck(sp, target){ if(sp.distinct && G.me.arrows.some(x=>x.a===sp.sr
     if(a.z!=='bf') return false; if(w.includes('blocking')){ const blk=[...G.me.arrows, ...((G.opp&&G.opp.arrows)||[])].some(r=>r.blk && r.a===a.c.id); if(!blk) return false; return matchesDesc(a.c, w.filter(x=>x!=='blocking').join(' ')); } return matchesDesc(a.c, w.join(' ')); };
   if(!sp.alts.some(fits)) return {ok:false, why:`needs ${sp.phrase.replace(/^(?:up to \w+ )?/i,'').replace(/^target /i,'a ').replace(/^another target /i,'another ').replace(/^other target /i,'another ').replace(/^a any target/i,'any target')}`};
   if(isP && target!==G.myId && playerHexproof(target)) return {ok:false, why:`has hexproof (${playerHexproof(target)})`};   /* v5.54: Leyline of Sanctity */
+  if(a && a.z==='bf' && !a.mine && isLand(a.c)){ const lh=landHexBy(oppId()); if(lh) return {ok:false, why:`has hexproof (${lh})`}; }   /* v5.65: Marwyn, the Preserver */
   if(sp.ctl==='opp' && mineT) return {ok:false, why:'needs one your opponent controls'};
   if(sp.ctl==='me' && !mineT) return {ok:false, why:'needs one you control'};
   if(sp.other && a && a.c.id===srcId) return {ok:false, why:'needs another one, not itself'};
@@ -9722,7 +9765,7 @@ function adjCtr(pl, k, d){ if(pl===G.myId){ G.me.ctr[k]=Math.max(0,(G.me.ctr[k]|
 document.addEventListener('click', e=>{
   const t=e.target;
   if(t.closest('#modal')){ const card=t.closest('#zgrid .card[data-id]'); if(!card) return;
-    if(card.dataset.z==='gy' && TG){ const owner = card.dataset.o==='me' ? G.myId : oppId(), src=TG.src; closeModal(); addGyTarget(src, card.dataset.id, owner); return; }
+    if(card.dataset.z==='gy' && TG){ const owner = card.dataset.o==='me' ? G.myId : oppId(), src=TG.src; closeModal(); addGyTarget(src, card.dataset.id, owner); if(G.mode && G.mode.type==='arrow' && G.mode.from===src) G.mode=null; { const k=gyMore(src); if(k>0 && ((G.opp&&G.opp.gy)||[]).length+G.me.gy.length>(G.me.gtg||[]).filter(e=>e.s===src).length){ G.mode={type:'arrow', from:src, tq:1}; toast('Click a graveyard for another target (Esc when done).'); render(); } } return; }
     if(card.dataset.o==='me') cardMenu(card.dataset.id, e.clientX, e.clientY);
     else if(card.dataset.z==='gy') gyTargetMenu(card.dataset.id, oppId(), e.clientX, e.clientY);
     return; }
@@ -9803,7 +9846,7 @@ document.addEventListener('keydown', e=>{
     if(k==='t') toggleTap(id); else if(k==='c' && tallyTok(find(id).c)){ moreTok(find(id).c); changed(); } else if(k==='c') addCounter(id,1); else if(k==='x') addCounter(id,-1);
     else if(k==='a') attack(id,false); else if(k==='v') attack(id,true);
     else if(k==='f' && c.fd && c.fdk) faceToggle(id);
-    else if(k==='f' && cdata(c).back){ transform(c); changed(); }
+    else if(k==='f' && cdata(c).back){ handFlip(c); changed(); }
     else if(k==='r') startMode('arrow',id); else if(k==='b') startMode('block',id);
   } else if(f.z==='st' && k==='r') startMode('arrow',id);
 });

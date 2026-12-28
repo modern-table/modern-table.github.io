@@ -161,6 +161,7 @@ Sideboard
 1 Ketria Triome
 
 # Cards the other tests use (tests/, tools/priority_test.py), kept built in when the weekly decks move on
+1 Valakut, the Molten Pinnacle
 # (2026-11-23, v5.29: the refresh also dropped Counterspell, which tools/priority_test.py's stack group casts)
 1 Counterspell
 1 Amulet of Vigor
@@ -411,3 +412,15 @@ Sideboard
 
 # Requested (2026-12-26)
 4 Hidden Herbalists
+
+# Weekly new cards 2026-12-28 (tests/test_v565.py)
+1 Emergency Eject
+1 Endbringer
+1 Graveyard Trespasser // Graveyard Glutton
+1 Huskburster Swarm
+1 Kroxa, Titan of Death's Hunger
+1 Marwyn, the Preserver
+1 Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
+1 The Meathook Massacre
+1 The Wandering Minstrel
+1 Winternight Stories
