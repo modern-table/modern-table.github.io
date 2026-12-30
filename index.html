@@ -831,7 +831,7 @@ body.spl-rise .lobbybox{animation:splRise .8s .15s cubic-bezier(.2,.7,.2,1) both
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.66';
+const VERSION = 'v5.67';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -847,6 +847,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.67','Dec 30',"Creatures with defender are left out of Attack with all, and choosing one yourself asks first. The table knows the exceptions: Ghalta the Immovable, Demon Wall, Karsus Depthguard, Expedition Lookout, Surveillance Phantasm and Wall of One Thousand Cuts attack when their text lets them. Creatures under an Aura like Captured by Lagacs or Realmbreaker's Grasp are held back from attacking and blocking too."],
   ['v5.66','Dec 30',"Fixed: Ketramose, the New Dawn no longer attacks with fewer than seven cards in exile. Attack with all leaves it out, and choosing it yourself tells you how many cards are in exile and asks first. The same goes for creatures held back by a card like Ensnaring Bridge, or told they can't attack this turn."],
   ['v5.65','Dec 28',"This week's new cards play by themselves: Emergency Eject (with its Lander token), Endbringer (it untaps in your opponent's untap step too), Graveyard Trespasser, Huskburster Swarm, Marwyn (your opponent can't target your lands), both sides of Sephiroth and his emblem, The Meathook Massacre, The Wandering Minstrel and Winternight Stories. Day and night are new: once a daybound card is out, the turn label shows which it is, the table changes it by the spells cast each turn, and daybound cards turn over with it. To fix it by hand, use the turn menu."],
   ['v5.64','Dec 26',"Fixed: Chancellor of the Tangle, revealed from your opening hand, now adds its {G} in your first main phase of turn 1 when you go first (it came on turn 2). Providence, revealed the same way, now sets your life to 26 as the game begins; before, it did nothing."],
@@ -3131,7 +3132,7 @@ function scryWin(n, kind, by){ return new Promise(res=>{ const m=G.me, cards=m.l
     m.lib=[...tops, ...m.lib.filter(c=>!ids.has(c.id)), ...(sv ? [] : rest)]; G.noUndo=true;
     G.lastSurv = sv ? rest.map(c=>c.id) : []; if(sv){ m.lib.push(...rest); for(const c of rest) move(c.id,'gy',{silent:true}); }
     if(ord){ log(`${by}: ${m.name} looks at the top ${cards.length} card${cards.length>1?'s':''} of their library and puts them back in an order of their choice.`); changed(); res(); return; }
-    log(`${by}: ${m.name} ${sv?'surveils':'scries'} ${cards.length}: ${tops.length} on top${rest.length ? ', '+(sv ? `${rest.length===1?'':rest.length+' '}into the graveyard (${rest.map(cname).join(', ')})` : rest.length+' on the bottom') : ''}.`); scryTrigs(sv?'surveil':'scry'); changed(); res(); };
+    log(`${by}: ${m.name} ${sv?'surveils':'scries'} ${cards.length}: ${tops.length} on top${rest.length ? ', '+(sv ? `${rest.length===1?'':rest.length+' '}into the graveyard (${rest.map(cname).join(', ')})` : rest.length+' on the bottom') : ''}.`); m.scrT=G.turn.n; scryTrigs(sv?'surveil':'scry'); changed(); res(); };
   const el=modal(ord ? `${by}: top ${cards.length} of your library` : `${by}: ${kind} ${cards.length}`, `<span class="hint">${ord ? 'Put them back in the order you want (◀ ▶ move a card; the leftmost is drawn first).' : `Choose where each card goes${sv?'':', and the order of the ones on top'}.`}</span><div id="scryBox"></div>`, [['Done',done,'go']], {width:Math.max(440, Math.min(1100, cards.length*196+40)), noClose:true});
   paint();
   $('#scryBox', el).onclick=e=>{ const b=e.target.closest('button[data-s]'); if(!b) return; const id=b.closest('.scryt').dataset.id, i=st.findIndex(x=>x.id===id), s=b.dataset.s, x=st[i];
@@ -5064,8 +5065,9 @@ async function simpleEffects(c, text, srcId){
     if(/^each player may discard their hand and draw seven cards\.?$/i.test(sen)){ waited=true; await eachDo({op:'mdh7'}, by); if(G.opp) send({t:'each', op:'mdh7', by}); continue; }
     // "each opponent discards a card, loses 2 life, and exiles the top three cards of their library." (Malboro)
     if((r=sen.match(/^each opponent discards (a card|\w+ cards), loses (\d+) life, and exiles the top (\w+) cards of their library\.?$/i))){ if(G.opp){ const k=/^a /i.test(r[1]) ? 1 : (NUMW2[r[1].split(' ')[0].toLowerCase()]||1); send({t:'each', op:'disc', k, by}); send({t:'adj', life:-r[2]}); send({t:'each', op:'exl', k:NUMW2[r[3].toLowerCase()]||+r[3]||3, by}); log(`${by}: ${G.opp.name} discards ${r[1]}, loses ${r[2]} life and exiles the top ${r[3]} cards of their library.`); } continue; }
+    if(/^this creature can attack this turn as though it didn(?:'|’)t have defender\.?$/i.test(sen)){ if(srcC){ srcC.daT={t:G.turn.n, b:srcC.bfx||0}; log(`${by}: it can attack this turn as though it didn't have defender.`); changed(); } continue; }   /* v5.67: Wall of One Thousand Cuts */
     // reminders the table doesn't enforce
-    if(/^this creature can attack this turn as though it didn(?:'|’)t have defender\.?$|^the "legend rule" doesn(?:'|’)t apply|^all creatures able to block target creature this turn do so\.?$|^the next spell you cast this turn can(?:'|’)t be countered\.?$/i.test(sen)){ log(`${by}: ${sen.replace(/\.$/,'')} (a reminder).`); continue; }
+    if(/^the "legend rule" doesn(?:'|’)t apply|^all creatures able to block target creature this turn do so\.?$|^the next spell you cast this turn can(?:'|’)t be countered\.?$/i.test(sen)){ log(`${by}: ${sen.replace(/\.$/,'')} (a reminder).`); continue; }
     // life for each / equal to: "Each opponent loses 1 life for each Spider you control." / "You gain 1 life for each colorless creature you control." / "You gain life equal to …"
     if((r=sen.match(/^(each opponent loses|you gain) (\d+) life for each (.+?)\.?$/i)) || (r=sen.match(/^(each opponent loses|you gain) life equal to (.+?)\.?$/i))){ const per=r[3]!=null, n=xNum(per ? r[3] : r[2], srcC); if(n!=null){ const k=per ? (+r[2])*n : n;
       if(/^you gain/i.test(r[1])){ if(k>0 && gainOK(k, by)){ m.life+=k; log(`${by}: ${m.name} gains ${k} life (now ${m.life}).`); } else if(!k) log(`${by}: that's 0, so no life.`); } else if(G.opp && k>0){ send({t:'adj', life:-k}); log(`${by}: ${G.opp.name} loses ${k} life.`); } changed(); continue; } }
@@ -7311,7 +7313,28 @@ function playBack(id, zone, tapped, pd){
 /* v5.66 (the maintainer: Ketramose attacked with no cards in exile): why a creature of mine can't attack right now, as sentences with card links. canAttackNow leaves such a
    creature out (Attack with all, Select all, "No creature can attack", skipping combat); choosing it by hand asks through atkGate. Practice's side: inside asDummy. */
 const exileLock = c => { const kt=(frontText(c)||'').match(/can(?:'|’)t attack or block unless there are (\w+) or more cards in exile/i); if(!kt) return null; const need=NUMW[kt[1].toLowerCase()]||+kt[1]||7, ex=G.me.ex.length+((G.opp&&G.opp.ex)||[]).length; return ex<need ? `unless there are ${need} or more cards in exile (there ${ex===1?'is':'are'} ${ex})` : null; };
-function atkWhy(c){ const w=[]; if(c.fd) return w;
+/* v5.67: defender (printed, a keyword counter, or given: Stasis Field, Dragon Throne of Tarkir) → '' or the source's name; null = no defender, or something lets it attack
+   anyway: "Creatures you control can attack as though they didn't have defender" (Ghalta the Immovable), its own "As long as …, it can attack as though …" (judged by dfCond;
+   a condition the table can't judge lets it attack), or c.daT = this turn (Wall of One Thousand Cuts' ability). */
+const attachedTo = c => [G.me.bf, (G.opp&&G.opp.bf)||[]].flat().filter(x=>x.att===c.id && !x.fd && (x.k||x.cu));
+function dfCond(x, c){ x=x.toLowerCase().trim(); let q; const s=sideCards(c), o = s===G.me ? G.opp : G.me;
+  if((q=x.match(/^(?:this creature(?:'|’)s|its) power is (\d+) or greater$/))) return powerOf(c)>=+q[1];
+  if(/^(?:this creature|it) has a counter on it$/.test(x)) return ctrTotal(c)>0;
+  if((q=x.match(/^an opponent has (\w+) or more cards in their graveyard$/))) return ((o&&o.gy)||[]).length>=(NUMW2[q[1]]||+q[1]||99);
+  if(/^you(?:'|’)ve scried or surveilled this turn$/.test(x)) return !!s && s.scrT===G.turn.n;
+  return s===G.me ? condTrue(x, c) : null; }
+function defendWhy(c){ const g=attachedTo(c).find(x=>/(?:Equipped|Enchanted) creature [^\n"]*?\bhas (?:[^\n".]*?, )?(?:and )?defender\b/i.test(noRemind(x)));
+  if(!g && !kwOn(c,'defender')) return null; if(c.daT && c.daT.t===G.turn.n && c.daT.b===(c.bfx||0)) return null;
+  const s=sideCards(c); if(((s&&s.bf)||[]).some(x=>!x.fd && (x.k||x.cu) && /(?:^|\n)Creatures you control (?:with defender )?can attack as though they didn(?:'|’)t have defender/i.test(noRemind(x)))) return null;
+  if(attachedTo(c).some(x=>/(?:Equipped|Enchanted) creature [^\n"]*?can attack as though it didn(?:'|’)t have defender/i.test(noRemind(x)))) return null;
+  for(const l of noRemind(c).split('\n')){ const q=l.trim().match(/^(?:As long as (.+?), )?(?:it|this creature|[^,:]+?) can attack as though it didn(?:'|’)t have defender/i); if(q && (!q[1] || dfCond(q[1], c)!==false)) return null; }
+  return g ? cdata(g).n.split(',')[0] : ''; }
+/* an Aura or Equipment that says its creature can't attack / can't block (Captured by Lagacs, Realmbreaker's Grasp, Pacifism) → its name */
+const heldFrom = (c, what) => { const re = what==='attack' ? /(?:Equipped|Enchanted) (?:creature|permanent) (?:[^.\n"]*? and )?can(?:'|’)t attack(?: or block|, block, or crew Vehicles)?(?=[.,])/i : /(?:Equipped|Enchanted) (?:creature|permanent) (?:[^.\n"]*? and )?can(?:'|’)t (?:attack(?: or|,) )?block(?=[.,])/i; const x=attachedTo(c).find(x=>re.test(noRemind(x))); return x ? cdata(x).n.split(',')[0] : null; };
+function atkWhy(c){ const w=[]; if(c.fd && !attachedTo(c).length) return w;
+  { const h=heldFrom(c,'attack'); if(h) w.push(`${h}: ${cname(c)} can't attack`); } if(c.fd) return w;
+  { const d=defendWhy(c); if(d!=null) w.push(`${cname(c)} has defender${d ? ` (${d})` : ''}, so it can't attack`); }
+  if(new RegExp("(?:^|\\n)"+selfRe(c)+" can[’']t attack(?: or block)?\\.", 'i').test(noRemind(c))) w.push(`${cname(c)} can't attack`);
   for(const [bf, hn] of [[G.me.bf, G.me.hand.length], [(G.opp&&G.opp.bf)||[], (G.opp&&G.opp.handN)||0]]) for(const x of bf){ if(x.fd || (!x.k && !x.cu)) continue; if(/Creatures with power greater than the number of cards in your hand can(?:'|’)t attack/i.test(frontText(x)||'')){ const pw=powerOf(c); if(pw>hn) w.push(`${cdata(x).n}: ${cname(c)} has power ${pw}, more than the ${hn} card${hn===1?'':'s'} in its controller's hand, so it can't attack`); } }
   const kt=exileLock(c); if(kt) w.push(`${cname(c)} can't attack ${kt}`);
   if(c.noAtk && c.noAtk===G.turn.n) w.push(`${cname(c)} can't attack this turn`);
@@ -7512,7 +7535,8 @@ function blockIssues(b, a){   // b: my would-be blocker, a: the attacker; reason
       const pa=pw(a), pb=pw(b), okA = mm[2].toLowerCase()==='less' ? pa<=+mm[1] : pa>=+mm[1], hitB = mm[4].toLowerCase()==='less' ? pb<=+mm[3] : pb>=+mm[3]; if(okA && hitB) out.push(`${cdata(x).n.split(',')[0]}: ${an} (power ${pa}) can't be blocked by creatures with power ${mm[3]} or ${mm[4].toLowerCase()}`); } }
   for(const m of ao.matchAll(new RegExp(selfRe(a)+" can[’']t be blocked by (white|blue|black|red|green|artifact) creatures", 'gi'))){ const t=m[1].toLowerCase(); if(t==='artifact' ? isArtC(b) : cb.includes(COLN[t])) out.push(`${an} can't be blocked by ${t} creatures`); }
   for(const m of ao.matchAll(new RegExp(selfRe(a)+" can[’']t be blocked except by creatures with (flying|reach|defender|shadow)", 'gi'))){ if(!kwOn(b, m[1].toLowerCase())) out.push(`${an} can be blocked only by creatures with ${m[1].toLowerCase()}`); }
-  if(new RegExp("(?:^|\\n|\\.\\s)"+selfRe(b)+" can[’']t block\\.", 'i').test(bo)) out.push(`${bn} can't block`);
+  { const h=heldFrom(b,'block'); if(h) out.push(`${h}: ${bn} can't block`); }   /* v5.67 */
+  if(new RegExp("(?:^|\\n|\\.\\s)"+selfRe(b)+" can[’']t (?:attack or )?block\\.", 'i').test(bo)) out.push(`${bn} can't block`);
   if(new RegExp(selfRe(b)+" can block only creatures with flying", 'i').test(bo) && !kwOn(a,'flying')) out.push(`${bn} can block only creatures with flying`);
   return out; }
 /* rules about the whole set of blocks, checked at Finish: menace, "can't be blocked except by two or more", "can't be blocked by more than one creature" */
@@ -7876,8 +7900,7 @@ function setStops(st){ S.stops=st; store.set('mt_settings', S); PRI.endK=priAuto
 function priEndWatch(){ if(!priTable()) return; const names=priAutoM2(), k=names.join('|'); if(k===PRI.endK) return; const was=PRI.endK; PRI.endK=k; priSendStops();
   if(names.length && was!=null && !was){ const on=priOn(), t=`Stop turned on: Main 2 on ${on}'s turn. ${names.join(', ')} has an “at the beginning of your end step” trigger, so you get an OK before ${on}'s end step begins.`; addLog(t,'s'); toast(t); } else if(names.length && was==null) addLog(`Main 2 stop on ${priOn()}'s turn is on: ${names.join(', ')} has an end-step trigger.`,'s'); }
 /* the active player has something that can attack: an untapped creature that isn't summoning sick (or has haste) and can attack, or a land / Vehicle that can become one */
-const atkCan = c => { if(!canAttackNow(c) || kwOn(c, 'defender')) return false; const n=(cdata(c).n||'').split(',')[0].trim();
-  return !noRemind(c).split('\n').some(l=>{ l=l.trim(); return (l.startsWith('This creature ') || (n && l.startsWith(n+' '))) && /^[^.:]* can't attack(?: or block)?\.$/i.test(l); }); };
+const atkCan = c => canAttackNow(c);   /* v5.67: defender and "can't attack" are in atkWhy, which canAttackNow reads */
 const atkMaybe = c => !c.fd && !c.tap && !isCreature(c) && (!c.sick || hasHaste(c)) && /(?:^|\n)Crew \d|(?:^|\n)[^\n]*:[^\n]*\bbecomes? an? [^\n]*?creature\b/i.test(noRemind(c));
 const atkEligible = () => G.me.bf.some(c=>atkCan(c) || atkMaybe(c));
 const combatTrigsOut = () => G.me.bf.some(c=>!c.fd && (frontText(c)||'').split('\n').some(l=>PHASE_RE.combat.test(l.trim())));
@@ -8131,7 +8154,7 @@ function gather(){
 /* v5.18: state keyed only by turn number survived into the next game of a match (G.me is kept across games), so a turn-4 entry from game 1 fired on turn 4 of game 2 (The Naked Time II's wce, seen in Practice). Cleared at each new game. */
 const gameId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);   /* v5.18: one id per game; turn-keyed entries are tagged with it */
 const PER_GAME_KEYS=['dayn','myT','myDied','ncdT','pgRv','wce','nt','gain','lossT','palm','lp','lpx','flashT','loyInst','wya','endT',   /* v5.22: and every other player field set from the turn number (test_turnkeys.py checks this list against the source) */
-  'atkC','atkNT','desc','dn','drn','dsc','gwT','gyCre','hasteNext','howl','jaceAny','landT','leftT','lifeLock','lock','loyT','mill','mistT','mtnR','noFlyBlk','noGain','noLegT','oneMore','paraT','sacT','xcomb'];
+  'scrT','atkC','atkNT','desc','dn','drn','dsc','gwT','gyCre','hasteNext','howl','jaceAny','landT','leftT','lifeLock','lock','loyT','mill','mistT','mtnR','noFlyBlk','noGain','noLegT','oneMore','paraT','sacT','xcomb'];
 function resetPerGame(){ for(const m of [G.me, G.opp]){ if(!m) continue; for(const k of PER_GAME_KEYS) delete m[k]; } G.oppLost=null; G.oppSrch=null; }
 function newGame(remote){
   gather(); dummyReset(true); resetPerGame(); G.gid=gameId(); G.turn={active:null, phase:2, n:0};
