@@ -1273,7 +1273,7 @@ html.mob #mNote .mtrgo{margin-top:8px;font-weight:800;color:#1b1206;background:v
 "use strict";
 /* GoatCounter event (anonymous count, see the head). Waits up to 20 s for count.js; never throws; once=key counts a thing only once per browser tab. */
 function gcEvent(path, title, once){ try{ if(once){ const k='mt_gc_'+once; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); } }catch(e){} let n=0; const go=()=>{ try{ const g=window.goatcounter; if(g && g.count) g.count({path, title:title||path, event:true}); else if(++n<40) setTimeout(go, 500); }catch(e){} }; go(); }
-const VERSION = 'v5.65';
+const VERSION = 'v5.66';
 /* Affiliation (v4.88, the maintainer): a player may rep one local game store. k = file name in lgs/ (256 px squares), n = name shown. Only keys in this
    list are ever drawn, so an opponent's published value can't put anything else on the page. Add a store: add its png to lgs/ and a line here. */
 const LGS = [
@@ -1289,6 +1289,7 @@ const lgsImg = (k, cls) => { const L=lgsOf(k); return L ? `<img class="${cls}" s
 const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfWjXj8Wji7HalFEDIxLy-DnbObd7MZAdvnej28uY-0zENqdw/viewform', FB_VERSION = 'entry.1748196319', FB_DETAILS = 'entry.754482021';
 /* What's new: newest first, one plain-language line per version for players. Add a line here with every version bump. */
 const NEWS = [
+  ['v5.66','Dec 30',"Fixed: Ketramose, the New Dawn no longer attacks with fewer than seven cards in exile. Attack with all leaves it out, and choosing it yourself tells you how many cards are in exile and asks first. The same goes for creatures held back by a card like Ensnaring Bridge, or told they can't attack this turn."],
   ['v5.65','Dec 28',"This week's new cards play by themselves: Emergency Eject (with its Lander token), Endbringer (it untaps in your opponent's untap step too), Graveyard Trespasser, Huskburster Swarm, Marwyn (your opponent can't target your lands), both sides of Sephiroth and his emblem, The Meathook Massacre, The Wandering Minstrel and Winternight Stories. Day and night are new: once a daybound card is out, the turn label shows which it is, the table changes it by the spells cast each turn, and daybound cards turn over with it. To fix it by hand, use the turn menu."],
   ['v5.64','Dec 26',"Fixed: Chancellor of the Tangle, revealed from your opening hand, now adds its {G} in your first main phase of turn 1 when you go first (it came on turn 2). Providence, revealed the same way, now sets your life to 26 as the game begins; before, it did nothing."],
   ['v5.63','Dec 26',"Hidden Herbalists plays itself. If a permanent of yours left the battlefield this turn (a cracked fetch land counts), its revolt trigger adds {G}{G} to your mana pool. If none did, it just enters."],
@@ -7749,16 +7750,23 @@ function playBack(id, zone, tapped, pd){
   else { move(id,'st',{silent:true}); c.flip=true; log(`${G.me.name} casts ${nm}, the other side of ${cname(c)}${pd && pd.other ? ', paying for it another way' : pd && pd.text ? ', paying '+pd.text : ''}.`); if(pd && pd.mana===0) c.nm=1; applyRiders(c, pd); }
   changed();
 }
+/* v5.66 (the maintainer: Ketramose attacked with no cards in exile): why a creature of mine can't attack right now, as sentences with card links. canAttackNow leaves such a
+   creature out (Attack with all, Select all, "No creature can attack", skipping combat); choosing it by hand asks through atkGate. Practice's side: inside asDummy. */
+const exileLock = c => { const kt=(frontText(c)||'').match(/can(?:'|’)t attack or block unless there are (\w+) or more cards in exile/i); if(!kt) return null; const need=NUMW[kt[1].toLowerCase()]||+kt[1]||7, ex=G.me.ex.length+((G.opp&&G.opp.ex)||[]).length; return ex<need ? `unless there are ${need} or more cards in exile (there ${ex===1?'is':'are'} ${ex})` : null; };
+function atkWhy(c){ const w=[]; if(c.fd) return w;
+  for(const [bf, hn] of [[G.me.bf, G.me.hand.length], [(G.opp&&G.opp.bf)||[], (G.opp&&G.opp.handN)||0]]) for(const x of bf){ if(x.fd || (!x.k && !x.cu)) continue; if(/Creatures with power greater than the number of cards in your hand can(?:'|’)t attack/i.test(frontText(x)||'')){ const pw=powerOf(c); if(pw>hn) w.push(`${cdata(x).n}: ${cname(c)} has power ${pw}, more than the ${hn} card${hn===1?'':'s'} in its controller's hand, so it can't attack`); } }
+  const kt=exileLock(c); if(kt) w.push(`${cname(c)} can't attack ${kt}`);
+  if(c.noAtk && c.noAtk===G.turn.n) w.push(`${cname(c)} can't attack this turn`);
+  return w; }
+function atkGate(c, why, go){ modal(`${esc(cdata(c).n.split(',')[0])} can't attack`, `<span class="hint">${why.map(x=>esc(unlink(x))+'.').join('<br>')}<br><br>Attack anyway only to fix a mistake, or if you have both agreed it's allowed. The log will note it.</span>`,
+  [["Don't attack",()=>closeModal(),'ghost'], ['Attack anyway',()=>{ closeModal(); go(); },'go']]); }
 function attack(id, vig, ao){
   const f=find(id); if(!f || f.z!=='bf') return; const c=f.c;
   if(G.turn.phase===3 && G.turn.cs && G.turn.active===G.myId && !G.me.ctl){ toast('Attackers are already declared.'); return; }
   if(c.atk){ c.atk=false; G.me.arrows=G.me.arrows.filter(a=>!(a.atk && a.a===id)); changed(); return; }
   if(!vig && hasKw(c, G.myId, 'vigilance')) vig=true;
-  { const w=[], pw=powerOf(c); for(const [bf, hn] of [[G.me.bf, G.me.hand.length], [(G.opp&&G.opp.bf)||[], (G.opp&&G.opp.handN)||0]]) for(const x of bf){ if(x.fd || (!x.k && !x.cu)) continue; if(/Creatures with power greater than the number of cards in your hand can(?:'|’)t attack/i.test(frontText(x)||'') && pw>hn) w.push(`${cdata(x).n}: ${cname(c)} has power ${pw}, more than the ${hn} card${hn===1?'':'s'} in its controller's hand, so it can't attack`); }
-    const kt=(frontText(c)||'').match(/can(?:'|’)t attack or block unless there are (\w+) or more cards in exile/i); if(kt){ const need=NUMW[kt[1].toLowerCase()]||+kt[1]||7, ex=G.me.ex.length+((G.opp&&G.opp.ex)||[]).length; if(ex<need) w.push(`${cname(c)} can't attack unless there are ${need} or more cards in exile (there are ${ex})`); }
-    if(c.noAtk && c.noAtk===G.turn.n) w.push(`${cname(c)} can't attack this turn`);
-    if(w.length){ log(w.join('. ')+'.'); toast(unlink(w[0]+'.')); } }
-  c.atk=true; if(!vig) c.tap=true; log(`${G.me.name} attacks with ${cname(c)}${vig?' (vigilance, stays untapped)':''}.`);
+  const why=atkWhy(c); if(why.length && !(ao&&ao.any)){ atkGate(c, why, ()=>attack(id, vig, Object.assign({}, ao, {any:1}))); return; }   /* v5.66: asked first, never attacking behind a toast */
+  c.atk=true; if(!vig) c.tap=true; log(`${G.me.name} attacks with ${cname(c)}${vig?' (vigilance, stays untapped)':''}${why.length ? ` anyway, although ${why.join(', and ')}` : ''}.`);
   if(G.me.nt && G.me.nt.gk>G.turn.n){ boost(c,2,2); if(!c.tkw || c.tkw.n!==G.turn.n) c.tkw={n:G.turn.n, k:[]}; if(!c.tkw.k.includes('trample')) c.tkw.k.push('trample'); log(`Garruk: ${cname(c)} gets +2/+2 and trample until end of turn.`); }
   if(G.opp && G.opp.nt && G.opp.nt.jc>G.turn.n){ boost(c,-5,0); log(`${G.opp.name}'s Jace: ${cname(c)} gets -5/-0 until end of turn.`); }
   changed();
@@ -7923,7 +7931,7 @@ function blockIssues(b, a){   // b: my would-be blocker, a: the attacker; reason
   const out=[], an=cname(a), bn=cname(b), ao=noRemind(a), bo=noRemind(b), cb=cardColors(b), ca=cardColors(a), pw=x=>powerAny(findAny(x.id)||{c:x, mine:G.me.bf.includes(x)});
   if(a.unb && a.unb===G.turn.n) out.push(`${an} can't be blocked this turn`);
   if(b.noBlk && b.noBlk===G.turn.n) out.push(`${bn} can't block this turn`);
-  { const kt=(frontText(b)||'').match(/can(?:'|’)t attack or block unless there are (\w+) or more cards in exile/i); if(kt){ const need=NUMW[kt[1].toLowerCase()]||+kt[1]||7, ex=G.me.ex.length+((G.opp&&G.opp.ex)||[]).length; if(ex<need) out.push(`${bn} can't block unless there are ${need} or more cards in exile (there are ${ex})`); } }   // Ketramose
+  { const kt=exileLock(b); if(kt) out.push(`${bn} can't block ${kt}`); }   // Ketramose
   if(G.me.noFlyBlk===G.turn.n && !kwOn(b,'flying')) out.push(`creatures without flying can't block this turn`);
   if(kwOn(a,'flying') && !kwOn(b,'flying') && !kwOn(b,'reach')) out.push(`${an} has flying, and ${bn} has neither flying nor reach`);
   if(kwOn(a,'horsemanship') && !kwOn(b,'horsemanship')) out.push(`${an} has horsemanship and ${bn} doesn't`);
@@ -7977,20 +7985,21 @@ function combatLabel(){ const t=G.turn, on=G.opp?G.opp.name:'opponent'; if(t.pha
    (or No attacks). Creatures that must attack (Dragon's Rage Channeler with delirium) start chosen. When the opponent has planeswalkers (or I
    control a battle they protect), each attacker in turn gets a starter arrow and the legal things to attack are lit. The A / V keys still work. */
 const atkStep = () => { const t=G.turn; return !!t.n && t.phase===3 && !t.cs && !t.passed && !t.hold && t.active===G.myId && !G.me.ctl; };
-const canAttackNow = c => !c.fd && isCreature(c) && !c.tap && !c.atk && (!c.sick || hasHaste(c));
+const canAttackNow = c => !c.fd && isCreature(c) && !c.tap && !c.atk && (!c.sick || hasHaste(c)) && !atkWhy(c).length;
 function mustAttackIds(){ return G.me.bf.filter(c=>canAttackNow(c) && noRemind(c).split(/\n|(?<=\.)\s+/).some(sen=>/\battacks each (?:combat|turn) if able\b/i.test(sen) && (!/four or more card types among cards in your graveyard/i.test(sen) || deliriumOn(c)) && !(/\bas long as\b/i.test(sen) && !/card types among cards in your graveyard/i.test(sen)))).map(c=>c.id); }
 const atkTargets = () => [oppId(), ...((G.opp&&G.opp.bf)||[]).filter(x=>!x.fd && isPW(x)).map(x=>x.id), ...G.me.bf.filter(x=>!x.fd && /\bBattle\b/.test(faceType(x))).map(x=>x.id)];
 function atkChoose(){ if(!atkStep()) return; G.atkSel=new Set(mustAttackIds()); const n=G.atkSel.size; toast(n ? `${n} creature${n>1?'s':''} that must attack ${n>1?'are':'is'} already chosen. Click creatures to add or remove them, then Attack.` : 'Click the creatures to attack with, then Attack.'); render(); }
 /* Attack with all (v4.17): chooses every creature that can attack now (untapped, not summoning sick unless it has haste); Attack confirms */
 function atkAll(){ if(!atkStep()) return; if(!G.atkSel){ G.me.bf.forEach(c=>{ if(c.atk){ c.atk=false; if(!hasKw(c, G.myId, 'vigilance')) c.tap=false; } }); G.me.arrows=G.me.arrows.filter(a=>!a.atk); G.atkSel=new Set(mustAttackIds()); }
-  const add=G.me.bf.filter(c=>canAttackNow(c)).map(c=>c.id); add.forEach(id=>G.atkSel.add(id)); const sick=G.me.bf.filter(c=>!c.fd && isCreature(c) && !c.tap && !c.atk && c.sick && !hasHaste(c)).length;
-  toast(`${G.atkSel.size} creature${G.atkSel.size===1?'':'s'} chosen${sick?` (${sick} summoning-sick left out)`:''}. Click any to take them out, then Attack.`); render(); }
+  const add=G.me.bf.filter(c=>canAttackNow(c)).map(c=>c.id); add.forEach(id=>G.atkSel.add(id)); const sick=G.me.bf.filter(c=>!c.fd && isCreature(c) && !c.tap && !c.atk && c.sick && !hasHaste(c)).length, no=G.me.bf.filter(c=>isCreature(c) && !c.tap && !c.atk && !G.atkSel.has(c.id) && atkWhy(c).length).map(c=>cdata(c).n.split(',')[0]);
+  toast(`${G.atkSel.size} creature${G.atkSel.size===1?'':'s'} chosen${sick?` (${sick} summoning-sick left out)`:''}${no.length?` (${[...new Set(no)].join(', ')} can't attack now)`:''}. Click any to take them out, then Attack.`); render(); }
 function atkToggle(id){ const f=find(id); if(!f || f.z!=='bf' || !isCreature(f.c)) { toast('Click one of your creatures.'); return; } const c=f.c;
   if(G.atkSel.has(id)){ G.atkSel.delete(id); render(); return; }
+  { const why=atkWhy(c); if(why.length){ atkGate(c, why, ()=>{ if(G.atkSel && find(id)) G.atkSel.add(id); render(); }); return; } }   /* v5.66 */
   if(c.tap) toast(`${cdata(c).n} is tapped; it can only attack if you both agree.`); else if(c.sick && !hasHaste(c)) toast(`${cdata(c).n} is summoning sick; it can only attack if you both agree.`);
   G.atkSel.add(id); render(); }
 function atkCommit(){ const ids=[...(G.atkSel||[])].filter(id=>{ const f=find(id); return f && f.z==='bf'; }); G.atkSel=null; if(!ids.length){ atkNone(); return; }
-  G.atkSt=G.me.st.length; for(const id of ids) attack(id, false, {noPick:true}); atkCountTrigs();
+  G.atkSt=G.me.st.length; for(const id of ids) attack(id, false, {noPick:true, any:1}); atkCountTrigs();
   const tg=atkTargets(); G.atkQ = tg.length>1 ? ids.filter(id=>{ const f=find(id); return f && f.c.atk; }) : []; atkNext(); }
 function atkNext(){ const q=G.atkQ||[]; while(q.length){ const id=q.shift(), f=find(id); if(!f || !f.c.atk) continue; G.mode={type:'atktgt', from:id}; toast(`${cdata(f.c).n.split(',')[0]} attacks: click ${G.opp?G.opp.name:'your opponent'} or what it attacks (Esc: the player).`); render(); return; }
   G.atkQ=null; G.mode=null; render(); if(G.me.bf.some(c=>c.atk)){ if(G.me.st.length>(G.atkSt||0)) toast('Attack triggers are on the stack: resolve them, then press Next for blocks.'); else nextPhase(); } }
@@ -8678,10 +8687,11 @@ function dummyNext(){ if(!pturn() || stackStop()) return; const t=G.turn, d=G.op
     if(p===1 && d.deckSpec){ asDummy(()=>{ draw.noDredge=1; try{ draw(1, false, true); } finally { draw.noDredge=0; } }); for(const x of DUMQ.splice(0)) onMsg(x); dummySync(); dummyLoss(); }
     changed(); return; }
   d.bf.forEach(c=>c.atk=false); d.arrows=[]; log('Practice ends its turn.'); G.turn={active:G.myId, phase:0, n:t.n+1}; startMyTurn(); }
-const pAttackers = () => G.opp.bf.filter(c=>!c.fd && isCreature(c) && !c.tap && !c.atk);
+const pAtkWhy = c => { let w=[]; asDummy(()=>{ w=atkWhy(c); }); return w; };   // v5.66: judged from Practice's side
+const pAttackers = () => G.opp.bf.filter(c=>!c.fd && isCreature(c) && !c.tap && !c.atk && !pAtkWhy(c).length);
 function patkClick(target){ const c=G.opp.bf.find(x=>x.id===target); G.mode={type:'patk'}; if(!G.patk) G.patk=new Set();
   if(!c || !isCreature(c) || (c.tap && !G.patk.has(target))){ toast("Click Practice's untapped creatures to choose its attackers."); render(); return; }
-  if(G.patk.has(target)) G.patk.delete(target); else G.patk.add(target); render(); }
+  if(G.patk.has(target)) G.patk.delete(target); else { const why=pAtkWhy(c); if(why.length){ atkGate(c, why, ()=>{ if(G.patk) G.patk.add(target); render(); }); return; } G.patk.add(target); } render(); }
 function dummyAttack(ids){ const d=G.opp, t=G.turn, cs=ids.map(id=>d.bf.find(x=>x.id===id)).filter(Boolean); G.patk=null; G.mode=null;
   if(!cs.length){ log('Practice declares no attackers.'); setTurn({...t, phase:4}); changed(); return; }
   for(const c of cs){ c.atk=true; if(!kwOn(c,'vigilance')) c.tap=true; }
@@ -8700,7 +8710,7 @@ function pracBarHTML(){ if(!dummy()) return ''; const d=G.opp, t=G.turn, top=d.s
   if(!pturn()) return stk ? `<span>Practice</span>${stk}` : '';
   let h=`<span>Practice's turn · ${PH[t.phase]}</span>`;
   if(t.phase===3 && !t.cs){ const sel=G.patk; if(sel) h+=`<span class="sub">Click Practice's creatures to attack you</span><button class="go" data-prb="go">${sel.size ? `Attack with ${sel.size}` : 'Attack with none'}</button><button data-prb="all">Select all</button><button data-prb="cancel">Cancel</button>`;
-    else h+= pAttackers().length ? '<button class="go" data-prb="choose">Choose attackers</button><button data-prb="all">Attack with all</button><button data-prb="none">No attacks</button>' : '<span class="sub">Practice has no untapped creatures</span><button class="go" data-prb="none">No attacks</button>'; }
+    else h+= pAttackers().length ? '<button class="go" data-prb="choose">Choose attackers</button><button data-prb="all">Attack with all</button><button data-prb="none">No attacks</button>' : '<span class="sub">Practice has no creature that can attack</span><button class="go" data-prb="none">No attacks</button>'; }
   else if(t.phase===3 && t.cs==='blk') h+='<span class="sub">Declare your blockers with your blockers bar</span>';
   else if(t.phase===3 && (t.cs==='blkd' || t.cs==='fs')){ let fs=false; if(t.cs==='blkd') asDummy(()=>{ fs=combatHasFS(); }); h+=`<button class="go" data-prb="dmg">${fs ? 'Apply first strike damage' : 'Apply combat damage'}</button>`; }
   else h+=`<button class="go" data-prb="next">${t.phase < PH.length-1 ? 'Next: '+nextName(t) : "End Practice's turn"}</button>`;
